@@ -1,0 +1,319 @@
+export const phones = ['+91 85100 95200', '+91 9999994060']
+export const email = 'info@pest-cure.com'
+export const address =
+  'F-5, Dewan House, Commercial Complex, Ajay Enclave, Subhash Nagar, New Delhi - 110018'
+export const whatsapp = '918510095200'
+
+export const navLinks = [
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Product', href: '/products' },
+  { label: 'Certifications', href: '/home#certifications' },
+  { label: 'Clients', href: '/home#clients' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/contact' },
+]
+
+export const exploreLinks = [
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Process', href: '/home#process' },
+  { label: 'Certifications', href: '/home#certifications' },
+  { label: 'Clients', href: '/home#clients' },
+  { label: 'Contact', href: '/contact' },
+]
+
+export const aboutStats = [
+  { value: '25', label: 'Years of service' },
+  { value: '60K', label: 'Happy customers' },
+  { value: '4.9 ★', label: 'Average rating' },
+  { value: 'Pan India', label: 'Service network' },
+]
+
+export const historyMilestones = [
+  { year: '2001', text: 'Pest Cure founded in Delhi NCR', filled: true },
+  { year: 'Add year', text: 'Milestone placeholder', filled: false },
+  { year: '2010', text: "Years that built PestCure's foundation", filled: true },
+  { year: '2026', text: '25 years, Pan India', filled: true },
+]
+
+export const futureGoals = [
+  {
+    num: '01',
+    title: 'Grow Pan India',
+    desc: 'Bring trusted pest care to more communities across India.',
+  },
+  {
+    num: '02',
+    title: 'Go greener',
+    desc: 'Advance responsible treatments that care for the environment.',
+  },
+  {
+    num: '03',
+    title: 'Smarter technology',
+    desc: 'Use better tools for precise, proactive pest management.',
+  },
+  {
+    num: '04',
+    title: 'Train experts',
+    desc: 'Build specialist skills through continuous team learning.',
+  },
+]
+
+export const teamRoles = [
+  { name: '[Name]', role: 'Leadership' },
+  { name: '[Name]', role: 'Technical specialists' },
+  { name: '[Name]', role: 'Customer care' },
+  { name: '[Name]', role: 'Field technicians' },
+]
+
+export const services = [
+  'Invisible Grill',
+  'Eco-Friendly Pest Control',
+  'Anti-Termite Treatment',
+  'Rat Management',
+  'General Pest Control',
+]
+
+export const features = [
+  {
+    title: 'Thoughtful By Nature',
+    desc: 'Eco-friendly solutions, tailored to your needs.',
+    icon: 'leaf',
+  },
+  {
+    title: 'People You Can Trust',
+    desc: 'Trained specialists and a customer-first approach.',
+    icon: 'users',
+  },
+  {
+    title: 'Care Beyond Treatment',
+    desc: 'Regular check-ups and ongoing service support.',
+    icon: 'clipboard',
+  },
+]
+
+export const industries = [
+  {
+    name: 'Food & Beverage Processing',
+    image: '/home/food-beverage-processing.png',
+  },
+  {
+    name: 'Logistics',
+    image: '/home/logistics.png',
+  },
+  {
+    name: 'Food Service',
+    image: '/home/food-service.png',
+  },
+  {
+    name: 'Multifamily',
+    image: '/home/multifamily.png',
+  },
+  {
+    name: 'Government',
+    image: '/home/government.png',
+  },
+  {
+    name: 'Office Property Management',
+    image: '/home/office-property-management.png',
+  },
+  {
+    name: 'Health Care',
+    image: '/home/health-care.png',
+  },
+  {
+    name: 'Retail',
+    image: '/home/retail.png',
+  },
+  {
+    name: 'Hospitality',
+    image: '/home/hospitality.png',
+  },
+  {
+    name: 'Education',
+    image: '/home/education.png',
+  },
+  {
+    name: 'Pharmaceutical',
+    image: '/home/pharmaceutical.png',
+  },
+  {
+    name: 'Other Industries',
+    image: '/home/other-industries.png',
+  },
+]
+
+export const serviceCards = [
+  {
+    title: 'Invisible Grill',
+    desc: 'A cleaner, fresher start for your home or workplace.',
+    image: '/home/invisible-grill.png',
+  },
+  {
+    title: 'Eco-Friendly Pest Control',
+    desc: 'Thoughtful pest management, designed around your space.',
+    image: '/home/eco-friendly-pest-control.png',
+  },
+  {
+    title: 'Anti-Termite Treatment',
+    desc: 'Powerful anti-termite solutions are used to create a robust barrier.',
+    image: '/home/anti-termite-treatment.png',
+  },
+  {
+    title: 'Rat Management',
+    desc: 'Site-specific solutions to manage rodent activity.',
+    image: '/home/rat-management.png',
+  },
+]
+
+export const whyChoose = [
+  {
+    slug: '25-years-experience',
+    label: '25 Years Experience',
+    icon: 'award',
+    title: '25 years of trusted pest care',
+    intro:
+      'Since 2001, Pestcure has protected homes and businesses across Delhi NCR and Pan India — with care that puts people and spaces first.',
+    points: [
+      'Two decades of hands-on field experience',
+      'Solutions shaped by real customer needs',
+      'Delhi NCR roots with Pan India presence',
+      'A team trained for homes and commercial sites',
+    ],
+  },
+  {
+    slug: 'iso-9001-certified',
+    label: 'ISO 9001 Certified',
+    icon: 'badge',
+    title: 'ISO 9001 certified quality',
+    intro:
+      'Our processes follow international quality standards so every visit is consistent, documented and reliable.',
+    points: [
+      'Standardised service workflows',
+      'Clear documentation and accountability',
+      'Continuous improvement in how we work',
+      'Quality you can verify, not just claim',
+    ],
+  },
+  {
+    slug: 'instant-response',
+    label: 'Instant Response',
+    icon: 'shield',
+    title: 'Instant response when you need us',
+    intro:
+      'Quick, clear replies so you are never left waiting — from first enquiry to follow-up support.',
+    points: [
+      'Fast acknowledgement of your enquiry',
+      'Clear next steps shared early',
+      'Help with scheduling without delay',
+      'A real team ready to guide you',
+    ],
+  },
+  {
+    slug: '24-friendly-support',
+    label: '24 Friendly Support',
+    icon: 'clock',
+    title: '24 friendly support',
+    intro:
+      'Pest problems don’t wait for office hours. Reach our team for guidance, follow-ups and urgent help around the clock.',
+    points: [
+      'Friendly guidance before and after treatment',
+      'Help with scheduling and follow-ups',
+      'Support you can count on',
+      'A real team on the other end — not just a form',
+    ],
+  },
+]
+
+export function getWhyChooseBySlug(slug) {
+  return whyChoose.find((item) => item.slug === slug)
+}
+
+export const processSteps = [
+  {
+    title: 'Enquiry Received & Registered',
+    desc: 'We listen to your concern and register your enquiry.',
+  },
+  {
+    title: 'Video-Call Or On-Site Survey',
+    desc: 'Our team assesses your space in person or through a video call.',
+  },
+  {
+    title: 'A Solution Tailored To You',
+    desc: 'We determine the right approach for your location and needs.',
+  },
+  {
+    title: 'A Detailed Proposal',
+    desc: 'Review the treatment plan, pricing and applicable service terms.',
+  },
+  {
+    title: 'Treatment Or Installation',
+    desc: 'After approval, our team visits at the time agreed with you.',
+  },
+  {
+    title: 'Regular Check-Ups',
+    desc: 'We follow up to check how your pest control solution is working.',
+  },
+  {
+    title: 'Contract Renewal',
+    desc: 'As your contract ends, we offer renewal for continued care.',
+  },
+]
+
+export const coteItems = [
+  {
+    letter: 'C',
+    title: 'Convenient',
+    desc: 'An easy, hassle-free service experience.',
+  },
+  {
+    letter: 'O',
+    title: 'On-Time',
+    desc: 'Treatment at a time agreed with you.',
+  },
+  {
+    letter: 'T',
+    title: 'Trustworthy',
+    desc: 'Clear communication and professional care.',
+  },
+  {
+    letter: 'E',
+    title: 'Effective',
+    desc: 'Solutions tailored to the problem at hand.',
+  },
+]
+
+export const clientLogos = [
+  'HDFC Bank',
+  "Godrej Nature's Basket",
+  'Hero',
+  'Blue Dart',
+  'Walmart',
+  'Havmor',
+  'Footprints',
+]
+
+export const galleryImages = [
+  '/home/treatment-professional.png',
+  '/home/hero.png',
+  '/home/anti-termite-treatment.png',
+  '/home/eco-friendly-pest-control.png',
+  '/home/invisible-grill.png',
+  '/home/rat-management.png',
+  '/home/our-team.png',
+  '/home/food-service.png',
+  '/home/hospitality.png',
+  '/home/health-care.png',
+  '/home/office-property-management.png',
+]
+
+export const dummy = {
+  hero: '/home/hero.png',
+  aboutTeam: '/home/our-team.png',
+  process: '/home/treatment-professional.png',
+  footerTeam: '/home/our-team.png',
+  logo: '/home/logo.png',
+  whyChoose: '/home/why-choose.png',
+  cert: '/home/why-choose.png',
+}

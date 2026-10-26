@@ -1,0 +1,221 @@
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { ArrowLeft, Link2, Share2 } from 'lucide-react'
+import ContactCTA from '../components/ContactCTA'
+import { getPostBySlug } from '../data/blog'
+import { phones } from '../data/content'
+
+export default function BlogDetailPage() {
+  const { slug } = useParams()
+  const post = getPostBySlug(slug)
+
+  if (!post) return <Navigate to="/blog" replace />
+
+  return (
+    <>
+      {/* Article hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={post.heroImage || post.image}
+            alt=""
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-pc-forest-deep/78" />
+        </div>
+        <div className="relative mx-auto max-w-4xl px-4 py-24 text-center sm:px-6 sm:py-28 lg:px-8">
+          <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-pc-green backdrop-blur-sm">
+            {post.categoryLabel}
+          </span>
+          <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-tight">
+            {post.title}
+          </h1>
+        </div>
+      </section>
+
+      {/* Meta */}
+      <div className="border-b border-black/5 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-pc-mint-soft text-sm font-bold text-pc-green">
+              PC
+            </div>
+            <div>
+              <p className="text-sm font-bold uppercase tracking-wide text-pc-forest-text">
+                {post.author}
+              </p>
+              <p className="text-xs text-pc-muted">
+                {post.date} · {post.readTime}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Body */}
+      <section className="bg-white py-12 sm:py-16">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_280px] lg:gap-14 lg:px-8">
+          <article className="min-w-0">
+            {post.sections.map((section) => (
+              <div key={section.id} id={section.id} className="mb-10 scroll-mt-28">
+                <h2 className="text-2xl font-extrabold tracking-tight text-pc-forest-text">
+                  {section.heading}
+                </h2>
+                {section.paragraphs?.map((p) => (
+                  <p
+                    key={p.slice(0, 24)}
+                    className="mt-4 text-[15px] leading-relaxed text-pc-body"
+                  >
+                    {p}
+                  </p>
+                ))}
+                {section.bullets ? (
+                  <ul className="mt-4 space-y-2">
+                    {section.bullets.map((item) => (
+                      <li
+                        key={item}
+                        className="flex gap-3 text-[15px] text-pc-body"
+                      >
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pc-green" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {section.pullQuote ? (
+                  <blockquote className="mt-6 rounded-2xl bg-pc-forest-deep px-6 py-5 text-base italic leading-relaxed text-white sm:px-8 sm:py-6 sm:text-lg">
+                    “{section.pullQuote}”
+                  </blockquote>
+                ) : null}
+              </div>
+            ))}
+
+            {/* Inspection CTA */}
+            <div className="mt-4 rounded-2xl bg-pc-forest-deep p-6 text-white sm:p-8">
+              <h3 className="text-xl font-extrabold sm:text-2xl">
+                Not sure how bad it actually is?
+              </h3>
+              <p className="mt-2 text-sm text-white/80">
+                Book a free inspection — our team will assess your space and
+                recommend the right next step.
+              </p>
+              <Link
+                to="/contact"
+                className="mt-5 inline-flex rounded-full bg-[#E8A317] px-6 py-3 text-sm font-bold text-pc-forest-deep transition hover:bg-[#f0b32e]"
+              >
+                Book a free inspection →
+              </Link>
+            </div>
+
+            {/* Newsletter */}
+            <div className="relative mt-10 overflow-hidden rounded-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80"
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-pc-forest-deep/85" />
+              <div className="relative px-6 py-8 text-white sm:px-8 sm:py-10">
+                <h3 className="text-xl font-extrabold">
+                  Get one field note a month
+                </h3>
+                <p className="mt-2 text-sm text-white/80">
+                  Practical pest tips from our technicians — no spam.
+                </p>
+                <form
+                  onSubmit={(e) => e.preventDefault()}
+                  className="mt-5 flex flex-col gap-2 sm:flex-row"
+                >
+                  <input
+                    type="email"
+                    placeholder="Your email"
+                    className="flex-1 rounded-full border-0 px-5 py-3 text-sm text-pc-forest-text outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-full bg-pc-green px-6 py-3 text-sm font-bold text-white transition hover:bg-pc-green-dark"
+                  >
+                    Subscribe
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div className="mt-10 flex justify-center">
+              <Link
+                to="/blog"
+                className="inline-flex items-center gap-2 rounded-full bg-[#E8A317] px-8 py-3.5 text-sm font-bold uppercase tracking-wide text-pc-forest-deep transition hover:bg-[#f0b32e]"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Back
+              </Link>
+            </div>
+          </article>
+
+          {/* Sidebar */}
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <div className="rounded-2xl border border-pc-green/20 bg-pc-mint p-5">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-pc-green">
+                In This Article
+              </p>
+              <nav className="mt-4 space-y-3">
+                {post.sections.map((section) => (
+                  <a
+                    key={section.id}
+                    href={`#${section.id}`}
+                    className="flex gap-2 text-sm font-medium text-pc-forest-text transition hover:text-pc-green"
+                  >
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pc-green" />
+                    {section.heading}
+                  </a>
+                ))}
+              </nav>
+            </div>
+
+            <div className="mt-4 rounded-2xl bg-pc-green p-5 text-white">
+              <p className="text-xs font-bold uppercase tracking-[0.18em]">
+                Share
+              </p>
+              <div className="mt-4 flex gap-3">
+                <button
+                  type="button"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition hover:bg-white/25"
+                  aria-label="Share"
+                  onClick={() => {
+                    if (navigator.share) {
+                      navigator.share({
+                        title: post.title,
+                        url: window.location.href,
+                      })
+                    } else {
+                      navigator.clipboard?.writeText(window.location.href)
+                    }
+                  }}
+                >
+                  <Share2 className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition hover:bg-white/25"
+                  aria-label="Copy link"
+                  onClick={() =>
+                    navigator.clipboard?.writeText(window.location.href)
+                  }
+                >
+                  <Link2 className="h-4 w-4" />
+                </button>
+              </div>
+              <a
+                href={`tel:${phones[0].replace(/\s/g, '')}`}
+                className="mt-5 block text-center text-sm font-semibold underline-offset-2 hover:underline"
+              >
+                Or call us now
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <ContactCTA />
+    </>
+  )
+}

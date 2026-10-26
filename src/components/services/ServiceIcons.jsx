@@ -1,0 +1,55 @@
+import {
+  BedDouble,
+  Bird,
+  Briefcase,
+  Bug,
+  Building2,
+  Flame,
+  GraduationCap,
+  HeartPulse,
+  Home,
+  Landmark,
+  Pill,
+  Rat,
+  ShieldCheck,
+  ShoppingBag,
+  SprayCan,
+  Store,
+  Trees,
+  UtensilsCrossed,
+  Warehouse,
+  Hotel,
+} from 'lucide-react'
+
+const map = {
+  home: Home,
+  store: Store,
+  building: Building2,
+  buildings: Building2,
+  trees: Trees,
+  utensils: UtensilsCrossed,
+  hotel: Hotel,
+  heart: HeartPulse,
+  pill: Pill,
+  briefcase: Briefcase,
+  shopping: ShoppingBag,
+  graduation: GraduationCap,
+  warehouse: Warehouse,
+  landmark: Landmark,
+  shield: ShieldCheck,
+  bug: Bug,
+  flame: Flame,
+  rat: Rat,
+  termite: Bug,
+  bed: BedDouble,
+  mosquito: Bug,
+  ant: Bug,
+  fly: Bug,
+  bird: Bird,
+  spray: SprayCan,
+}
+
+export default function ServiceIcon({ name, className = 'h-5 w-5' }) {
+  const Icon = map[name] || ShieldCheck
+  return <Icon className={className} strokeWidth={1.75} />
+}

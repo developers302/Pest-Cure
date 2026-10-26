@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand: accent #00AD3A · mid #0B6B3A · dark #06361D */
+  --color-pc-green: #00ad3a;
+  --color-pc-green-dark: #06361d;
+  --color-pc-green-mid: #0b6b3a;
+  --color-pc-forest: #06361d;
+  --color-pc-forest-deep: #06361d;
+  --color-pc-forest-text: #06361d;
+
+  /* Light surfaces — section backgrounds from Figma */
+  --color-pc-mint: #f4f9f4;
+  --color-pc-mint-alt: #f1f5f2;
+  --color-pc-mint-soft: #e4f0ea;
+  --color-pc-cream: #f8f9f5;
+  --color-pc-sage: #f4f7f2;
+
+  /* Neutral text only (not brand colors) */
+  --color-pc-body: #4a5568;
+  --color-pc-muted: #6b7280;
+  --color-pc-dark: #06361d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  color: var(--color-pc-dark);
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}

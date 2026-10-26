@@ -1,0 +1,97 @@
+import { Check, ClipboardCheck, Leaf, Users } from 'lucide-react'
+import { dummy, features } from '../data/content'
+
+const icons = {
+  leaf: Leaf,
+  users: Users,
+  clipboard: ClipboardCheck,
+}
+
+export default function About() {
+  return (
+    <section id="about" className="bg-pc-mint-alt">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-pc-green">
+              About Us
+              <span className="mt-1 block h-0.5 w-full bg-pc-green" />
+            </p>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-pc-forest-text sm:text-4xl">
+              Protecting Homes &amp; Businesses Since 2001
+            </h2>
+            <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-pc-body">
+              <p>
+                Founded in 2001, Pestcure delivers safe, eco-friendly and
+                effective pest management across Delhi NCR, with a Pan India
+                presence.
+              </p>
+              <p>
+                We tailor every solution to your space and needs. Our trained
+                team brings together customer service expertise and pest control
+                research &amp; development to create healthier, pest-free
+                environments.
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              {['Customer-first care', 'Skilled professionals'].map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-2 rounded-full bg-pc-mint-soft px-4 py-2 text-sm font-medium text-pc-forest-text"
+                >
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pc-green text-white">
+                    <Check className="h-3 w-3" strokeWidth={3} />
+                  </span>
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="overflow-hidden rounded-[1.75rem]">
+              <img
+                src={dummy.aboutTeam}
+                alt="Pest Cure team"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+            <div className="absolute bottom-4 left-4 right-4 max-w-sm rounded-2xl bg-white p-4 shadow-lg sm:left-6 sm:bottom-6">
+              <div className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pc-mint-soft text-pc-green">
+                  <Check className="h-5 w-5" strokeWidth={2.5} />
+                </div>
+                <div>
+                  <p className="font-bold text-pc-green">Trusted since 2001</p>
+                  <p className="mt-0.5 text-sm text-pc-muted">
+                    Delhi NCR roots. PAN INDIA Care.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-16 grid gap-8 border-t border-pc-forest-text/10 pt-12 sm:grid-cols-3">
+          {features.map((item) => {
+            const Icon = icons[item.icon]
+            return (
+              <div key={item.title} className="flex gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-pc-green shadow-sm">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} />
+                </div>
+                <div>
+                  <h3 className="font-bold text-pc-forest-text">{item.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-pc-muted">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
