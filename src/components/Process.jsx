@@ -4,15 +4,15 @@ import { dummy, processSteps } from '../data/content'
 export default function Process() {
   return (
     <section id="process" className="bg-pc-sage">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-pc-green">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div>
+          <p className="pc-eyebrow">
             Our Process
           </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-pc-forest-text sm:text-4xl">
+          <h2 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] text-[#2B8F43] sm:text-[48px] lg:whitespace-nowrap lg:text-[64px]">
             A Clear Plan. From First Call To Follow-Up.
           </h2>
-          <p className="mt-3 text-pc-muted">
+          <p className="mt-3 max-w-2xl text-pc-muted">
             Seven thoughtful steps to a healthier, pest-free environment.
           </p>
         </div>

@@ -3,15 +3,15 @@ import { clientLogos } from '../data/content'
 export default function Clients() {
   return (
     <section id="clients" className="bg-pc-mint">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-pc-green">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <div className="text-left">
+          <p className="pc-eyebrow">
             Our Clients
           </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-pc-forest-text sm:text-4xl">
+          <h2 className="pc-heading lg:whitespace-nowrap">
             Care For The Places People Count On.
           </h2>
-          <p className="mt-3 text-pc-muted">
+          <p className="mt-3 max-w-2xl text-pc-muted">
             Serving organisations across industries, with solutions shaped
             around their needs.
           </p>

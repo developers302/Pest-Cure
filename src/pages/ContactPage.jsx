@@ -53,13 +53,9 @@ export default function ContactPage() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         {/* Page header */}
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-pc-green">
-            We&apos;re Here To Help
-          </p>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-pc-forest-text sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
-            Let&apos;s start a conversation.
-          </h1>
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-pc-muted">
+          <p className="pc-eyebrow">We&apos;re Here To Help</p>
+          <h1 className="pc-heading">Let&apos;s start a conversation.</h1>
+          <p className="pc-sub max-w-2xl">
             Need pest control, looking to join our team, or have a business
             idea? Choose an enquiry type below and tell us how we can help.
           </p>

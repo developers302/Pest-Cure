@@ -14,10 +14,8 @@ export default function MissionVision() {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">
-          Mission &amp; Vision
-        </p>
-        <h2 className="mt-3 max-w-xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        <p className="pc-eyebrow-light">Mission &amp; Vision</p>
+        <h2 className="pc-heading-light max-w-3xl">
           A shared purpose. A healthier future.
         </h2>
 

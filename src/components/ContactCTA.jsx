@@ -4,15 +4,15 @@ import { address, email, phones } from '../data/content'
 export default function ContactCTA() {
   return (
     <section id="contact" className="bg-[#06361D]">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-24">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-16">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">
+          <p className="pc-eyebrow-light">
             Let&apos;s Make Room For Peace Of Mind
           </p>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
+          <h2 className="pc-heading-light">
             A Pest-Free Space Starts With A Conversation.
           </h2>
-          <p className="mt-4 max-w-md text-white/80">
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/80">
             Tell us about your home or business. Our team will guide you to a
             solution that fits.
           </p>

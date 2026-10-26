@@ -6,7 +6,7 @@ export default function SpaceStep({ onSelect }) {
   return (
     <div className="mx-auto max-w-5xl">
       <div className="text-center">
-        <h2 className="text-2xl font-extrabold tracking-tight text-pc-forest-text sm:text-3xl lg:text-4xl">
+        <h2 className="pc-heading-dark">
           Is it for your home or your business?
         </h2>
         <p className="mt-2 text-pc-muted">

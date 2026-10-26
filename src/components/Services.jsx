@@ -1,57 +1,49 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Award, BadgeCheck, Clock, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { serviceCards, whyChoose } from '../data/content'
-
-const whyIcons = {
-  award: Award,
-  badge: BadgeCheck,
-  shield: ShieldCheck,
-  clock: Clock,
-}
 
 export default function Services() {
   return (
     <section id="services" className="bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <div className="max-w-xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-pc-green">
+          <div className="min-w-0 flex-1">
+            <p className="pc-eyebrow">
               Our Services
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl sm:leading-tight">
-              <span className="text-pc-forest-text">Small Pests.</span>
-              <br />
-              <span className="text-pc-green">Big Peace Of Mind.</span>
+            <h2 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
+              <span className="block text-pc-forest-text">Small Pests.</span>
+              <span className="block whitespace-nowrap text-pc-green">
+                Big Peace Of Mind.
+              </span>
             </h2>
-            <p className="mt-3 text-pc-muted">
+            <p className="mt-3 text-pc-muted lg:whitespace-nowrap">
               From everyday prevention to a specific pest problem, find the
               right care for your space.
             </p>
           </div>
 
-          <div className="lg:text-right">
+          <div className="w-full max-w-md lg:text-right">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-pc-forest-text">
               Why Choose{' '}
               <span className="font-bold text-pc-green">&quot;PESTCURE&quot;</span>
             </p>
-            <div className="mt-5 flex flex-wrap gap-4 lg:justify-end">
-              {whyChoose.map((item) => {
-                const Icon = whyIcons[item.icon]
-                return (
+            <div className="relative mt-4">
+              <img
+                src="/home/why-choose.png"
+                alt="Why choose Pestcure — 25 years, ISO 9001, instant response, 24 friendly support"
+                className="w-full object-contain"
+              />
+              <div className="absolute inset-0 grid grid-cols-4">
+                {whyChoose.map((item) => (
                   <Link
                     key={item.slug}
                     to={`/why-choose/${item.slug}`}
-                    className="group flex w-[7.5rem] flex-col items-center text-center outline-none"
-                  >
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-pc-green/40 bg-pc-mint text-pc-green shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-hover:border-pc-green group-hover:bg-pc-green group-hover:text-white group-hover:shadow-md">
-                      <Icon className="h-6 w-6" strokeWidth={1.75} />
-                    </div>
-                    <p className="mt-2 text-[11px] font-semibold uppercase leading-tight tracking-wide text-pc-forest-text transition group-hover:text-pc-green">
-                      {item.label}
-                    </p>
-                  </Link>
-                )
-              })}
+                    className="transition hover:bg-pc-green/5"
+                    aria-label={item.label}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -62,7 +54,7 @@ export default function Services() {
               key={card.title}
               className="group overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[4/3] overflow-hidden bg-pc-mint">
                 <img
                   src={card.image}
                   alt={card.title}

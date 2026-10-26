@@ -4,13 +4,9 @@ import { teamRoles } from '../../data/content'
 export default function OurTeam() {
   return (
     <section className="bg-pc-mint">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-pc-green">
-          Our Team
-        </p>
-        <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-pc-forest-text sm:text-4xl">
-          Skilled people, service-first
-        </h2>
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <p className="pc-eyebrow">Our Team</p>
+        <h2 className="pc-heading">Skilled people, service-first</h2>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {teamRoles.map((member) => (

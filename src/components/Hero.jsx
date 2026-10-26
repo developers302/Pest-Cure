@@ -1,7 +1,10 @@
-import { Shield } from 'lucide-react'
+import { useState } from 'react'
+import { ChevronDown, Shield } from 'lucide-react'
 import { dummy, services } from '../data/content'
 
 export default function Hero() {
+  const [contact, setContact] = useState('')
+
   return (
     <section id="home" className="relative overflow-hidden">
       <div className="absolute inset-0">
@@ -10,11 +13,11 @@ export default function Hero() {
           alt="Pest Cure technician at work"
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-pc-forest-deep/50 via-pc-forest/55 to-pc-forest-deep/75" />
+        <div className="absolute inset-0 bg-gradient-to-b from-pc-forest-deep/20 via-pc-forest/25 to-pc-forest-deep/40" />
       </div>
 
       <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col items-center justify-center px-4 pb-40 pt-20 text-center sm:px-6 lg:px-8">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-pc-green px-4 py-1.5 text-sm font-medium text-white shadow-sm">
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-pc-green/55 px-4 py-1.5 text-sm font-medium text-white shadow-sm backdrop-blur-sm">
           <Shield className="h-4 w-4 fill-white text-white" />
           <span>60k+ happy customers · Since 2001</span>
         </div>
@@ -43,23 +46,36 @@ export default function Hero() {
             <div className="hidden h-8 w-px bg-black/10 sm:block" />
             <input
               type="tel"
-              placeholder="Contact"
+              inputMode="numeric"
+              pattern="[0-9]{10}"
+              maxLength={10}
+              value={contact}
+              onChange={(e) =>
+                setContact(e.target.value.replace(/\D/g, '').slice(0, 10))
+              }
+              placeholder="Contact Number"
               className="w-full flex-1 rounded-full bg-[#F4F6F4] px-5 py-3 text-sm text-pc-forest-text outline-none placeholder:text-pc-muted sm:bg-transparent"
             />
             <div className="hidden h-8 w-px bg-black/10 sm:block" />
-            <select
-              defaultValue=""
-              className="w-full flex-1 appearance-none rounded-full bg-[#F4F6F4] px-5 py-3 text-sm text-pc-muted outline-none sm:bg-transparent"
-            >
-              <option value="" disabled>
-                Select service
-              </option>
-              {services.map((s) => (
-                <option key={s} value={s}>
-                  {s}
+            <div className="relative w-full flex-1">
+              <select
+                defaultValue=""
+                className="w-full cursor-pointer appearance-none rounded-full bg-[#F4F6F4] px-5 py-3 pr-10 text-sm text-pc-forest-text outline-none sm:bg-transparent"
+              >
+                <option value="" disabled>
+                  Select service
                 </option>
-              ))}
-            </select>
+                {services.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pc-muted"
+                aria-hidden
+              />
+            </div>
             <button
               type="submit"
               className="rounded-full bg-pc-green px-8 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark"

@@ -36,11 +36,11 @@ export default function BlogPage() {
           <div className="absolute inset-0 bg-pc-forest-deep/75" />
         </div>
         <div className="relative mx-auto max-w-4xl px-4 py-24 text-center sm:px-6 sm:py-32 lg:px-8">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-tight">
+          <h1 className="text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] text-white sm:text-[48px] lg:text-[56px]">
             What&apos;s really living{' '}
             <span className="text-pc-green">behind</span> your walls.
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-white/85 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-white/85">
             Field notes, prevention tips and honest answers from the Pestcure
             team — so you know what&apos;s going on before it grows.
           </p>
@@ -50,9 +50,7 @@ export default function BlogPage() {
       {/* Categories */}
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-pc-green">
-            What We Cover
-          </p>
+          <p className="pc-eyebrow text-center">What We Cover</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {blogCategories.map((cat) => {
               const Icon = iconMap[cat.icon] || Bug

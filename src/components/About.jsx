@@ -10,14 +10,14 @@ const icons = {
 export default function About() {
   return (
     <section id="about" className="bg-pc-mint-alt">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-pc-green">
+            <p className="pc-eyebrow inline-block">
               About Us
               <span className="mt-1 block h-0.5 w-full bg-pc-green" />
             </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-pc-forest-text sm:text-4xl">
+            <h2 className="mt-4 max-w-[732px] text-[40px] font-extrabold leading-[120%] tracking-[-0.03em] text-pc-forest-text">
               Protecting Homes &amp; Businesses Since 2001
             </h2>
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-pc-body">
@@ -73,7 +73,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-8 border-t border-pc-forest-text/10 pt-12 sm:grid-cols-3">
+        <div className="mt-10 grid gap-8 border-t border-pc-forest-text/10 pt-8 sm:grid-cols-3">
           {features.map((item) => {
             const Icon = icons[item.icon]
             return (

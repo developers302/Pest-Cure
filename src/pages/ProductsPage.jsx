@@ -33,13 +33,9 @@ export default function ProductsPage() {
           <Package className="h-9 w-9" strokeWidth={1.75} />
         </div>
 
-        <p className="text-xs font-bold uppercase tracking-[0.28em] text-pc-green">
-          Coming Soon
-        </p>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-pc-forest-text sm:text-4xl lg:text-5xl">
-          Something useful is on the way
-        </h1>
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-pc-muted sm:text-lg">
+        <p className="pc-eyebrow">Coming Soon</p>
+        <h1 className="pc-heading">Something useful is on the way</h1>
+        <p className="pc-sub max-w-xl">
           We&apos;re preparing our products catalogue — clear options for homes
           and businesses, with the same care you trust from Pestcure.
         </p>

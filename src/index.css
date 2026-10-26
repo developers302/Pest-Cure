@@ -9,7 +9,7 @@
   --color-pc-green-mid: #0b6b3a;
   --color-pc-forest: #06361d;
   --color-pc-forest-deep: #06361d;
-  --color-pc-forest-text: #06361d;
+  --color-pc-forest-text: #335c40;
 
   /* Light surfaces — section backgrounds from Figma */
   --color-pc-mint: #f4f9f4;
@@ -53,4 +53,31 @@ body {
 img {
   max-width: 100%;
   display: block;
+}
+
+/* Shared section typography — match home page */
+@layer components {
+  .pc-eyebrow {
+    @apply text-sm font-extrabold uppercase tracking-[0.18em] text-pc-green sm:text-base;
+  }
+
+  .pc-eyebrow-light {
+    @apply text-sm font-extrabold uppercase tracking-[0.18em] text-white/80 sm:text-base;
+  }
+
+  .pc-heading {
+    @apply mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] text-pc-green sm:text-[48px] lg:text-[56px];
+  }
+
+  .pc-heading-dark {
+    @apply mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] text-pc-forest-text sm:text-[48px] lg:text-[56px];
+  }
+
+  .pc-heading-light {
+    @apply mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] text-white sm:text-[48px] lg:text-[56px];
+  }
+
+  .pc-sub {
+    @apply mt-3 text-[15px] leading-relaxed text-pc-muted;
+  }
 }

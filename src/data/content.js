@@ -313,7 +313,7 @@ export const dummy = {
   aboutTeam: '/home/our-team.png',
   process: '/home/treatment-professional.png',
   footerTeam: '/home/our-team.png',
-  logo: '/home/logo.png',
+  logo: '/home/Pestcure%20logo%20new.png',
   whyChoose: '/home/why-choose.png',
   cert: '/home/why-choose.png',
 }

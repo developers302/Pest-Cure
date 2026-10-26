@@ -3,13 +3,9 @@ import { futureGoals } from '../../data/content'
 export default function FutureGoals() {
   return (
     <section className="bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-pc-green">
-          Future Goals
-        </p>
-        <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-pc-forest-text sm:text-4xl">
-          Looking ahead. Growing with care.
-        </h2>
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <p className="pc-eyebrow">Future Goals</p>
+        <h2 className="pc-heading">Looking ahead. Growing with care.</h2>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {futureGoals.map((goal) => (

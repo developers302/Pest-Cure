@@ -33,7 +33,7 @@ export default function GatewayPage() {
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-12 font-sans sm:px-6 lg:px-8">
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80"
+          src="/home/hero.png"
           alt=""
           className="h-full w-full object-cover"
         />
@@ -41,51 +41,13 @@ export default function GatewayPage() {
       </div>
 
       <div className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center text-white">
-        {/* Centered white logo block */}
         <div className="mb-10 flex flex-col items-center">
-          <svg
-            width="72"
-            height="78"
-            viewBox="0 0 48 52"
-            fill="none"
-            aria-hidden
-          >
-            <path
-              d="M24 2L42 10V24C42 36 33.5 46.5 24 50C14.5 46.5 6 36 6 24V10L24 2Z"
-              fill="#ffffff"
-              fillOpacity="0.95"
-            />
-            <path
-              d="M24 8L36 13.5V24C36 32.5 30.5 40 24 43C17.5 40 12 32.5 12 24V13.5L24 8Z"
-              fill="#06361D"
-            />
-            <text
-              x="24"
-              y="23"
-              textAnchor="middle"
-              fill="#ffffff"
-              fontSize="7"
-              fontWeight="800"
-              fontFamily="Plus Jakarta Sans, sans-serif"
-            >
-              PEST
-            </text>
-            <text
-              x="24"
-              y="31"
-              textAnchor="middle"
-              fill="#ffffff"
-              fontSize="7"
-              fontWeight="800"
-              fontFamily="Plus Jakarta Sans, sans-serif"
-            >
-              CURE
-            </text>
-          </svg>
-          <p className="mt-3 text-xs font-bold uppercase tracking-[0.28em] text-white">
-            Rest Assured
-          </p>
-          <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.18em] text-white/70">
+          <img
+            src="/home/Pestcure%20logo%20new.png"
+            alt="Pest Cure"
+            className="h-24 w-auto object-contain drop-shadow-lg sm:h-28"
+          />
+          <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.18em] text-white/70">
             Pest Control, Done Right.
           </p>
         </div>

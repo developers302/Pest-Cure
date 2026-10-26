@@ -41,15 +41,11 @@ export default function WhyChoosePage() {
           </svg>
         </div>
         <div className="relative mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-pc-green">
-            Why Choose Pestcure
-          </p>
+          <p className="pc-eyebrow">Why Choose Pestcure</p>
           <div className="mx-auto mt-6 flex h-16 w-16 items-center justify-center rounded-full border-2 border-pc-green/50 bg-white/10 text-pc-green">
             <Icon className="h-8 w-8" strokeWidth={1.75} />
           </div>
-          <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-            {item.title}
-          </h1>
+          <h1 className="pc-heading-light mt-5">{item.title}</h1>
           <p className="mx-auto mt-4 max-w-2xl text-white/85">{item.intro}</p>
         </div>
       </section>
@@ -89,9 +85,7 @@ export default function WhyChoosePage() {
           </div>
 
           <div className="mt-10">
-            <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-pc-green">
-              More reasons to choose us
-            </p>
+            <p className="pc-eyebrow text-center">More reasons to choose us</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               {others.map((other) => {
                 const OtherIcon = icons[other.icon] || Award

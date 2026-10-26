@@ -3,12 +3,12 @@ import { coteItems } from '../data/content'
 export default function Cote() {
   return (
     <section className="bg-pc-sage">
-      <div className="mx-auto max-w-7xl px-4 pb-16 pt-4 sm:px-6 lg:px-8 lg:pb-24">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-pc-green">
+      <div className="mx-auto max-w-7xl px-4 pb-12 pt-2 sm:px-6 lg:px-8 lg:pb-16">
+        <div className="text-left">
+          <p className="pc-eyebrow">
             Our Code Of Excellence • COTE
           </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-pc-forest-text sm:text-4xl">
+          <h2 className="pc-heading lg:whitespace-nowrap">
             Good Service Is In The Details.
           </h2>
         </div>

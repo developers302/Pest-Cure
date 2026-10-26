@@ -10,15 +10,15 @@ const certs = [
 export default function Certifications() {
   return (
     <section id="certifications" className="bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-pc-green">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="text-left">
+          <p className="pc-eyebrow">
             Certifications
           </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-pc-forest-text sm:text-4xl">
+          <h2 className="pc-heading lg:whitespace-nowrap">
             Standards That Stand Behind Our Service.
           </h2>
-          <p className="mt-3 text-pc-muted">
+          <p className="mt-3 max-w-2xl text-pc-muted">
             A commitment to quality, professional practice and continuous care.
           </p>
         </div>

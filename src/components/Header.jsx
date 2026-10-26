@@ -19,8 +19,8 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="bg-pc-forest-deep text-sm text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
+      <div className="bg-pc-forest-deep text-xs text-white sm:text-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-0.5 sm:px-6 lg:px-8">
           <p className="font-medium tracking-wide">
             {phones[0]} <span className="mx-1 opacity-60">|</span> {phones[1]}
           </p>
@@ -34,7 +34,7 @@ export default function Header() {
       </div>
 
       <div className="border-b border-black/5 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-0.5 sm:px-6 lg:px-8">
           <Link to="/home" className="shrink-0" onClick={() => setOpen(false)}>
             <Logo />
           </Link>
@@ -64,7 +64,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <a
               href={`tel:${phones[0].replace(/\s/g, '')}`}
-              className="hidden rounded-full bg-pc-green px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-pc-green-dark sm:inline-flex"
+              className="hidden rounded-full bg-pc-green px-5 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-pc-green-dark sm:inline-flex"
             >
               Call now
             </a>

@@ -30,7 +30,7 @@ export default function AboutHero() {
         <p className="text-sm text-white/90 sm:text-base">
           A trusted name in safe, eco-friendly pest control, Pan India.
         </p>
-        <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl lg:leading-tight">
+        <h1 className="mt-5 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
           Protecting Homes &amp; Businesses From Pests Since{' '}
           <span className="text-pc-green">2001</span>
         </h1>

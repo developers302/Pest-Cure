@@ -15,12 +15,8 @@ export default function Founder() {
             </div>
 
             <div className="flex flex-col justify-center px-6 pb-10 pt-2 text-white sm:px-10 lg:px-12 lg:py-12">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">
-                Founder
-              </p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Ranjan A. Sapraa
-              </h2>
+              <p className="pc-eyebrow-light">Founder</p>
+              <h2 className="pc-heading-light">Ranjan A. Sapraa</h2>
               <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">
                 Draft Quote
               </p>

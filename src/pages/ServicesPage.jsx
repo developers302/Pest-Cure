@@ -43,10 +43,10 @@ export default function ServicesPage() {
                   : 'All services'}
             </p>
           ) : null}
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+          <h1 className="text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
             {heroTitle}
           </h1>
-          <p className="mt-3 text-white/85">{heroSub}</p>
+          <p className="mt-3 text-[15px] leading-relaxed text-white/85">{heroSub}</p>
         </div>
 
         <div className="relative z-10 mx-auto -mb-7 max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -30,10 +30,10 @@ export default function ServiceDetailPage() {
           </svg>
         </div>
         <div className="relative mx-auto max-w-4xl px-4 pb-24 pt-14 text-center sm:px-6 sm:pb-28 sm:pt-16 lg:px-8">
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h1 className="text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
             Find the right pest solution
           </h1>
-          <p className="mt-3 text-white/85">
+          <p className="mt-3 text-[15px] leading-relaxed text-white/85">
             From your home or business, find the right solution for your space.
           </p>
         </div>
@@ -56,10 +56,8 @@ export default function ServiceDetailPage() {
             <span className="font-medium text-pc-forest-text">{service.title}</span>
           </p>
 
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-pc-forest-text sm:text-4xl">
-            {service.title}
-          </h2>
-          <p className="mt-3 max-w-3xl text-pc-muted">{detail.intro}</p>
+          <h2 className="pc-heading mt-4">{service.title}</h2>
+          <p className="pc-sub max-w-3xl">{detail.intro}</p>
 
           {/* Image + highlight */}
           <div className="mt-8 grid gap-5 lg:grid-cols-2">

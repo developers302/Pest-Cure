@@ -18,7 +18,7 @@ export default function TypeStep({ space, onBack, onSelect }) {
       </button>
 
       <div className="text-center">
-        <h2 className="text-2xl font-extrabold tracking-tight text-pc-forest-text sm:text-3xl">
+        <h2 className="pc-heading-dark">
           What type of {isResidential ? 'residential' : 'commercial'} space?
         </h2>
         <p className="mt-2 text-pc-muted">

@@ -26,9 +26,7 @@ export default function BlogDetailPage() {
           <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-pc-green backdrop-blur-sm">
             {post.categoryLabel}
           </span>
-          <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-tight">
-            {post.title}
-          </h1>
+          <h1 className="pc-heading-light mt-5">{post.title}</h1>
         </div>
       </section>
 

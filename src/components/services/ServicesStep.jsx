@@ -99,7 +99,7 @@ export default function ServicesStep({ space, spaceType, onBack }) {
       </div>
 
       <div className="mt-10">
-        <h2 className="text-2xl font-extrabold tracking-tight text-pc-forest-text sm:text-3xl">
+        <h2 className="pc-heading-dark">
           {filtered.length} services, one trusted team
         </h2>
         <p className="mt-2 text-sm text-pc-muted">
