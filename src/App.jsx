@@ -11,6 +11,7 @@ import BlogPage from './pages/BlogPage'
 import BlogDetailPage from './pages/BlogDetailPage'
 import WhyChoosePage from './pages/WhyChoosePage'
 import ServiceDetailPage from './pages/ServiceDetailPage'
+import SubServiceDetailPage from './pages/SubServiceDetailPage'
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/home" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/:slug/:subSlug" element={<SubServiceDetailPage />} />
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/why-choose/:slug" element={<WhyChoosePage />} />

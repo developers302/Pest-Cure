@@ -32,9 +32,9 @@ export const aboutStats = [
 
 export const historyMilestones = [
   { year: '2001', text: 'Pest Cure founded in Delhi NCR', filled: true },
-  { year: 'Add year', text: 'Milestone placeholder', filled: false },
   { year: '2010', text: "Years that built PestCure's foundation", filled: true },
   { year: '2026', text: '25 years, Pan India', filled: true },
+  { year: 'Add year', text: 'Milestone placeholder', filled: false },
 ]
 
 export const futureGoals = [

@@ -9,6 +9,7 @@ import {
   HeartPulse,
   Home,
   Landmark,
+  Leaf,
   Pill,
   Rat,
   ShieldCheck,
@@ -47,6 +48,7 @@ const map = {
   fly: Bug,
   bird: Bird,
   spray: SprayCan,
+  leaf: Leaf,
 }
 
 export default function ServiceIcon({ name, className = 'h-5 w-5' }) {

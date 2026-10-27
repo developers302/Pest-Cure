@@ -1,0 +1,430 @@
+/** Master service catalog — category → sub-services (from Master Service List). */
+
+const img = {
+  termite:
+    'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80',
+  cockroach:
+    'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80',
+  combined:
+    'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80',
+  ant: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80',
+  spider:
+    'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80',
+  bedbug:
+    'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80',
+  lizard:
+    'https://images.unsplash.com/photo-1504450874802-0ba2bcd9b5ae?w=1200&q=80',
+  fly: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=1200&q=80',
+  mosquito:
+    'https://images.unsplash.com/photo-1527090425802-80e7f72e4a7d?w=1200&q=80',
+  steam:
+    'https://images.unsplash.com/photo-1581578022573-37c6c4c4d1a0?w=1200&q=80',
+  weed: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&q=80',
+  rat: 'https://images.unsplash.com/photo-1584556812952-905ffd0b261f?w=1200&q=80',
+  wasp: 'https://images.unsplash.com/photo-1563281577-a7be47e20db9?w=1200&q=80',
+  bird: 'https://images.unsplash.com/photo-1444464666168-49d633b86797?w=1200&q=80',
+  sanitization:
+    'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1200&q=80',
+  grill:
+    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80',
+}
+
+function makeDetail(title, opts = {}) {
+  const short = title.replace(/^(EFPC|GPC|EPC)\s+/i, '')
+  return {
+    intro:
+      opts.intro ||
+      `${title} — planned carefully for your space, with clear next steps and lasting care.`,
+    highlightTitle:
+      opts.highlightTitle || 'Look beneath the surface. Plan for the source.',
+    highlightText:
+      opts.highlightText ||
+      `We inspect how ${short.toLowerCase()} shows up in your property, then build a site-led plan that fits residential, commercial or industrial use.`,
+    infoTitle: opts.infoTitle || 'Quiet activity. Visible impact.',
+    infoBullets: opts.infoBullets || [
+      'Early signs are easy to miss without a trained eye',
+      'Activity often spreads from hidden harbourage',
+      'Moisture, food access and gaps invite return visits',
+      'A clear plan protects people, stock and structures',
+    ],
+    strategyTitle:
+      opts.strategyTitle || 'Treat the affected areas with a site-led plan.',
+    strategyText:
+      opts.strategyText ||
+      'Inspection first, then targeted treatment, aftercare guidance and follow-up where needed.',
+    visitTitle: opts.visitTitle || 'What happens during a visit.',
+    visitSteps: opts.visitSteps || [
+      'Inspect the visible evidence',
+      'Explain the proposed work',
+      'Treat the agreed locations',
+      'Review and prevent recurrence',
+    ],
+    prepTitle: opts.prepTitle || 'A little preparation helps.',
+    prepTips: opts.prepTips || [
+      'Keep affected areas accessible',
+      'Note where you have seen activity',
+      'Clear clutter around treatment zones if you can',
+      'Share photos ahead of the visit when possible',
+    ],
+    formTitle: opts.formTitle || `Let's discuss ${short.toLowerCase()}.`,
+    formMessageLabel: opts.formMessageLabel || 'What are you seeing?',
+    formMessagePlaceholder:
+      opts.formMessagePlaceholder ||
+      'Tell us the property type, rooms affected and how long it has been going on',
+    formButton: opts.formButton || 'Send enquiry',
+  }
+}
+
+function sub(id, title, sectors, notes, image) {
+  return {
+    id,
+    title,
+    sectors,
+    notes:
+      notes ||
+      'Suitable across listed property types — we confirm fit during inspection.',
+    image: image || img.combined,
+    detail: makeDetail(title),
+  }
+}
+
+export const serviceCategories = [
+  {
+    id: 'termite-control',
+    title: 'Termite Control',
+    group: 'Wood & building care',
+    desc: 'Targeted treatment for wood and termite-prone areas in homes and sites.',
+    icon: 'termite',
+    sectors: ['Residential', 'Commercial', 'Industrial'],
+    image: img.termite,
+    detail: makeDetail('Termite Control', {
+      intro:
+        'Protect timber and structures with a clear, site-led termite plan — from inspection to lasting prevention.',
+      highlightTitle: 'Look beneath the surface. Plan for the source.',
+      highlightText:
+        'Termites work quietly. We check risk points, explain findings and treat the areas that matter for your property type.',
+      infoTitle: 'Quiet activity. Visible damage.',
+      infoBullets: [
+        'Mud tubes along walls and foundations',
+        'Hollow-sounding or damaged wood',
+        'Discarded wings near windows and doors',
+        'Risk during construction, renovation and post-build stages',
+      ],
+      strategyTitle: 'Treat the affected areas with a site-led plan.',
+      strategyText:
+        'Whether pre-construction, post-construction, renovation or reticulation — we match the method to the stage of your building.',
+      formTitle: "Let's discuss termite signs.",
+    }),
+    subServices: [
+      sub(
+        'post-construction',
+        'Post-Construction Termite Treatment',
+        ['Residential', 'Commercial', 'Industrial'],
+        'All listed property types after construction is complete.',
+        img.termite,
+      ),
+      sub(
+        'pre-construction',
+        'Pre-Construction Termite Treatment',
+        ['Residential', 'Commercial', 'Industrial'],
+        'Applied during foundation / pre-build stages for lasting protection.',
+        img.termite,
+      ),
+      sub(
+        'during-renovation',
+        'Termite Treatment During Renovation',
+        ['Residential', 'Commercial', 'Industrial'],
+        'Ideal when floors, walls or woodwork are opened during renovation.',
+        img.termite,
+      ),
+      sub(
+        'reticulation-system',
+        'Reticulation Termite Treatment / System',
+        ['Residential', 'Commercial', 'Industrial'],
+        'Pipe-based system for ongoing termite management around the structure.',
+        img.termite,
+      ),
+    ],
+  },
+  {
+    id: 'general-pest-control',
+    title: 'General Pest Control',
+    group: 'Everyday pest care',
+    desc: 'Cockroach-focused general pest care for homes, offices and workplaces.',
+    icon: 'bug',
+    sectors: ['Residential', 'Commercial', 'Industrial', 'Offices'],
+    image: img.cockroach,
+    detail: makeDetail('General Pest Control', {
+      intro:
+        'Reliable cockroach and general pest care for kitchens, wet areas and shared spaces.',
+      formTitle: "Let's discuss cockroach signs.",
+    }),
+    subServices: [
+      sub(
+        'epc-cockroach',
+        'EPC Cockroach Control',
+        ['Residential', 'Commercial', 'Industrial', 'Offices'],
+        'Eco-oriented cockroach control for kitchens and wet zones.',
+        img.cockroach,
+      ),
+      sub(
+        'gpc-cockroach',
+        'GPC Cockroach Control',
+        ['Residential', 'Commercial', 'Industrial', 'Offices'],
+        'General pest cockroach treatment for homes, offices and commercial sites.',
+        img.cockroach,
+      ),
+    ],
+  },
+  {
+    id: 'combined-pest-control',
+    title: 'Combined Pest Control',
+    group: 'Multi-pest packages',
+    desc: 'Bundled plans for crawling pests, rats, lizards and mosquitoes together.',
+    icon: 'shield',
+    sectors: ['Residential', 'Commercial', 'Industrial'],
+    image: img.combined,
+    detail: makeDetail('Combined Pest Control', {
+      intro:
+        'One plan covering multiple pests — useful when several issues show up in the same space.',
+      formTitle: "Let's plan a combined treatment.",
+    }),
+    subServices: [
+      sub(
+        'efpc-crawling-lizard',
+        'EFPC Crawling Pests + Lizard Control',
+        ['Residential', 'Commercial', 'Industrial'],
+        undefined,
+        img.lizard,
+      ),
+      sub(
+        'efpc-crawling-rat-lizard-mosquito',
+        'EFPC Crawling Pests + Rat + Lizard + Mosquito Control',
+        ['Residential', 'Commercial', 'Industrial'],
+        undefined,
+        img.combined,
+      ),
+      sub(
+        'efpc-crawling-rat',
+        'EFPC Crawling Pests + Rat Control',
+        ['Residential', 'Commercial', 'Industrial'],
+        undefined,
+        img.rat,
+      ),
+      sub(
+        'efpc-crawling-rat-lizard',
+        'EFPC Crawling Pests + Rat + Lizard Control',
+        ['Residential', 'Commercial', 'Industrial'],
+        undefined,
+        img.combined,
+      ),
+      sub(
+        'gpc-crawling-multi',
+        'GPC Crawling Pests + Rat + Lizards + Centipedes + Earthworms',
+        ['Residential', 'Commercial', 'Industrial'],
+        undefined,
+        img.combined,
+      ),
+    ],
+  },
+  {
+    id: 'single-pest-control',
+    title: 'Single-Pest Control',
+    group: 'Targeted pest care',
+    desc: 'Focused treatments for one pest type — ants, spiders, bed bugs, flies and more.',
+    icon: 'bug',
+    sectors: ['Residential', 'Commercial', 'Industrial'],
+    image: img.ant,
+    detail: makeDetail('Single-Pest Control', {
+      intro:
+        'Choose a focused treatment when you know the pest — precise care without unnecessary extras.',
+      formTitle: "Let's discuss your pest issue.",
+    }),
+    subServices: [
+      sub('efpc-red-ant', 'EFPC Red Ant Control', ['Residential', 'Commercial', 'Industrial'], undefined, img.ant),
+      sub('cockroach-ant-spider', 'Cockroaches + Ants + Spiders', ['Residential', 'Commercial', 'Industrial'], undefined, img.combined),
+      sub('spider-control', 'Spider Control Service', ['Residential', 'Commercial', 'Industrial'], undefined, img.spider),
+      sub('gpc-bed-bug', 'GPC Bed Bug Control', ['Residential', 'Commercial'], undefined, img.bedbug),
+      sub('gpc-lizard', 'GPC Lizard Control', ['Residential', 'Commercial', 'Industrial'], undefined, img.lizard),
+      sub('gpc-mite', 'GPC Mite Control', ['Residential'], 'Mostly residential interiors and soft furnishings.', img.bedbug),
+      sub('efpc-silverfish', 'EFPC Silverfish Control', ['Residential'], 'Often homes with books, wardrobes and damp corners.', img.combined),
+      sub('gpc-black-ant', 'GPC Black Ant Control', ['Residential', 'Commercial', 'Industrial'], undefined, img.ant),
+      sub('fly-control', 'Fly Control', ['Residential', 'Commercial', 'Industrial'], undefined, img.fly),
+      sub('efpc-mosquito', 'EFPC Mosquito Control', ['Residential', 'Commercial', 'Industrial'], undefined, img.mosquito),
+    ],
+  },
+  {
+    id: 'specialist-treatment',
+    title: 'Specialist Treatment',
+    group: 'Specialist care',
+    desc: 'Steam, fungus and sewer-fly specialist treatments for tougher indoor issues.',
+    icon: 'flame',
+    sectors: ['Residential', 'Commercial'],
+    image: img.steam,
+    detail: makeDetail('Specialist Treatment', {
+      intro:
+        'Specialist methods for bed bugs, fungus and sewer flies — chosen when standard treatment is not enough.',
+      formTitle: "Let's discuss a specialist visit.",
+    }),
+    subServices: [
+      sub('steam-bed-bugs', 'Steam Treatment for Bed Bugs', ['Commercial', 'Residential'], 'Useful for mattresses, seams and sensitive spaces.', img.steam),
+      sub('gpc-fungus', 'GPC Fungus Treatment', ['Residential'], 'Indoor fungus concerns in damp residential spaces.', img.steam),
+      sub('efpc-sewer-fly', 'EFPC Sewer Fly Control', ['Residential'], 'Drains and wet areas where sewer flies breed.', img.fly),
+    ],
+  },
+  {
+    id: 'outdoor-vegetation-control',
+    title: 'Outdoor / Vegetation Control',
+    group: 'Outdoor care',
+    desc: 'Weed control for gardens, edges and outdoor residential spaces.',
+    icon: 'leaf',
+    sectors: ['Residential'],
+    image: img.weed,
+    detail: makeDetail('Outdoor / Vegetation Control', {
+      intro: 'Outdoor weed management for residential plots, edges and open areas.',
+      formTitle: "Let's discuss outdoor weed care.",
+    }),
+    subServices: [
+      sub('gpc-weed', 'GPC Weed Control', ['Residential'], 'Residential gardens, edges and open plots.', img.weed),
+    ],
+  },
+  {
+    id: 'rodent-control',
+    title: 'Rodent Control',
+    group: 'Rodent care',
+    desc: 'Rat control with bait stations for homes, workplaces and industrial sites.',
+    icon: 'rat',
+    sectors: ['Residential', 'Commercial', 'Industrial'],
+    image: img.rat,
+    detail: makeDetail('Rodent Control', {
+      intro:
+        'Rodent control with bait stations and entry-point awareness for lasting protection.',
+      formTitle: "Let's discuss rodent signs.",
+    }),
+    subServices: [
+      sub(
+        'gpc-rat-bait',
+        'GPC Rat Control with Bait Stations',
+        ['Residential', 'Commercial', 'Industrial'],
+        'Homes, warehouses, godowns and commercial premises.',
+        img.rat,
+      ),
+    ],
+  },
+  {
+    id: 'stinging-insect-control',
+    title: 'Stinging-Insect Control',
+    group: 'Stinging insects',
+    desc: 'Wasp treatment for nests and outdoor risk zones around the home.',
+    icon: 'bug',
+    sectors: ['Residential'],
+    image: img.wasp,
+    detail: makeDetail('Stinging-Insect Control', {
+      intro: 'Careful wasp nest treatment for residential outdoor and wall areas.',
+      formTitle: "Let's discuss wasp activity.",
+    }),
+    subServices: [
+      sub('gpc-wasp', 'GPC Wasp Treatment', ['Residential'], 'Residential eaves, walls and garden structures.', img.wasp),
+    ],
+  },
+  {
+    id: 'bird-deterrent',
+    title: 'Bird Deterrent / Repair / Installation',
+    group: 'Bird management',
+    desc: 'Bird-Away spikes and framework systems — new install or repair.',
+    icon: 'bird',
+    sectors: ['Residential', 'Commercial', 'Industrial'],
+    image: img.bird,
+    detail: makeDetail('Bird Deterrent', {
+      intro:
+        'Humane bird deterrents for ledges, roofs and outdoor structures — install or repair.',
+      formTitle: "Let's discuss bird issues.",
+    }),
+    subServices: [
+      sub('bird-spikes-repair', 'Bird-Away Spikes — Repair', ['Residential', 'Commercial', 'Industrial'], undefined, img.bird),
+      sub(
+        'bird-framework',
+        'Bird-Away Framework System (Repair & New Installation)',
+        ['Residential', 'Commercial', 'Industrial'],
+        undefined,
+        img.bird,
+      ),
+      sub(
+        'bird-without-framework',
+        'Bird-Away System Without Framework (Repair & New Installation)',
+        ['Residential', 'Commercial', 'Industrial'],
+        undefined,
+        img.bird,
+      ),
+    ],
+  },
+  {
+    id: 'hygiene-sanitization',
+    title: 'Hygiene / Sanitization',
+    group: 'Hygiene care',
+    desc: 'Sanitization services for homes, workplaces and shared facilities.',
+    icon: 'spray',
+    sectors: ['Residential', 'Commercial', 'Industrial'],
+    image: img.sanitization,
+    detail: makeDetail('Hygiene / Sanitization', {
+      intro: 'Surface sanitization for cleaner, healthier residential and commercial spaces.',
+      formTitle: "Let's plan sanitization.",
+    }),
+    subServices: [
+      sub(
+        'sanitization',
+        'Sanitization Services',
+        ['Residential', 'Commercial', 'Industrial'],
+        'Homes, offices, warehouses and high-touch commercial areas.',
+        img.sanitization,
+      ),
+    ],
+  },
+  {
+    id: 'safety-protective-installation',
+    title: 'Safety / Protective Installation',
+    group: 'Home safety',
+    desc: 'Invisible grill installation for residential balconies and openings.',
+    icon: 'shield',
+    sectors: ['Residential'],
+    image: img.grill,
+    detail: makeDetail('Invisible Grill', {
+      intro:
+        'Invisible grill for residential balconies and openings — protection without blocking the view.',
+      formTitle: "Let's discuss invisible grill.",
+    }),
+    subServices: [
+      sub(
+        'invisible-grill',
+        'Invisible Grill',
+        ['Residential'],
+        'Residential: villas, independent houses, builder floors, duplexes, penthouses, bungalows.',
+        img.grill,
+      ),
+    ],
+  },
+]
+
+export function getCategory(slug) {
+  return serviceCategories.find((c) => c.id === slug) || null
+}
+
+export function getSubService(categorySlug, subSlug) {
+  const category = getCategory(categorySlug)
+  if (!category) return null
+  const subItem = category.subServices.find((s) => s.id === subSlug)
+  if (!subItem) return null
+  return { category, subService: subItem }
+}
+
+/** Flat list for wizard cards (categories). */
+export const pestServices = serviceCategories.map((c) => ({
+  id: c.id,
+  title: c.title,
+  desc: c.desc,
+  icon: c.icon,
+  tags: c.sectors.filter((s) => s === 'Residential' || s === 'Commercial' || s === 'Industrial' || s === 'Offices'),
+  solid: false,
+  image: c.image,
+  subCount: c.subServices.length,
+}))

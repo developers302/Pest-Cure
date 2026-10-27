@@ -33,7 +33,7 @@ export default function GatewayPage() {
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-12 font-sans sm:px-6 lg:px-8">
       <div className="absolute inset-0">
         <img
-          src="/home/hero.png"
+          src="/home/ForkPage.png"
           alt=""
           className="h-full w-full object-cover"
         />
