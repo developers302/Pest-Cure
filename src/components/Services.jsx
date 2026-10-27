@@ -34,6 +34,22 @@ export default function Services() {
                 alt="Why choose Pestcure — 25 years, ISO 9001, instant response, 24 friendly support"
                 className="w-full object-contain"
               />
+              {/* Mask green label text (ISO + Instant Response) → same blue as other marks */}
+              <div
+                className="pointer-events-none absolute bottom-0 left-[25%] right-[25%] flex h-[18%] items-end justify-between gap-1 bg-gradient-to-t from-white via-white to-transparent pb-[1%] sm:pb-[2%]"
+                aria-hidden
+              >
+                <span className="w-1/2 text-center text-[7px] font-bold uppercase leading-tight tracking-wide text-[#1E5A9A] sm:text-[9px]">
+                  9001
+                  <br />
+                  Certified
+                </span>
+                <span className="w-1/2 text-center text-[7px] font-bold uppercase leading-tight tracking-wide text-[#1E5A9A] sm:text-[9px]">
+                  Instant
+                  <br />
+                  Response
+                </span>
+              </div>
               <div className="absolute inset-0 grid grid-cols-4">
                 {whyChoose.map((item) => (
                   <Link

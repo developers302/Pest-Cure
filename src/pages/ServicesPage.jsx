@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import ContactCTA from '../components/ContactCTA'
 import StepIndicator from '../components/services/StepIndicator'
 import SpaceStep from '../components/services/SpaceStep'
@@ -6,9 +7,19 @@ import TypeStep from '../components/services/TypeStep'
 import ServicesStep from '../components/services/ServicesStep'
 
 export default function ServicesPage() {
+  const location = useLocation()
   const [step, setStep] = useState(1)
   const [space, setSpace] = useState(null)
   const [spaceType, setSpaceType] = useState(null)
+
+  // Always start at Space step when opening /services
+  useEffect(() => {
+    if (location.pathname === '/services') {
+      setStep(1)
+      setSpace(null)
+      setSpaceType(null)
+    }
+  }, [location.key, location.pathname])
 
   return (
     <>
@@ -71,12 +82,13 @@ export default function ServicesPage() {
               }}
             />
           )}
-          {step === 2 && (
+          {step === 2 && space && (
             <TypeStep
               space={space}
               onBack={() => {
                 setStep(1)
                 setSpace(null)
+                setSpaceType(null)
               }}
               onSelect={(type) => {
                 setSpaceType(type)
@@ -84,11 +96,14 @@ export default function ServicesPage() {
               }}
             />
           )}
-          {step === 3 && (
+          {step === 3 && space && (
             <ServicesStep
               space={space}
               spaceType={spaceType}
-              onBack={() => setStep(2)}
+              onBack={() => {
+                setSpaceType(null)
+                setStep(2)
+              }}
             />
           )}
         </div>

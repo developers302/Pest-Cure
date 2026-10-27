@@ -16,9 +16,7 @@ export default function ServiceDetailLayout({
   notes,
   children,
 }) {
-  const tags = highlightTags.length
-    ? highlightTags
-    : sectors.slice(0, 4)
+  const tags = highlightTags.length ? highlightTags : sectors.slice(0, 4)
 
   return (
     <>
@@ -52,7 +50,7 @@ export default function ServiceDetailLayout({
           <h1 className="text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
             Find the right pest solution
           </h1>
-          <p className="mt-3 text-[15px] leading-relaxed text-white/85">
+          <p className="mt-3 text-base leading-relaxed text-white/85 sm:text-lg">
             From your home or business, find the right solution for your space.
           </p>
         </div>
@@ -73,7 +71,7 @@ export default function ServiceDetailLayout({
 
           <p className="text-sm text-pc-muted">
             {breadcrumbs.map((crumb, i) => (
-              <span key={crumb.to || crumb.label}>
+              <span key={`${crumb.label}-${i}`}>
                 {i > 0 ? <span className="mx-1.5">/</span> : null}
                 {crumb.to ? (
                   <Link to={crumb.to} className="hover:text-pc-green">
@@ -128,17 +126,19 @@ export default function ServiceDetailLayout({
                 <h3 className="text-lg font-extrabold text-pc-forest-text">
                   {detail.infoTitle}
                 </h3>
-                <ul className="mt-4 space-y-3">
-                  {detail.infoBullets.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-3 text-sm leading-relaxed text-pc-body"
-                    >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pc-green" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                {detail.infoBullets?.length ? (
+                  <ul className="mt-4 space-y-3">
+                    {detail.infoBullets.map((item) => (
+                      <li
+                        key={item}
+                        className="flex gap-3 text-sm leading-relaxed text-pc-body"
+                      >
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pc-green" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
 
               <div className="rounded-2xl bg-pc-green-mid p-6 text-white sm:p-7">
@@ -166,6 +166,24 @@ export default function ServiceDetailLayout({
                   ))}
                 </ul>
               </div>
+
+              {detail.products?.length ? (
+                <div className="rounded-2xl border border-black/5 bg-white p-6 sm:p-7">
+                  <h3 className="text-lg font-extrabold text-pc-forest-text">
+                    Products we use
+                  </h3>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {detail.products.map((product) => (
+                      <span
+                        key={product}
+                        className="rounded-full bg-[#EEF1EE] px-3 py-1.5 text-xs font-semibold text-pc-forest-text"
+                      >
+                        {product}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
             </div>
 
             <div className="space-y-5 lg:sticky lg:top-28">

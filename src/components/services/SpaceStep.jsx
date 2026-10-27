@@ -19,7 +19,11 @@ export default function SpaceStep({ onSelect }) {
           <button
             key={space.id}
             type="button"
-            onClick={() => onSelect(space.id)}
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              onSelect(space.id)
+            }}
             className="group flex h-full min-h-[420px] flex-col overflow-hidden rounded-[20px] border-[1.5px] border-[#D3E6D8] bg-white text-left transition hover:border-pc-green/50 hover:shadow-lg sm:min-h-[440px]"
           >
             <div className="aspect-[16/10] w-full overflow-hidden bg-pc-mint">

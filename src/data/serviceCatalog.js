@@ -72,10 +72,11 @@ function makeDetail(title, opts = {}) {
       opts.formMessagePlaceholder ||
       'Tell us the property type, rooms affected and how long it has been going on',
     formButton: opts.formButton || 'Send enquiry',
+    products: opts.products || null,
   }
 }
 
-function sub(id, title, sectors, notes, image) {
+function sub(id, title, sectors, notes, image, detailOverride = {}) {
   return {
     id,
     title,
@@ -84,7 +85,7 @@ function sub(id, title, sectors, notes, image) {
       notes ||
       'Suitable across listed property types — we confirm fit during inspection.',
     image: image || img.combined,
-    detail: makeDetail(title),
+    detail: makeDetail(title, detailOverride),
   }
 }
 
@@ -147,32 +148,122 @@ export const serviceCategories = [
     ],
   },
   {
-    id: 'general-pest-control',
-    title: 'General Pest Control',
-    group: 'Everyday pest care',
-    desc: 'Cockroach-focused general pest care for homes, offices and workplaces.',
+    id: 'cockroach-control',
+    title: 'Cockroach Gel Treatment',
+    group: 'Cockroach control',
+    desc: 'Focused gel placements for cockroaches — plus EPC and GPC options for heavier activity.',
     icon: 'bug',
     sectors: ['Residential', 'Commercial', 'Industrial', 'Offices'],
     image: img.cockroach,
-    detail: makeDetail('General Pest Control', {
+    detail: makeDetail('Cockroach Gel Treatment', {
       intro:
-        'Reliable cockroach and general pest care for kitchens, wet areas and shared spaces.',
+        'Precise gel baiting for kitchens and wet areas — small placements that target where cockroaches hide.',
+      highlightTitle: 'Small placements. A focused approach.',
+      highlightText:
+        'Gel is applied in cracks, corners and harbourage points — so treatment reaches the colony, not only the cockroaches you see.',
+      infoTitle: 'Hidden pests. Familiar places.',
+      infoBullets: [
+        'Kitchens, under sinks and behind appliances',
+        'Warm, moist corners and cabinet voids',
+        'Night-time activity you may only glimpse',
+        'Trails that return if the colony is left untreated',
+      ],
+      strategyTitle: 'Treat the hiding places, not just the sightings.',
+      strategyText:
+        'We map activity, place gel strategically and guide you on what to expect as the colony responds over the following days.',
+      visitTitle: 'What happens during a visit',
+      visitSteps: [
+        'Inspect kitchens and wet-area harbourage',
+        'Place gel in agreed treatment points',
+        'Guide you on cleaning and follow-up timing',
+        'Review results and plan next steps if needed',
+      ],
       formTitle: "Let's discuss cockroach signs.",
+      formMessageLabel: 'Where are you seeing cockroaches?',
+      formMessagePlaceholder:
+        'e.g. kitchen, bathroom, how often, day or night sightings',
+      formButton: 'Send enquiry',
     }),
     subServices: [
       sub(
         'epc-cockroach',
         'EPC Cockroach Control',
         ['Residential', 'Commercial', 'Industrial', 'Offices'],
-        'Eco-oriented cockroach control for kitchens and wet zones.',
+        'Enhanced residual treatment for heavy cockroach problems.',
         img.cockroach,
+        {
+          intro:
+            'An enhanced approach for heavy cockroach activity — residual treatment with clear follow-through.',
+          highlightTitle:
+            'An enhanced, residual treatment for heavy cockroach problems.',
+          highlightText:
+            'When gel alone is not enough, EPC uses a stronger residual plan suited to kitchens, shared spaces and persistent colonies.',
+          infoTitle: 'The problem',
+          infoBullets: [
+            'Heavy or returning cockroach activity',
+            'Large kitchens and multi-room spread',
+            'Commercial or office wet areas under pressure',
+            'Sightings that continue after basic treatment',
+          ],
+          strategyTitle: 'Our solution',
+          strategyText:
+            'A site survey followed by residual spray and targeted placements — built for tougher infestations and lasting control.',
+          visitTitle: 'What happens during a visit',
+          visitSteps: [
+            'Survey the property and risk zones',
+            'Explain the EPC treatment plan',
+            'Apply residual spray in agreed areas',
+            'Check access points and share aftercare',
+          ],
+          products: [
+            'Residual spray concentrate',
+            'Crack & crevice gel',
+            'Flushing agent',
+            'Monitoring stations',
+          ],
+          formTitle: "Let's discuss EPC cockroach care.",
+          formButton: 'Send EPC enquiry',
+        },
       ),
       sub(
         'gpc-cockroach',
         'GPC Cockroach Control',
         ['Residential', 'Commercial', 'Industrial', 'Offices'],
-        'General pest cockroach treatment for homes, offices and commercial sites.',
+        'General treatment for routine cockroach control and upkeep.',
         img.cockroach,
+        {
+          intro:
+            'A general treatment for routine cockroach control — practical care for homes and workplaces.',
+          highlightTitle: 'A general treatment for routine cockroach control.',
+          highlightText:
+            'GPC suits regular maintenance and moderate activity — clear treatment, sensible products and simple aftercare.',
+          infoTitle: 'The problem',
+          infoBullets: [
+            'Occasional kitchen or bathroom sightings',
+            'Routine upkeep for homes and offices',
+            'Moderate activity after hygiene gaps',
+            'Prevention before a small issue grows',
+          ],
+          strategyTitle: 'Our solution',
+          strategyText:
+            'Inspection, targeted general treatment and product choices matched to the level of activity in your space.',
+          visitTitle: 'What happens during a visit',
+          visitSteps: [
+            'Inspect common cockroach harbourage',
+            'Apply general pest treatment as agreed',
+            'Place gel where it supports the plan',
+            'Share cleaning and monitoring tips',
+          ],
+          products: [
+            'General residual spray',
+            'Cockroach gel bait',
+            'Dust for voids',
+            'Bait stations',
+            'Sanitation advisory kit',
+          ],
+          formTitle: "Let's discuss GPC cockroach care.",
+          formButton: 'Send GPC enquiry',
+        },
       ),
     ],
   },
@@ -406,7 +497,9 @@ export const serviceCategories = [
 ]
 
 export function getCategory(slug) {
-  return serviceCategories.find((c) => c.id === slug) || null
+  const alias =
+    slug === 'general-pest-control' ? 'cockroach-control' : slug
+  return serviceCategories.find((c) => c.id === alias) || null
 }
 
 export function getSubService(categorySlug, subSlug) {

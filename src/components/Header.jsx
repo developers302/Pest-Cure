@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import Logo from './Logo'
@@ -16,11 +16,40 @@ function isPageActive(link, isActive) {
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
+
+  useEffect(() => {
+    let lastY = window.scrollY
+
+    const onScroll = () => {
+      const y = window.scrollY
+      if (open) {
+        setHidden(false)
+        lastY = y
+        return
+      }
+      if (y < 40) {
+        setHidden(false)
+      } else if (y > lastY + 6) {
+        setHidden(true)
+      } else if (y < lastY - 6) {
+        setHidden(false)
+      }
+      lastY = y
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [open])
 
   return (
-    <header className="sticky top-0 z-50">
+    <header
+      className={`sticky top-0 z-50 transition-transform duration-300 ${
+        hidden ? '-translate-y-full' : 'translate-y-0'
+      }`}
+    >
       <div className="bg-pc-forest-deep text-xs text-white sm:text-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-0.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
           <p className="font-medium tracking-wide">
             {phones[0]} <span className="mx-1 opacity-60">|</span> {phones[1]}
           </p>
@@ -34,7 +63,7 @@ export default function Header() {
       </div>
 
       <div className="border-b border-black/5 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-0.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
           <Link to="/home" className="shrink-0" onClick={() => setOpen(false)}>
             <Logo />
           </Link>
@@ -64,7 +93,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <a
               href={`tel:${phones[0].replace(/\s/g, '')}`}
-              className="hidden rounded-full bg-pc-green px-5 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-pc-green-dark sm:inline-flex"
+              className="hidden rounded-full bg-pc-green px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-pc-green-dark sm:inline-flex"
             >
               Call now
             </a>

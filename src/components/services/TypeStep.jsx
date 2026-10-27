@@ -1,8 +1,5 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import {
-  getSpaceLabel,
-  getTypesForSpace,
-} from '../../data/services'
+import { getSpaceLabel, getTypesForSpace } from '../../data/services'
 import { pestServices } from '../../data/serviceCatalog'
 import ServiceIcon from './ServiceIcons'
 
@@ -46,21 +43,18 @@ export default function TypeStep({ space, onBack, onSelect }) {
         </p>
       </div>
 
-      <div
-        className={`mt-10 grid gap-5 ${
-          types.length <= 3
-            ? 'sm:grid-cols-2 lg:grid-cols-3'
-            : types.length === 4
-              ? 'sm:grid-cols-2'
-              : 'sm:grid-cols-2 lg:grid-cols-3'
-        }`}
-      >
+      {/* Same card size for Residential / Commercial / Industrial / Government */}
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {types.map((type) => (
           <button
             key={type.id}
             type="button"
-            onClick={() => onSelect(type)}
-            className="group relative aspect-[4/3] min-h-[240px] overflow-hidden rounded-[20px] text-left shadow-sm transition hover:shadow-lg sm:min-h-[280px]"
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              onSelect(type)
+            }}
+            className="group relative aspect-[4/3] w-full overflow-hidden rounded-[20px] text-left shadow-sm transition hover:shadow-lg"
           >
             <img
               src={type.image}

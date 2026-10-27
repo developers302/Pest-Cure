@@ -1,4 +1,5 @@
 import { Navigate, useParams } from 'react-router-dom'
+import RelatedServiceCards from '../components/services/RelatedServiceCards'
 import ServiceDetailLayout from '../components/services/ServiceDetailLayout'
 import { getSubService } from '../data/serviceCatalog'
 
@@ -9,6 +10,7 @@ export default function SubServiceDetailPage() {
   if (!result) return <Navigate to="/services" replace />
 
   const { category, subService } = result
+  const related = category.subServices.filter((s) => s.id !== subService.id)
 
   return (
     <ServiceDetailLayout
@@ -27,10 +29,16 @@ export default function SubServiceDetailPage() {
         { label: category.title, to: `/services/${category.id}` },
         { label: subService.title },
       ]}
-      highlightTags={[
-        category.title,
-        ...subService.sectors.slice(0, 2),
-      ]}
-    />
+      highlightTags={[category.title, ...subService.sectors.slice(0, 2)]}
+    >
+      <RelatedServiceCards
+        title="More specialist services for your space"
+        items={related.map((item) => ({
+          title: item.title,
+          image: item.image,
+          to: `/services/${category.id}/${item.id}`,
+        }))}
+      />
+    </ServiceDetailLayout>
   )
 }

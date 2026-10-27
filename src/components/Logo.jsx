@@ -6,7 +6,7 @@ export default function Logo({ className = '' }) {
       <img
         src={LOGO_SRC}
         alt="Pest Cure — Rest Assured"
-        className="h-14 w-auto object-contain sm:h-16 lg:h-[4.5rem]"
+        className="h-16 w-auto object-contain sm:h-[4.25rem] lg:h-[4.75rem]"
       />
     </div>
   )
