@@ -1,10 +1,27 @@
+
 import { Link } from 'react-router-dom'
+import { MapPin } from 'lucide-react'
 import Logo from './Logo'
-import { dummy, exploreLinks } from '../data/content'
+
+import {
+  addresses,
+  dummy,
+  exploreLinks,
+  footerServices,
+  socialLinks,
+} from '../data/content'
+
+const socialIcons = {
+  Facebook: 'f',
+  Instagram: '◎',
+  LinkedIn: 'in',
+  YouTube: '▶',
+}
 
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden text-white">
+      {/* Background image and overlay */}
       <div className="absolute inset-0">
         <img
           src={dummy.footerTeam}
@@ -15,17 +32,37 @@ export default function Footer() {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+          {/* Company information */}
           <div>
             <Logo light />
+
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/85">
               Professional, Eco-Friendly Pest Control. Delhi NCR — PAN INDIA
               Presence — Since 2001
             </p>
+
+            {/* Social links */}
+            <div className="mt-6 flex items-center gap-3">
+              {socialLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-label={item.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-sm font-bold text-white transition hover:border-white/50 hover:bg-white/20"
+                >
+                  {socialIcons[item.label] || '↗'}
+                </a>
+              ))}
+            </div>
           </div>
 
-          <div className="lg:justify-self-end">
-            <p className="text-sm font-bold">Explore Pestcure</p>
+          {/* Explore links */}
+          <div>
+            <p className="text-sm font-bold">Explore</p>
+
             <ul className="mt-4 space-y-2">
               {exploreLinks.map((link) => (
                 <li key={link.label}>
@@ -39,8 +76,54 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
+          {/* Services */}
+          <div>
+            <p className="text-sm font-bold">Services</p>
+
+            <ul className="mt-4 space-y-2">
+              {footerServices.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    to={link.href}
+                    className="text-sm text-white/85 transition hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Locations */}
+          <div>
+            <p className="text-sm font-bold">Our Locations</p>
+
+            <div className="mt-4 space-y-5">
+              {addresses.map((loc) => (
+                <div key={loc.title}>
+                  <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-white">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-pc-green" />
+                    {loc.title}
+                  </p>
+
+                  <ul className="mt-1.5 space-y-0.5 pl-5">
+                    {loc.lines.map((line) => (
+                      <li
+                        key={line}
+                        className="text-sm leading-relaxed text-white/80"
+                      >
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
+        {/* Copyright */}
         <div className="mt-14 border-t border-white/25 pt-6">
           <p className="text-sm text-white/80">
             © Pestcure. All rights reserved.

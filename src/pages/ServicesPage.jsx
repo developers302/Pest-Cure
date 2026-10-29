@@ -5,6 +5,7 @@ import StepIndicator from '../components/services/StepIndicator'
 import SpaceStep from '../components/services/SpaceStep'
 import TypeStep from '../components/services/TypeStep'
 import ServicesStep from '../components/services/ServicesStep'
+import { spaceBanners } from '../data/services'
 
 export default function ServicesPage() {
   const location = useLocation()
@@ -21,57 +22,73 @@ export default function ServicesPage() {
     }
   }, [location.key, location.pathname])
 
+  const banner = space ? spaceBanners[space] : null
+
   return (
     <>
-      <section className="relative bg-pc-forest-deep text-white">
-        <div
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-          aria-hidden
-        >
-          <svg
-            className="absolute -right-20 -top-24 h-[420px] w-[420px] opacity-20"
-            viewBox="0 0 600 600"
-            fill="none"
+      <section className="relative z-20 bg-pc-forest-deep text-white">
+        {banner ? (
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+            <img
+              src={banner}
+              alt=""
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-pc-forest-deep/55" />
+          </div>
+        ) : (
+          <div
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+            aria-hidden
           >
-            <circle
-              cx="300"
-              cy="300"
-              r="260"
-              stroke="#00AD3A"
-              strokeWidth="1.5"
-            />
-            <circle
-              cx="300"
-              cy="300"
-              r="190"
-              stroke="#00AD3A"
-              strokeWidth="1.5"
-            />
-            <circle
-              cx="300"
-              cy="300"
-              r="120"
-              stroke="#00AD3A"
-              strokeWidth="1.5"
-            />
-          </svg>
-        </div>
+            <svg
+              className="absolute -right-20 -top-24 h-[420px] w-[420px] opacity-20"
+              viewBox="0 0 600 600"
+              fill="none"
+            >
+              <circle
+                cx="300"
+                cy="300"
+                r="260"
+                stroke="#00AD3A"
+                strokeWidth="1.5"
+              />
+              <circle
+                cx="300"
+                cy="300"
+                r="190"
+                stroke="#00AD3A"
+                strokeWidth="1.5"
+              />
+              <circle
+                cx="300"
+                cy="300"
+                r="120"
+                stroke="#00AD3A"
+                strokeWidth="1.5"
+              />
+            </svg>
+          </div>
+        )}
 
-        <div className="relative mx-auto max-w-4xl px-4 pb-24 pt-16 text-center sm:px-6 sm:pb-28 sm:pt-20 lg:px-8">
-          <h1 className="text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
-            Find the right pest solution
+        <div className="relative mx-auto max-w-4xl px-4 pb-14 pt-16 text-center sm:px-6 sm:pb-16 sm:pt-20 lg:px-8">
+          <h1 className="text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[48px] lg:text-[56px]">
+            Find The Right Pest Solution
           </h1>
           <p className="mt-3 text-base leading-relaxed text-white/85 sm:text-lg">
             Three quick steps to the service that fits your space.
           </p>
         </div>
-
-        <div className="relative z-10 mx-auto -mb-7 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <StepIndicator current={step} />
-        </div>
       </section>
 
-      <section className="bg-[#F7F9F7] pt-16 pb-16 sm:pt-20 sm:pb-20">
+      {/* Sits on the green / light section line — never clipped */}
+      <div className="relative z-30 -mt-7 flex justify-center px-4 sm:-mt-8 sm:px-6 lg:px-8">
+        <div className="w-full max-w-xl">
+          <StepIndicator current={step} />
+        </div>
+      </div>
+
+      <section className="relative z-0 bg-[#F7F9F7] pt-10 pb-16 sm:pt-12 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {step === 1 && (
             <SpaceStep

@@ -1,20 +1,15 @@
-import { Check } from 'lucide-react'
-import { dummy } from '../data/content'
-
-const certs = [
-  'Certificate of Conformance',
-  'IPCA Membership',
-  'Certificate of Participation',
-]
+import { Link } from 'react-router-dom'
+import { ArrowRight, Check } from 'lucide-react'
+import { certificates } from '../data/certificates'
 
 export default function Certifications() {
+  const preview = certificates.slice(0, 4)
+
   return (
     <section id="certifications" className="bg-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="text-left">
-          <p className="pc-eyebrow">
-            Certifications
-          </p>
+          <p className="pc-eyebrow">Certifications</p>
           <h2 className="pc-heading lg:whitespace-nowrap">
             Standards That Stand Behind Our Service.
           </h2>
@@ -24,7 +19,7 @@ export default function Certifications() {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          {['ISO 9001:2015', 'IPCA'].map((badge) => (
+          {['ISO 9001:2015', 'IPCA', 'HACCP'].map((badge) => (
             <span
               key={badge}
               className="inline-flex items-center gap-2 rounded-full bg-pc-green px-4 py-2 text-sm font-semibold text-white"
@@ -35,24 +30,35 @@ export default function Certifications() {
           ))}
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-3">
-          {certs.map((title, i) => (
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {preview.map((item) => (
             <div
-              key={title}
+              key={item.src}
               className="rounded-2xl border border-black/5 bg-pc-mint p-4"
             >
-              <div className="overflow-hidden rounded-xl border border-black/5 bg-white shadow-sm">
+              <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl border border-black/5 bg-white p-3 shadow-sm">
                 <img
-                  src={`${dummy.cert}&sig=${i + 20}`}
-                  alt={title}
-                  className="aspect-[4/3] w-full object-cover"
+                  src={item.src}
+                  alt={item.title}
+                  className="max-h-full max-w-full object-contain"
+                  loading="lazy"
                 />
               </div>
               <p className="mt-3 text-center text-sm font-medium text-pc-forest-text">
-                {title}
+                {item.title}
               </p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <Link
+            to="/certificates"
+            className="inline-flex items-center gap-2 rounded-full bg-pc-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark"
+          >
+            View all certificates
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>

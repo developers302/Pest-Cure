@@ -8,7 +8,7 @@ const steps = [
 
 export default function StepIndicator({ current }) {
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-wrap items-center justify-center gap-2 rounded-full bg-white p-2 shadow-[0_8px_30px_rgba(6,54,29,0.18)] sm:gap-1">
+    <div className="flex w-full max-w-xl items-center justify-center gap-2 sm:gap-3">
       {steps.map((step) => {
         const done = current > step.id
         const active = current === step.id
@@ -16,21 +16,19 @@ export default function StepIndicator({ current }) {
         return (
           <div
             key={step.id}
-            className={`inline-flex min-w-[7.5rem] flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition sm:min-w-0 ${
-              done
-                ? 'bg-white text-pc-green'
-                : active
-                  ? 'border-[1.5px] border-pc-green bg-white text-pc-green'
-                  : 'bg-white text-pc-muted'
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3 py-2.5 text-xs font-semibold shadow-[0_6px_20px_rgba(6,54,29,0.14)] sm:gap-2 sm:px-5 sm:py-3 sm:text-sm ${
+              active
+                ? 'border-[1.5px] border-pc-green text-pc-forest-text'
+                : 'border border-[#DDEBE0] text-pc-forest-text'
             }`}
           >
             <span
-              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold sm:h-7 sm:w-7 sm:text-xs ${
                 done
-                  ? 'bg-pc-green text-white'
+                  ? 'bg-[#E4F0EA] text-pc-green'
                   : active
                     ? 'bg-pc-green text-white'
-                    : 'bg-[#E8F2EA] text-pc-green/70'
+                    : 'bg-[#E4F0EA] text-pc-green/55'
               }`}
             >
               {done ? (
@@ -39,7 +37,7 @@ export default function StepIndicator({ current }) {
                 step.id
               )}
             </span>
-            {step.label}
+            <span className="leading-none">{step.label}</span>
           </div>
         )
       })}

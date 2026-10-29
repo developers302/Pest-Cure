@@ -8,10 +8,8 @@ export default function Services() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 flex-1">
-            <p className="pc-eyebrow">
-              Our Services
-            </p>
-            <h2 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
+            <p className="pc-eyebrow">Our Services</p>
+            <h2 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[48px] lg:text-[56px]">
               <span className="block text-pc-forest-text">Small Pests.</span>
               <span className="block whitespace-nowrap text-pc-green">
                 Big Peace Of Mind.
@@ -28,38 +26,21 @@ export default function Services() {
               Why Choose{' '}
               <span className="font-bold text-pc-green">&quot;PESTCURE&quot;</span>
             </p>
-            <div className="relative mt-4">
-              <img
-                src="/home/why-choose.png"
-                alt="Why choose Pestcure — 25 years, ISO 9001, instant response, 24 friendly support"
-                className="w-full object-contain"
-              />
-              {/* Mask green label text (ISO + Instant Response) → same blue as other marks */}
-              <div
-                className="pointer-events-none absolute bottom-0 left-[25%] right-[25%] flex h-[18%] items-end justify-between gap-1 bg-gradient-to-t from-white via-white to-transparent pb-[1%] sm:pb-[2%]"
-                aria-hidden
-              >
-                <span className="w-1/2 text-center text-[7px] font-bold uppercase leading-tight tracking-wide text-[#1E5A9A] sm:text-[9px]">
-                  9001
-                  <br />
-                  Certified
-                </span>
-                <span className="w-1/2 text-center text-[7px] font-bold uppercase leading-tight tracking-wide text-[#1E5A9A] sm:text-[9px]">
-                  Instant
-                  <br />
-                  Response
-                </span>
-              </div>
-              <div className="absolute inset-0 grid grid-cols-4">
-                {whyChoose.map((item) => (
-                  <Link
-                    key={item.slug}
-                    to={`/why-choose/${item.slug}`}
-                    className="transition hover:bg-pc-green/5"
-                    aria-label={item.label}
+            <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-3">
+              {whyChoose.map((item) => (
+                <Link
+                  key={item.slug}
+                  to={`/why-choose/${item.slug}`}
+                  className="group flex aspect-square items-center justify-center rounded-xl border border-black/5 bg-white p-1.5 shadow-sm transition hover:-translate-y-0.5 hover:border-pc-green/40 hover:shadow-md sm:p-2"
+                  aria-label={item.label}
+                >
+                  <img
+                    src={item.logo}
+                    alt={item.label}
+                    className="h-full w-full object-contain transition group-hover:scale-105"
                   />
-                ))}
-              </div>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
@@ -78,7 +59,9 @@ export default function Services() {
                 />
               </div>
               <div className="p-5">
-                <h3 className="text-lg font-bold text-pc-green">{card.title}</h3>
+                <h3 className="text-lg font-bold capitalize text-pc-green">
+                  {card.title}
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-pc-muted">
                   {card.desc}
                 </p>

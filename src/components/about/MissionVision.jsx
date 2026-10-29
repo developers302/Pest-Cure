@@ -1,42 +1,54 @@
-import { Leaf, ShieldCheck } from 'lucide-react'
+import { Eye, ShieldCheck } from 'lucide-react'
 import { dummy } from '../../data/content'
 
 export default function MissionVision() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0">
+    <section className="relative isolate w-full overflow-hidden">
+      {/* Original background image without color overlay */}
+      <div className="absolute inset-0 -z-20">
         <img
-          src={dummy.process}
+          src={dummy.missionVision}
           alt=""
-          className="h-full w-full object-cover grayscale"
+          className="h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-pc-forest-deep/85" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <p className="pc-eyebrow-light">Mission &amp; Vision</p>
-        <h2 className="pc-heading-light max-w-3xl">
+      {/* Content */}
+      <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-16">
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-white sm:text-xs">
+          Mission &amp; Vision
+        </p>
+
+        <h2 className="mt-3 whitespace-normal text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:whitespace-nowrap lg:text-[34px]">
           A shared purpose. A healthier future.
         </h2>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          <article className="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-md sm:p-8">
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-white/25 text-white">
-              <ShieldCheck className="h-5 w-5" />
+        {/* Mission and Vision cards */}
+        <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-5 md:grid-cols-2">
+          <article className="rounded-xl border border-white/30 bg-transparent p-5 sm:p-6">
+            <div className="mb-3 flex h-8 w-8 items-center justify-center text-white">
+              <ShieldCheck className="h-5 w-5" strokeWidth={1.5} />
             </div>
-            <h3 className="text-xl font-bold text-white">Mission</h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/85">
+
+            <h3 className="text-xl font-bold text-white sm:text-2xl">
+              Mission
+            </h3>
+
+            <p className="mt-2 text-sm leading-relaxed text-white sm:text-[15px]">
               To deliver safe, eco-friendly and effective pest management
               solutions tailored to the unique needs of every customer.
             </p>
           </article>
 
-          <article className="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-md sm:p-8">
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-white/25 text-white">
-              <Leaf className="h-5 w-5" />
-            </div>
-            <h3 className="text-xl font-bold text-white">Vision</h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/85">
+          <article className="rounded-xl border border-white/30 bg-transparent p-5 sm:p-6">
+          <div className="mb-3 flex h-8 w-8 items-center justify-center text-white">
+  <Eye className="h-5 w-5" strokeWidth={1.5} />
+</div>
+            <h3 className="text-xl font-bold text-white sm:text-2xl">
+              Vision
+            </h3>
+
+            <p className="mt-2 text-sm leading-relaxed text-white sm:text-[15px]">
               To be India&apos;s most trusted pest control brand, where every
               home and workplace is healthy, safe and pest-free.
             </p>

@@ -3,7 +3,7 @@ import { futureGoals } from '../../data/content'
 export default function FutureGoals() {
   return (
     <section className="bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-14">
         <p className="pc-eyebrow">Future Goals</p>
         <h2 className="pc-heading">Looking ahead. Growing with care.</h2>
 

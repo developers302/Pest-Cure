@@ -42,11 +42,21 @@ export default function WhyChoosePage() {
         </div>
         <div className="relative mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
           <p className="pc-eyebrow">Why Choose Pestcure</p>
-          <div className="mx-auto mt-6 flex h-16 w-16 items-center justify-center rounded-full border-2 border-pc-green/50 bg-white/10 text-pc-green">
-            <Icon className="h-8 w-8" strokeWidth={1.75} />
+          <div className="mx-auto mt-6 flex h-24 w-24 items-center justify-center rounded-2xl border border-white/20 bg-white p-3 shadow-lg sm:h-28 sm:w-28">
+            {item.logo ? (
+              <img
+                src={item.logo}
+                alt={item.label}
+                className="h-full w-full object-contain"
+              />
+            ) : (
+              <Icon className="h-8 w-8 text-pc-green" strokeWidth={1.75} />
+            )}
           </div>
           <h1 className="pc-heading-light mt-5">{item.title}</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-white/85">{item.intro}</p>
+          <p className="mx-auto mt-4 max-w-3xl text-pretty text-white/85">
+            {item.intro}
+          </p>
         </div>
       </section>
 
@@ -95,8 +105,16 @@ export default function WhyChoosePage() {
                     to={`/why-choose/${other.slug}`}
                     className="group flex flex-col items-center rounded-2xl border border-black/5 bg-white p-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-pc-green/40 hover:shadow-md"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-pc-green/35 bg-pc-mint text-pc-green transition group-hover:scale-110 group-hover:border-pc-green group-hover:bg-pc-green group-hover:text-white">
-                      <OtherIcon className="h-5 w-5" strokeWidth={1.75} />
+                    <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-black/5 bg-white p-2 transition group-hover:scale-105">
+                      {other.logo ? (
+                        <img
+                          src={other.logo}
+                          alt=""
+                          className="h-full w-full object-contain"
+                        />
+                      ) : (
+                        <OtherIcon className="h-5 w-5 text-pc-green" strokeWidth={1.75} />
+                      )}
                     </div>
                     <p className="mt-3 text-[11px] font-semibold uppercase leading-tight tracking-wide text-pc-forest-text">
                       {other.label}

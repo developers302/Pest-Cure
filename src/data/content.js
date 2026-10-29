@@ -4,12 +4,50 @@ export const address =
   'F-5, Dewan House, Commercial Complex, Ajay Enclave, Subhash Nagar, New Delhi - 110018'
 export const whatsapp = '918510095200'
 
+export const addresses = [
+  {
+    title: 'Head Office',
+    lines: [
+      'F-5, Dewan House, Commercial Complex',
+      'Ajay Enclave, Subhash Nagar',
+      'New Delhi - 110018',
+    ],
+  },
+  {
+    title: 'Delhi NCR',
+    lines: [
+      'Serving Delhi, Noida, Gurugram',
+      'Faridabad & Ghaziabad',
+    ],
+  },
+  {
+    title: 'Pan India',
+    lines: ['Service network across India', 'Call us for your city'],
+  },
+]
+
+export const footerServices = [
+  { label: 'Residential', href: '/services' },
+  { label: 'Commercial', href: '/services' },
+  { label: 'Industrial', href: '/services' },
+  { label: 'Government', href: '/services' },
+  { label: 'Anti-Termite Treatment', href: '/services' },
+  { label: 'Rat Management', href: '/services' },
+]
+
+export const socialLinks = [
+  { label: 'Facebook', href: '#' },
+  { label: 'Instagram', href: '#' },
+  { label: 'LinkedIn', href: '#' },
+  { label: 'YouTube', href: '#' },
+]
+
 export const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Product', href: '/products' },
-  { label: 'Certifications', href: '/home#certifications' },
-  { label: 'Clients', href: '/home#clients' },
+  { label: 'Certifications', href: '/certificates' },
+  { label: 'Clients', href: '/clients' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -18,8 +56,8 @@ export const exploreLinks = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Process', href: '/home#process' },
-  { label: 'Certifications', href: '/home#certifications' },
-  { label: 'Clients', href: '/home#clients' },
+  { label: 'Certifications', href: '/certificates' },
+  { label: 'Clients', href: '/clients' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -79,7 +117,7 @@ export const features = [
   {
     title: 'Thoughtful By Nature',
     desc: 'Eco-friendly solutions, tailored to your needs.',
-    icon: 'leaf',
+    icon: 'shield',
   },
   {
     title: 'People You Can Trust',
@@ -172,9 +210,10 @@ export const whyChoose = [
     slug: '25-years-experience',
     label: '25 Years Experience',
     icon: 'award',
-    title: '25 years of trusted pest care',
+    logo: '/why-choose-logo/Group%201000001772.png',
+    title: '25 Years Of Trusted Pest Care',
     intro:
-      'Since 2001, Pestcure has protected homes and businesses across Delhi NCR and Pan India — with care that puts people and spaces first.',
+      'Since 2001, Pestcure has protected homes and businesses across Delhi NCR and Pan India — with care that puts people and spaces\u00A0first.',
     points: [
       'Two decades of hands-on field experience',
       'Solutions shaped by real customer needs',
@@ -186,9 +225,10 @@ export const whyChoose = [
     slug: 'iso-9001-certified',
     label: 'ISO 9001 Certified',
     icon: 'badge',
-    title: 'ISO 9001 certified quality',
+    logo: '/why-choose-logo/image%205.png',
+    title: 'ISO 9001 Certified Quality',
     intro:
-      'Our processes follow international quality standards so every visit is consistent, documented and reliable.',
+      'Our processes follow international quality standards so every visit is consistent, documented and\u00A0reliable.',
     points: [
       'Standardised service workflows',
       'Clear documentation and accountability',
@@ -200,9 +240,10 @@ export const whyChoose = [
     slug: 'instant-response',
     label: 'Instant Response',
     icon: 'shield',
-    title: 'Instant response when you need us',
+    logo: '/why-choose-logo/Group%201000001752.png',
+    title: 'Instant Response When You Need Us',
     intro:
-      'Quick, clear replies so you are never left waiting — from first enquiry to follow-up support.',
+      'Quick, clear replies so you are never left waiting — from first enquiry to follow-up\u00A0support.',
     points: [
       'Fast acknowledgement of your enquiry',
       'Clear next steps shared early',
@@ -214,9 +255,10 @@ export const whyChoose = [
     slug: '24-friendly-support',
     label: '24 Friendly Support',
     icon: 'clock',
-    title: '24 friendly support',
+    logo: '/why-choose-logo/image%206.png',
+    title: '24 Friendly Support',
     intro:
-      'Pest problems don’t wait for office hours. Reach our team for guidance, follow-ups and urgent help around the clock.',
+      'Pest problems don’t wait for office hours. Reach our team for guidance, follow-ups and urgent help around the\u00A0clock.',
     points: [
       'Friendly guidance before and after treatment',
       'Help with scheduling and follow-ups',
@@ -310,9 +352,10 @@ export const galleryImages = [
 
 export const dummy = {
   hero: '/home/hero.png',
-  aboutTeam: '/home/our-team.png',
+  aboutTeam: '/home/our-team.jpeg',
+  missionVision: '/Mission-Vision-background-image.png',
   process: '/home/treatment-professional.png',
-  footerTeam: '/home/our-team.png',
+  footerTeam: '/home/our-team.jpeg',
   logo: '/home/Pestcure%20logo%20new.png',
   whyChoose: '/home/why-choose.png',
   cert: '/home/why-choose.png',

@@ -1,8 +1,9 @@
-import { Check, ClipboardCheck, Leaf, Users } from 'lucide-react'
+import { Check, ClipboardCheck, ShieldCheck, Users } from 'lucide-react'
 import { dummy, features } from '../data/content'
 
 const icons = {
-  leaf: Leaf,
+  leaf: ShieldCheck,
+  shield: ShieldCheck,
   users: Users,
   clipboard: ClipboardCheck,
 }

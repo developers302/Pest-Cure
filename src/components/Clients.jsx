@@ -1,38 +1,108 @@
-import { clientLogos } from '../data/content'
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
+import { clientCategories } from '../data/clients'
+
+const allLogos = clientCategories.flatMap((category) => category.logos)
 
 export default function Clients() {
   return (
-    <section id="clients" className="bg-pc-mint">
+    <section id="clients" className="overflow-hidden bg-pc-mint">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        {/* Heading */}
         <div className="text-left">
-          <p className="pc-eyebrow">
-            Our Clients
-          </p>
-          <h2 className="pc-heading lg:whitespace-nowrap">
+          <p className="pc-eyebrow">Our Clients</p>
+
+          <h2 className="pc-heading">
             Care For The Places People Count On.
           </h2>
+
           <p className="mt-3 max-w-2xl text-pc-muted">
             Serving organisations across industries, with solutions shaped
             around their needs.
           </p>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-full border border-black/5 bg-white px-4 py-6 shadow-sm sm:px-10">
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 sm:gap-x-14">
-            {clientLogos.map((name) => (
-              <div
-                key={name}
-                className="flex h-10 min-w-[6rem] items-center justify-center px-2"
-                title={name}
-              >
-                <span className="text-sm font-bold tracking-wide text-pc-forest-text/65">
-                  {name}
-                </span>
-              </div>
-            ))}
+        {/* Continuously scrolling client logos */}
+        <div className="relative mt-10 overflow-hidden">
+          <div className="clients-marquee flex w-max">
+            {/* First set */}
+            <div className="flex shrink-0 gap-4 pr-4 sm:gap-5 sm:pr-5">
+              {allLogos.map((item, index) => (
+                <div
+                  key={`first-${item.src}-${index}`}
+                  title={item.name}
+                  className="flex h-28 w-36 shrink-0 items-center justify-center rounded-2xl border border-black/5 bg-white p-4 shadow-sm sm:h-32 sm:w-44"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.name}
+                    className="max-h-full max-w-full object-contain"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Duplicate set for seamless looping */}
+            <div
+              className="flex shrink-0 gap-4 pr-4 sm:gap-5 sm:pr-5"
+              aria-hidden="true"
+            >
+              {allLogos.map((item, index) => (
+                <div
+                  key={`second-${item.src}-${index}`}
+                  className="flex h-28 w-36 shrink-0 items-center justify-center rounded-2xl border border-black/5 bg-white p-4 shadow-sm sm:h-32 sm:w-44"
+                >
+                  <img
+                    src={item.src}
+                    alt=""
+                    className="max-h-full max-w-full object-contain"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
+
+        {/* View all clients */}
+        <div className="mt-8 text-center">
+          <Link
+            to="/clients"
+            className="inline-flex items-center gap-2 rounded-full bg-pc-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark"
+          >
+            View all clients
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
+
+      {/* Marquee animation */}
+      <style>{`
+        .clients-marquee {
+          animation: clients-scroll 85s linear infinite;
+          will-change: transform;
+        }
+
+        .clients-marquee:hover {
+          animation-play-state: paused;
+        }
+
+        @keyframes clients-scroll {
+          from {
+            transform: translateX(0);
+          }
+          to {
+            transform: translateX(-50%);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .clients-marquee {
+            animation: none;
+          }
+        }
+      `}</style>
     </section>
   )
 }

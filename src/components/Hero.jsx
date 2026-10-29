@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { ChevronDown, Shield } from 'lucide-react'
 import { dummy, services } from '../data/content'
@@ -5,87 +6,340 @@ import { dummy, services } from '../data/content'
 export default function Hero() {
   const [contact, setContact] = useState('')
 
+  const formFields = (compact) => (
+    <>
+      {/* Name */}
+      <input
+        type="text"
+        placeholder="Name"
+        className={`w-full min-w-0 flex-1 rounded-full px-5 py-3 text-sm text-pc-forest-text outline-none placeholder:text-pc-muted ${
+          compact ? 'bg-transparent' : 'bg-[#F4F6F4]'
+        }`}
+      />
+
+      {compact && (
+        <div className="h-8 w-px shrink-0 bg-black/10" />
+      )}
+
+      {/* Contact Number */}
+      <input
+        type="tel"
+        inputMode="numeric"
+        pattern="[0-9]{10}"
+        maxLength={10}
+        value={contact}
+        onChange={(e) =>
+          setContact(
+            e.target.value.replace(/\D/g, '').slice(0, 10)
+          )
+        }
+        placeholder="Contact Number"
+        className={`w-full min-w-0 flex-1 rounded-full px-5 py-3 text-sm text-pc-forest-text outline-none placeholder:text-pc-muted ${
+          compact ? 'bg-transparent' : 'bg-[#F4F6F4]'
+        }`}
+      />
+
+      {compact && (
+        <div className="h-8 w-px shrink-0 bg-black/10" />
+      )}
+
+      {/* Service */}
+      <div className="relative w-full min-w-0 flex-1">
+        <select
+          defaultValue=""
+          className={`w-full cursor-pointer appearance-none rounded-full px-5 py-3 pr-10 text-sm text-pc-forest-text outline-none ${
+            compact ? 'bg-transparent' : 'bg-[#F4F6F4]'
+          }`}
+        >
+          <option value="" disabled>
+            Select service
+          </option>
+
+          {services.map((s) => (
+            <option key={s} value={s}>
+              {s}
+            </option>
+          ))}
+        </select>
+
+        <ChevronDown
+          className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pc-muted"
+          aria-hidden
+        />
+      </div>
+
+      {/* Submit */}
+      <button
+        type="submit"
+        className={`shrink-0 rounded-full bg-pc-green px-8 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark ${
+          compact ? 'w-auto' : 'w-full'
+        }`}
+      >
+        Submit
+      </button>
+    </>
+  )
+
   return (
-    <section id="home" className="relative overflow-hidden">
-      <div className="absolute inset-0">
+    <section
+      id="home"
+      className="relative isolate w-full overflow-hidden bg-pc-forest-deep"
+    >
+      {/* =====================================================
+          HERO BACKGROUND
+          ===================================================== */}
+
+      <div
+        className="
+          absolute
+          inset-0
+          -z-10
+          overflow-hidden
+          bg-pc-forest-deep
+        "
+      >
+        {/* ================= MOBILE ================= */}
         <img
           src={dummy.hero}
           alt="Pest Cure technician at work"
-          className="h-full w-full object-cover"
+          className="
+            block
+            h-full
+            w-full
+            object-contain
+            object-top
+
+            sm:hidden
+          "
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-pc-forest-deep/20 via-pc-forest/25 to-pc-forest-deep/40" />
+
+        {/* ================= DESKTOP ================= */}
+        <img
+          src={dummy.hero}
+          alt=""
+          aria-hidden="true"
+          className="
+            hidden
+
+            sm:absolute
+            sm:left-1/2
+            sm:top-0
+            sm:block
+
+            sm:h-full
+            sm:w-screen
+            sm:max-w-none
+
+            sm:-translate-x-1/2
+
+            sm:object-cover
+            sm:object-center
+          "
+        />
+
+        {/* Overlay */}
+        <div
+          className="
+            absolute
+            inset-0
+            bg-gradient-to-b
+            from-pc-forest-deep/25
+            via-pc-forest/20
+            to-pc-forest-deep/55
+          "
+        />
       </div>
 
-      <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col items-center justify-center px-4 pb-40 pt-20 text-center sm:px-6 lg:px-8">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-pc-green/55 px-4 py-1.5 text-sm font-medium text-white shadow-sm backdrop-blur-sm">
-          <Shield className="h-4 w-4 fill-white text-white" />
-          <span>60k+ happy customers · Since 2001</span>
+      {/* =====================================================
+          HERO CONTENT
+          ===================================================== */}
+
+      <div
+        className="
+          relative
+          flex
+          w-full
+          flex-col
+          items-center
+          px-4
+          pb-8
+          pt-14
+          text-center
+
+          sm:min-h-[78vh]
+          sm:justify-center
+          sm:px-6
+          sm:pb-44
+          sm:pt-20
+
+          lg:px-8
+        "
+      >
+        {/* Badge */}
+        <div
+          className="
+            mb-5
+            inline-flex
+            items-center
+            gap-2
+            rounded-full
+            bg-pc-green/55
+            px-4
+            py-1.5
+            text-sm
+            font-medium
+            text-white
+            shadow-sm
+            backdrop-blur-sm
+
+            sm:mb-6
+          "
+        >
+          <Shield
+            className="h-4 w-4 fill-white text-white"
+          />
+
+          <span>
+            60k+ happy customers · Since 2001
+          </span>
         </div>
 
-        <h1 className="max-w-4xl text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl lg:leading-[1.1]">
-          <span className="text-pc-green">Protecting Homes &amp;</span>
+        {/* Heading */}
+        <h1
+          className="
+            max-w-6xl
+            text-3xl
+            font-extrabold
+            leading-tight
+            tracking-tight
+
+            sm:text-6xl
+            sm:leading-tight
+
+            md:text-7xl
+
+            lg:text-8xl
+            lg:leading-[1.1]
+          "
+        >
+          <span className="text-pc-green">
+            Protecting Homes &amp;
+          </span>
+
           <br />
-          <span className="text-pc-green">Businesses</span>{' '}
-          <span className="text-white">From Pests</span>
+
+          <span className="text-pc-green">
+            Businesses
+          </span>{' '}
+
+          <span className="text-white">
+            From Pests
+          </span>
         </h1>
 
-        <p className="mt-5 text-base text-white/90 sm:text-lg">
+        {/* Subtitle */}
+        <p
+          className="
+            mt-4
+            text-sm
+            text-white/90
+
+            sm:mt-5
+            sm:text-lg
+          "
+        >
           Safe, eco-friendly pest control, Pan India.
         </p>
 
-        <div className="absolute bottom-8 left-4 right-4 mx-auto w-full max-w-5xl sm:left-6 sm:right-6 lg:left-8 lg:right-8">
+        {/* =====================================================
+            MOBILE FORM
+            ===================================================== */}
+
+        <div className="mt-7 w-full sm:hidden">
           <form
             onSubmit={(e) => e.preventDefault()}
-            className="flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-xl sm:flex-row sm:items-center sm:rounded-full sm:gap-0 sm:p-1.5"
+            className="
+              flex
+              w-full
+              flex-col
+              gap-2
+              rounded-2xl
+              bg-white
+              p-3
+              shadow-xl
+            "
           >
-            <input
-              type="text"
-              placeholder="Name"
-              className="w-full flex-1 rounded-full bg-[#F4F6F4] px-5 py-3 text-sm text-pc-forest-text outline-none placeholder:text-pc-muted sm:bg-transparent"
-            />
-            <div className="hidden h-8 w-px bg-black/10 sm:block" />
-            <input
-              type="tel"
-              inputMode="numeric"
-              pattern="[0-9]{10}"
-              maxLength={10}
-              value={contact}
-              onChange={(e) =>
-                setContact(e.target.value.replace(/\D/g, '').slice(0, 10))
-              }
-              placeholder="Contact Number"
-              className="w-full flex-1 rounded-full bg-[#F4F6F4] px-5 py-3 text-sm text-pc-forest-text outline-none placeholder:text-pc-muted sm:bg-transparent"
-            />
-            <div className="hidden h-8 w-px bg-black/10 sm:block" />
-            <div className="relative w-full flex-1">
-              <select
-                defaultValue=""
-                className="w-full cursor-pointer appearance-none rounded-full bg-[#F4F6F4] px-5 py-3 pr-10 text-sm text-pc-forest-text outline-none sm:bg-transparent"
-              >
-                <option value="" disabled>
-                  Select service
-                </option>
-                {services.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pc-muted"
-                aria-hidden
-              />
-            </div>
-            <button
-              type="submit"
-              className="rounded-full bg-pc-green px-8 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark"
-            >
-              Submit
-            </button>
+            {formFields(false)}
           </form>
-          <p className="mt-3 text-center text-xs text-white/85 sm:text-sm">
-            Tell us what you need. Our team will help you find the right
-            solution.
+
+          <p
+            className="
+              mt-3
+              text-center
+              text-xs
+              leading-relaxed
+              text-white/90
+            "
+          >
+            Tell us what you need. Our team will help you
+            find the right solution.
+          </p>
+        </div>
+      </div>
+
+      {/* =====================================================
+          DESKTOP FORM
+          ===================================================== */}
+
+      <div
+        className="
+          pointer-events-none
+          absolute
+          inset-x-0
+          bottom-8
+          z-10
+          hidden
+          px-6
+
+          sm:block
+          lg:px-8
+        "
+      >
+        <div
+          className="
+            pointer-events-auto
+            mx-auto
+            w-full
+            max-w-5xl
+          "
+        >
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="
+              flex
+              w-full
+              flex-row
+              items-center
+              gap-0
+              rounded-full
+              bg-white
+              p-1.5
+              shadow-xl
+            "
+          >
+            {formFields(true)}
+          </form>
+
+          <p
+            className="
+              mt-3
+              text-center
+              text-sm
+              text-white/85
+            "
+          >
+            Tell us what you need. Our team will help you
+            find the right solution.
           </p>
         </div>
       </div>

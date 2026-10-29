@@ -1,4 +1,4 @@
-import AboutHero from '../components/about/AboutHero'
+import Hero from '../components/Hero'
 import OurBrand from '../components/about/OurBrand'
 import History from '../components/about/History'
 import Founder from '../components/about/Founder'
@@ -10,12 +10,13 @@ import ContactCTA from '../components/ContactCTA'
 export default function AboutPage() {
   return (
     <>
-      <AboutHero />
-      <OurBrand />
+    <Hero/>
+     <OurBrand />
       <History />
       <Founder />
-      <MissionVision />
       <FutureGoals />
+      <MissionVision />
+    
       <OurTeam />
       <ContactCTA />
     </>
