@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -50,17 +51,21 @@ const trust = [
 
 export default function GatewayPage() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-9 font-sans sm:px-6 lg:px-8">
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-4 py-9 font-sans sm:px-6 lg:px-8">
+
+      {/* Background */}
       <div className="absolute inset-0">
         <img
           src="/home/ForkPage.png"
           alt=""
           className="h-full w-full object-cover"
         />
+
         <div className="absolute inset-0 bg-gradient-to-b from-[#06361D]/55 via-[#06361D]/72 to-[#041f11]/92" />
+
         <div
           className="pointer-events-none absolute inset-0 opacity-30"
-          aria-hidden
+          aria-hidden="true"
           style={{
             backgroundImage:
               'radial-gradient(circle at 20% 20%, rgba(0,173,58,0.35), transparent 40%), radial-gradient(circle at 80% 70%, rgba(0,173,58,0.25), transparent 45%)',
@@ -68,8 +73,12 @@ export default function GatewayPage() {
         />
       </div>
 
+      {/* Main Content */}
       <div className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center text-white">
-        <div className="mb-6 flex flex-col items-center sm:mb-8">
+
+        {/* Logo and Tagline */}
+        <div className="mb-6 flex w-full flex-col items-center sm:mb-8">
+
           <div className="rounded-3xl bg-white/10 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.25)] ring-1 ring-white/20 backdrop-blur-md sm:p-5">
             <img
               src="/home/Pestcure-white-logo.png"
@@ -77,80 +86,114 @@ export default function GatewayPage() {
               className="h-20 w-auto object-contain sm:h-24"
             />
           </div>
+
           <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/85">
             Pest Control, Done Right.
           </p>
-          <p className="mt-2 text-sm whitespace-nowrap text-white/75 sm:text-base">
-  Safe, eco-friendly pest care for homes and businesses across Delhi NCR and Pan India.
-</p>
+
+          {/* Responsive Tagline */}
+          <p className="mt-2 w-full max-w-3xl px-1 text-sm leading-relaxed text-white/75 sm:px-0 sm:text-base">
+            Safe, eco-friendly pest care for homes and businesses across Delhi NCR and Pan India.
+          </p>
         </div>
 
-        <h1 className="max-w-3xl text-3xl font-extrabold capitalize tracking-tight sm:text-4xl lg:text-5xl">
+        {/* Main Heading */}
+        <h1 className="w-full max-w-3xl text-2xl font-extrabold capitalize leading-tight tracking-tight sm:text-4xl lg:text-5xl">
           What Brings You Here Today?
         </h1>
-        <p className="mt-3 text-base text-white/85 sm:text-lg">
+
+        <p className="mt-3 max-w-2xl px-2 text-sm leading-relaxed text-white/85 sm:px-0 sm:text-lg">
           Choose a path — we&apos;ll take you exactly where you need to go.
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        {/* Trust Badges */}
+        <div className="mt-6 flex w-full flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-3">
           {trust.map((item) => {
             const Icon = item.icon
+
             return (
               <span
                 key={item.label}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm sm:text-xs"
               >
-                <Icon className="h-3.5 w-3.5 text-pc-green" strokeWidth={2.25} />
+                <Icon
+                  className="h-3.5 w-3.5 shrink-0 text-pc-green"
+                  strokeWidth={2.25}
+                />
                 {item.label}
               </span>
             )
           })}
         </div>
 
+        {/* Navigation Cards */}
         <div className="mt-8 grid w-full grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
+
           {cards.map((card, index) => {
             const Icon = card.icon
+
             return (
               <Link
                 key={card.to}
                 to={card.to}
-                style={{ animationDelay: `${index * 80}ms` }}
-                className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-5 text-left shadow-[0_16px_40px_rgba(0,0,0,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-white/40 hover:bg-white/15 hover:shadow-[0_24px_50px_rgba(0,0,0,0.28)]"
+                style={{
+                  animationDelay: `${index * 80}ms`,
+                }}
+                className="group relative flex min-h-[220px] min-w-0 flex-col overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-5 text-left shadow-[0_16px_40px_rgba(0,0,0,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-white/40 hover:bg-white/15 hover:shadow-[0_24px_50px_rgba(0,0,0,0.28)]"
               >
+
+                {/* Top Accent */}
                 <div
                   className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.accent} opacity-90`}
                 />
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20 transition group-hover:scale-110 group-hover:bg-pc-green">
-                  <Icon className="h-5 w-5" strokeWidth={1.75} />
+
+                {/* Icon */}
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20 transition group-hover:scale-110 group-hover:bg-pc-green">
+                  <Icon
+                    className="h-5 w-5"
+                    strokeWidth={1.75}
+                  />
                 </div>
+
+                {/* Card Title */}
                 <h2 className="mt-5 text-lg font-extrabold leading-snug text-white">
                   {card.title}
                 </h2>
+
+                {/* Description */}
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-white/80">
                   {card.desc}
                 </p>
+
+                {/* Continue Button */}
                 <div className="mt-5 flex items-center justify-between">
+
                   <span className="text-xs font-semibold uppercase tracking-wide text-white/60 transition group-hover:text-white">
                     Continue
                   </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition group-hover:bg-pc-green">
+
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition group-hover:bg-pc-green">
                     <ArrowRight className="h-4 w-4" />
                   </span>
+
                 </div>
               </Link>
             )
           })}
+
         </div>
 
-        <p className="mt-8 text-sm text-white/70">
+        {/* Contact */}
+        <p className="mt-8 text-center text-sm text-white/70">
           Need help now?{' '}
           <a
             href="tel:+918510095200"
-            className="font-semibold text-white underline decoration-pc-green underline-offset-4 transition hover:text-pc-green"
+            className="inline-block font-semibold text-white underline decoration-pc-green underline-offset-4 transition hover:text-pc-green"
           >
             Call +91 85100 95200
           </a>
         </p>
+
       </div>
     </div>
   )
