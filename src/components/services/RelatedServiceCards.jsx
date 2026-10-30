@@ -9,7 +9,7 @@ export default function RelatedServiceCards({
   if (!items.length) return null
 
   return (
-    <div className="mt-12">
+    <div className="mt-8">
       <h3 className="text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] text-pc-forest-text sm:text-[36px]">
         {title}
       </h3>

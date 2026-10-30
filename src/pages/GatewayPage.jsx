@@ -1,103 +1,139 @@
-
 import { Link } from 'react-router-dom'
-import { ArrowRight, LayoutGrid, Phone, Search, Shield } from 'lucide-react'
+import {
+  ArrowRight,
+  Bug,
+  CheckCircle2,
+  LayoutGrid,
+  Phone,
+  Search,
+  Shield,
+  Sparkles,
+} from 'lucide-react'
 
 const cards = [
   {
     to: '/home',
     icon: Shield,
-    title: 'Get to know us',
-   
+    title: 'Get To Know Us',
+    desc: 'Our story, process and why 60K+ homes trust Pestcure.',
+    accent: 'from-[#0B6B3A] to-[#00AD3A]',
   },
   {
     to: '/services',
     icon: Search,
-    title: 'I have a specific pest problem',
-
+    title: 'I Have A Pest Problem',
+    desc: 'Pick your space and find the exact treatment you need.',
+    accent: 'from-[#06361D] to-[#0B6B3A]',
   },
   {
     to: '/products',
     icon: LayoutGrid,
-    title: 'Show me all your Products',
-
+    title: 'Show Me Products',
+    desc: 'Explore tools and solutions we use on every visit.',
+    accent: 'from-[#0B6B3A] to-[#2B8F43]',
   },
   {
     to: '/contact',
     icon: Phone,
-    title: 'I want to book an inspection now',
+    title: 'Book An Inspection',
+    desc: 'Talk to our team — we will guide you to the right plan.',
+    accent: 'from-[#00AD3A] to-[#0B6B3A]',
   },
+]
+
+const trust = [
+  { label: 'Since 2001', icon: CheckCircle2 },
+  { label: 'ISO 9001 Certified', icon: Shield },
+  { label: 'Pan India Care', icon: Sparkles },
+  { label: 'Eco-Friendly Treatment', icon: Bug },
 ]
 
 export default function GatewayPage() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-12 font-sans sm:px-6 lg:px-8">
-
-      {/* Background image without overlay or shadow */}
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-9 font-sans sm:px-6 lg:px-8">
       <div className="absolute inset-0">
         <img
           src="/home/ForkPage.png"
           alt=""
           className="h-full w-full object-cover"
         />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#06361D]/55 via-[#06361D]/72 to-[#041f11]/92" />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-30"
+          aria-hidden
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 20% 20%, rgba(0,173,58,0.35), transparent 40%), radial-gradient(circle at 80% 70%, rgba(0,173,58,0.25), transparent 45%)',
+          }}
+        />
       </div>
 
-      {/* Main content */}
       <div className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center text-white">
-
-        {/* Logo */}
-        <div className="mb-6 flex flex-col items-center sm:mb-10">
-          <img
-            src="/home/Pestcure%20logo%20new.png"
-            alt="Pest Cure"
-            className="h-24 w-auto object-contain sm:h-28"
-          />
-
-          <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.18em] text-white/80">
+        <div className="mb-6 flex flex-col items-center sm:mb-8">
+          <div className="rounded-3xl bg-white/10 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.25)] ring-1 ring-white/20 backdrop-blur-md sm:p-5">
+            <img
+              src="/home/Pestcure-white-logo.png"
+              alt="Pest Cure"
+              className="h-20 w-auto object-contain sm:h-24"
+            />
+          </div>
+          <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/85">
             Pest Control, Done Right.
           </p>
+          <p className="mt-2 text-sm whitespace-nowrap text-white/75 sm:text-base">
+  Safe, eco-friendly pest care for homes and businesses across Delhi NCR and Pan India.
+</p>
         </div>
 
-        {/* Heading */}
         <h1 className="max-w-3xl text-3xl font-extrabold capitalize tracking-tight sm:text-4xl lg:text-5xl">
           What Brings You Here Today?
         </h1>
-
         <p className="mt-3 text-base text-white/85 sm:text-lg">
-          We&apos;ll take you exactly where you need to go.
+          Choose a path — we&apos;ll take you exactly where you need to go.
         </p>
 
-        {/* Cards */}
-        <div className="mt-8 grid w-full grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map((card) => {
-            const Icon = card.icon
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          {trust.map((item) => {
+            const Icon = item.icon
+            return (
+              <span
+                key={item.label}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm sm:text-xs"
+              >
+                <Icon className="h-3.5 w-3.5 text-pc-green" strokeWidth={2.25} />
+                {item.label}
+              </span>
+            )
+          })}
+        </div>
 
+        <div className="mt-8 grid w-full grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
+          {cards.map((card, index) => {
+            const Icon = card.icon
             return (
               <Link
                 key={card.to}
                 to={card.to}
-                className="group flex min-h-[200px] flex-col rounded-xl border border-white/15 bg-[#5B9F75]/90 p-5 text-left transition-colors duration-200 hover:bg-[#68AA81]/95"
+                style={{ animationDelay: `${index * 80}ms` }}
+                className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-5 text-left shadow-[0_16px_40px_rgba(0,0,0,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-white/40 hover:bg-white/15 hover:shadow-[0_24px_50px_rgba(0,0,0,0.28)]"
               >
-                {/* Icon */}
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/15 text-white">
-                  <Icon
-                    className="h-5 w-5"
-                    strokeWidth={1.75}
-                  />
+                <div
+                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.accent} opacity-90`}
+                />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20 transition group-hover:scale-110 group-hover:bg-pc-green">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} />
                 </div>
-
-                {/* Title */}
-                <h2 className="mt-4 text-base font-bold leading-snug text-white sm:text-lg">
+                <h2 className="mt-5 text-lg font-extrabold leading-snug text-white">
                   {card.title}
                 </h2>
-
-                {/* Description */}
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-white/80">
                   {card.desc}
                 </p>
-
-                {/* Arrow */}
-                <div className="mt-4 flex justify-end">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/60 transition-colors group-hover:bg-white/15 group-hover:text-white">
+                <div className="mt-5 flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-white/60 transition group-hover:text-white">
+                    Continue
+                  </span>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition group-hover:bg-pc-green">
                     <ArrowRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -105,6 +141,16 @@ export default function GatewayPage() {
             )
           })}
         </div>
+
+        <p className="mt-8 text-sm text-white/70">
+          Need help now?{' '}
+          <a
+            href="tel:+918510095200"
+            className="font-semibold text-white underline decoration-pc-green underline-offset-4 transition hover:text-pc-green"
+          >
+            Call +91 85100 95200
+          </a>
+        </p>
       </div>
     </div>
   )

@@ -50,8 +50,8 @@ export default function BlogDetailPage() {
       </div>
 
       {/* Body */}
-      <section className="bg-white py-12 sm:py-16">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_280px] lg:gap-14 lg:px-8">
+      <section className="bg-white py-8 sm:py-10">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_280px] lg:gap-8 lg:px-8">
           <article className="min-w-0">
             {post.sections.map((section) => (
               <div key={section.id} id={section.id} className="mb-10 scroll-mt-28">

@@ -4,7 +4,7 @@ import { industries } from '../data/content'
 export default function Spaces() {
   return (
     <section className="bg-pc-mint">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-9">
         <div className="text-left">
           <p className="pc-eyebrow">
             Made For Your Environment
@@ -13,7 +13,7 @@ export default function Spaces() {
             Different Spaces. The Same Care.
           </h2>
           <p className="mt-3 max-w-2xl text-pc-muted">
-            Solutions for every space — tailored to the way you live and work.
+            Solutions for every space — Tailored to the way you live and work.
           </p>
         </div>
 

@@ -4,7 +4,7 @@ import { address, email, phones } from '../data/content'
 export default function ContactCTA() {
   return (
     <section id="contact" className="bg-[#06361D]">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-16">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-8 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-10 lg:px-8 lg:py-10">
         <div>
           <p className="pc-eyebrow-light">
             Let&apos;s Make Room For Peace Of Mind
@@ -20,7 +20,7 @@ export default function ContactCTA() {
             href={`tel:${phones[0].replace(/\s/g, '')}`}
             className="mt-8 inline-flex rounded-full bg-white px-8 py-3 text-sm font-semibold text-pc-green transition hover:bg-pc-mint"
           >
-            Call now
+            Call Now
           </a>
         </div>
 

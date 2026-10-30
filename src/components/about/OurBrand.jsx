@@ -5,8 +5,8 @@ import { dummy } from '../../data/content'
 export default function OurBrand() {
   return (
 <section className="bg-pc-mint-alt pt-6 sm:pt-5">
-<div className="mx-auto max-w-7xl px-6 pt-0 pb-12 sm:px-6 lg:px-8 lg:pb-16">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+<div className="mx-auto max-w-7xl px-6 pt-0 pb-12 sm:px-6 lg:px-8 lg:pb-10">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-10">
           <div>
             {/* <p className="pc-eyebrow">Our Brand</p> */}
 

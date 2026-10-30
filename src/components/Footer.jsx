@@ -31,11 +31,15 @@ export default function Footer() {
         <div className="absolute inset-0 bg-pc-forest/80" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-8">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {/* Company information */}
           <div>
-            <Logo light />
+          <img
+  src="/home/Pestcure-white-logo.png"
+  alt="Pest Cure"
+  className="h-20 w-auto object-contain"
+/>
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/85">
               Professional, Eco-Friendly Pest Control. Delhi NCR — PAN INDIA
@@ -124,7 +128,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="mt-14 border-t border-white/25 pt-6">
+        <div className="mt-8 border-t border-white/25 pt-6">
           <p className="text-sm text-white/80">
             © Pestcure. All rights reserved.
           </p>

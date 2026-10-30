@@ -45,13 +45,13 @@ export const typeOptions = {
   residential: [
     {
       id: 'flat',
-      title: 'Flat',
+      title: 'Apartment / Penthouse / Flat',
       icon: 'buildings',
       image: `${residentialTypes}/Flat.png`,
     },
     {
       id: 'garden',
-      title: 'Garden',
+      title: 'Farmhouse / Garden',
       icon: 'trees',
       image: `${residentialTypes}/Garden.png`,
     },
@@ -63,7 +63,7 @@ export const typeOptions = {
     },
     {
       id: 'independent-house',
-      title: 'Independent House',
+      title: 'Villa / Independent House',
       icon: 'home',
       image: `${residentialTypes}/Independent%20House.png`,
     },
@@ -101,7 +101,7 @@ export const typeOptions = {
     },
     {
       id: 'property',
-      title: 'Property',
+      title: 'Office / Property',
       icon: 'briefcase',
       image: `${commercialTypes}/Property.png`,
     },
@@ -135,7 +135,7 @@ export const typeOptions = {
   government: [
     {
       id: 'college',
-      title: 'College',
+      title: 'School / College',
       icon: 'graduation',
       image: `${governmentTypes}/College.png`,
     },
@@ -159,7 +159,7 @@ export const typeOptions = {
     },
     {
       id: 'store',
-      title: 'Store',
+      title: 'Depot / Store',
       icon: 'store',
       image: `${governmentTypes}/Store.png`,
     },

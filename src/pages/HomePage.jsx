@@ -7,12 +7,12 @@ import Certifications from '../components/Certifications'
 import Clients from '../components/Clients'
 import Gallery from '../components/Gallery'
 import ContactCTA from '../components/ContactCTA'
-import AboutHero from '../components/about/AboutHero'
+import Hero from '../components/Hero'
 
 export default function HomePage() {
   return (
     <>
-    <AboutHero />
+     <Hero/>
       <About />
       <Spaces />
       <Services />

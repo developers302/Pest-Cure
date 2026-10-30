@@ -11,7 +11,7 @@ function Frame({ src, alt, className = '' }) {
 export default function Gallery() {
   return (
     <section id="gallery" className="bg-pc-cream">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <div className="text-left">
           <p className="pc-eyebrow">
             Our Gallery
@@ -24,7 +24,7 @@ export default function Gallery() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-8 grid gap-4 lg:grid-cols-3 lg:gap-6">
           <div className="flex flex-col gap-4">
             <Frame
               src={galleryImages[0]}

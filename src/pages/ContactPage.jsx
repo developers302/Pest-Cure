@@ -50,7 +50,7 @@ export default function ContactPage() {
 
   return (
     <section className="bg-[#F2F8F2]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-10 lg:px-8 lg:py-8">
         {/* Page header */}
         <div className="max-w-3xl">
           <p className="pc-eyebrow">We&apos;re Here To Help</p>
@@ -61,7 +61,7 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="mt-12 grid items-start gap-10 lg:grid-cols-[0.9fr_1.2fr] lg:gap-12">
+        <div className="mt-8 grid items-start gap-10 lg:grid-cols-[0.9fr_1.2fr] lg:gap-12">
           {/* Left column */}
           <div>
             <h2 className="text-xl font-bold text-pc-green sm:text-2xl">

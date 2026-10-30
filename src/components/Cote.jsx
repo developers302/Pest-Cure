@@ -3,7 +3,7 @@ import { coteItems } from '../data/content'
 export default function Cote() {
   return (
     <section className="bg-pc-sage">
-      <div className="mx-auto max-w-7xl px-4 pb-12 pt-2 sm:px-6 lg:px-8 lg:pb-16">
+      <div className="mx-auto max-w-7xl px-4 pb-12 pt-2 sm:px-6 lg:px-8 lg:pb-10">
         <div className="text-left">
           <p className="pc-eyebrow">
             Our Code Of Excellence • COTE

@@ -7,7 +7,7 @@ const allLogos = clientCategories.flatMap((category) => category.logos)
 export default function Clients() {
   return (
     <section id="clients" className="overflow-hidden bg-pc-mint">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-9">
         {/* Heading */}
         <div className="text-left">
           <p className="pc-eyebrow">Our Clients</p>
@@ -71,7 +71,7 @@ export default function Clients() {
             to="/clients"
             className="inline-flex items-center gap-2 rounded-full bg-pc-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark"
           >
-            View all clients
+            View All Clients
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

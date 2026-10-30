@@ -71,7 +71,7 @@ export default function ServicesPage() {
           </div>
         )}
 
-        <div className="relative mx-auto max-w-4xl px-4 pb-14 pt-16 text-center sm:px-6 sm:pb-16 sm:pt-20 lg:px-8">
+        <div className="relative mx-auto max-w-4xl px-4 pb-14 pt-10 text-center sm:px-6 sm:pb-10 sm:pt-12 lg:px-8">
           <h1 className="text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[48px] lg:text-[56px]">
             Find The Right Pest Solution
           </h1>
@@ -88,7 +88,7 @@ export default function ServicesPage() {
         </div>
       </div>
 
-      <section className="relative z-0 bg-[#F7F9F7] pt-10 pb-16 sm:pt-12 sm:pb-20">
+      <section className="relative z-0 bg-[#F7F9F7] pt-10 pb-10 sm:pt-12 sm:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {step === 1 && (
             <SpaceStep

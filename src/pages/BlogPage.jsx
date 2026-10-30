@@ -49,7 +49,7 @@ export default function BlogPage() {
 
       {/* Categories */}
       <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <p className="pc-eyebrow text-center">What We Cover</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {blogCategories.map((cat) => {
@@ -76,7 +76,7 @@ export default function BlogPage() {
       </section>
 
       {/* Posts */}
-      <section className="bg-pc-mint-alt pb-16 sm:pb-20">
+      <section className="bg-pc-mint-alt pb-10 sm:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {featured ? (
             <article className="overflow-hidden rounded-3xl border-2 border-pc-green bg-white shadow-sm">

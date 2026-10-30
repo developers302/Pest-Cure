@@ -170,7 +170,7 @@ export default function Hero() {
           sm:justify-center
           sm:px-6
           sm:pb-44
-          sm:pt-20
+          sm:pt-12
 
           lg:px-8
         "

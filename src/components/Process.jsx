@@ -5,7 +5,7 @@ import { dummy, processSteps } from '../data/content'
 export default function Process() {
   return (
     <section id="process" className="bg-pc-sage">
-      <div className="mx-auto max-w-7xl px-4 pt-6 pb-12 sm:px-6 sm:pt-8 lg:px-8 lg:pt-10 lg:pb-16">
+      <div className="mx-auto max-w-7xl px-4 pt-6 pb-12 sm:px-6 sm:pt-8 lg:px-8 lg:pt-10 lg:pb-10">
         <div>
           <p className="pc-eyebrow text-base sm:text-lg">
             Our Process
@@ -20,7 +20,7 @@ export default function Process() {
           </p>
         </div>
 
-        <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
+        <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-8">
           {/* Image - reduced height, without cropping */}
           <div className="relative">
             <div className="overflow-hidden rounded-3xl">

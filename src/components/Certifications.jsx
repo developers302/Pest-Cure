@@ -7,7 +7,7 @@ export default function Certifications() {
 
   return (
     <section id="certifications" className="bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <div className="text-left">
           <p className="pc-eyebrow">Certifications</p>
           <h2 className="pc-heading lg:whitespace-nowrap">
@@ -56,7 +56,7 @@ export default function Certifications() {
             to="/certificates"
             className="inline-flex items-center gap-2 rounded-full bg-pc-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark"
           >
-            View all certificates
+            View All Certificates
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

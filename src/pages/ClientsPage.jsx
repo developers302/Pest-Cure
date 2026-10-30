@@ -13,7 +13,7 @@ export default function ClientsPage() {
   return (
     <>
       <section className="relative bg-pc-forest-deep text-white">
-        <div className="relative mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
+        <div className="relative mx-auto max-w-4xl px-4 py-10 text-center sm:px-6 sm:py-8 lg:px-8">
           <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-pc-green">
             Our Clients
           </p>
@@ -27,7 +27,7 @@ export default function ClientsPage() {
         </div>
       </section>
 
-      <section className="bg-[#F7F9F7] py-12 sm:py-16">
+      <section className="bg-[#F7F9F7] py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-2">
             {clientCategories.map((tab) => {

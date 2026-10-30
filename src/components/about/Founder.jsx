@@ -1,7 +1,7 @@
 
 export default function Founder() {
   return (
-    <section className="w-full bg-pc-forest-deep pb-12 pt-8 sm:pb-16 sm:pt-10">
+    <section className="w-full bg-pc-forest-deep pb-12 pt-8 sm:pb-10 sm:pt-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           {/* Founder Image */}

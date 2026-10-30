@@ -11,8 +11,8 @@ const icons = {
 export default function About() {
   return (
     <section id="about" className="bg-pc-mint-alt">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-10">
           <div>
             <p className="pc-eyebrow inline-block">
               About Us

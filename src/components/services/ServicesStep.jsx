@@ -97,7 +97,7 @@ export default function ServicesStep({ space, spaceType, onBack }) {
         />
       </div>
 
-      <div className="mt-12 space-y-14">
+      <div className="mt-8 space-y-14">
         {groups.map((group) => (
           <section key={group.id}>
             <div className="mb-5 flex items-center justify-between gap-4">

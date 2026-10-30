@@ -368,7 +368,7 @@ export const serviceCategories = [
     title: 'Outdoor / Vegetation Control',
     group: 'Outdoor care',
     desc: 'Weed control for gardens, edges and outdoor residential spaces.',
-    icon: 'leaf',
+    icon: 'shield',
     sectors: ['Residential'],
     image: img.weed,
     detail: makeDetail('Outdoor / Vegetation Control', {

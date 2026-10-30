@@ -4,7 +4,7 @@ import { teamRoles } from '../../data/content'
 export default function OurTeam() {
   return (
     <section className="bg-pc-mint">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <p className="pc-eyebrow">Our Team</p>
         <h2 className="pc-heading">Skilled people, service-first</h2>
 

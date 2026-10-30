@@ -52,7 +52,7 @@ export default function ServiceDetailLayout({
           </svg>
         </div>
 
-        <div className="relative mx-auto max-w-4xl px-4 pb-14 pt-14 text-center sm:px-6 sm:pb-16 sm:pt-16 lg:px-8">
+        <div className="relative mx-auto max-w-4xl px-4 pb-14 pt-14 text-center sm:px-6 sm:pb-10 sm:pt-10 lg:px-8">
           <h1 className="text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[48px] lg:text-[56px]">
             Find The Right Pest Solution
           </h1>
@@ -71,7 +71,7 @@ export default function ServiceDetailLayout({
       </div>
 
       {/* SERVICE DETAILS */}
-      <section className="relative z-0 bg-pc-mint-alt pb-16 pt-10 sm:pb-20 sm:pt-12">
+      <section className="relative z-0 bg-pc-mint-alt pb-10 pt-10 sm:pb-12 sm:pt-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
           {/* BACK LINK */}
