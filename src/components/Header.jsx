@@ -14,7 +14,7 @@ function isPageActive(link, isActive) {
 
   if (link.href === '/about') return true
   if (link.label === 'Services' && link.href === '/services') return true
-  if (link.label === 'Product' && link.href === '/products') return true
+  // if (link.label === 'Product' && link.href === '/products') return true
   if (link.label === 'Contact' && link.href === '/contact') return true
   if (link.label === 'Blog' && link.href === '/blog') return true
   if (link.label === 'Clients' && link.href === '/clients') return true
@@ -162,7 +162,7 @@ export default function Header() {
               href={`tel:${phones[0].replace(/\s/g, '')}`}
               className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-pc-green px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-pc-green-dark sm:inline-flex"
             >
-              Call Now
+              CALL NOW
             </a>
 
             <button
@@ -239,7 +239,7 @@ export default function Header() {
                 onClick={closeAll}
                 className="mt-2 inline-flex justify-center whitespace-nowrap rounded-full bg-pc-green px-6 py-3 text-base font-semibold text-white transition hover:bg-pc-green-dark"
               >
-                Call Now
+                CALL NOW
               </a>
             </nav>
           </div>

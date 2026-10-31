@@ -52,7 +52,7 @@ export default function Hero() {
           }`}
         >
           <option value="" disabled>
-            Select service
+            Select Service
           </option>
 
           {services.map((s) => (
@@ -199,9 +199,9 @@ export default function Hero() {
             className="h-4 w-4 fill-white text-white"
           />
 
-          <span>
-            60k+ happy customers · Since 2001
-          </span>
+<span className="text-xl font-semibold">
+  60,000+ HAPPY CUSTOMERS · Since 2001
+</span>
         </div>
 
         {/* Heading */}
@@ -248,7 +248,7 @@ export default function Hero() {
             sm:text-lg
           "
         >
-          Safe, eco-friendly pest control, Pan India.
+          SAFE, ECO-FRIENDLY PEST CONTROL, PAN INDIA.
         </p>
 
         {/* =====================================================

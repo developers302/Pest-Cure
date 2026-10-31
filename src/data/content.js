@@ -45,7 +45,6 @@ export const socialLinks = [
 export const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
-  { label: 'Product', href: '/products' },
   { label: 'Certifications', href: '/certificates' },
   { label: 'Clients', href: '/clients' },
   { label: 'Blog', href: '/blog' },

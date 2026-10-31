@@ -58,7 +58,7 @@ export default function ServiceSearch({
             setOpen(true)
           }}
           onFocus={() => setOpen(true)}
-          placeholder="Search services…"
+          placeholder="Search Services…"
           className="min-w-0 flex-1 bg-transparent text-sm text-pc-forest-text outline-none placeholder:text-pc-muted"
           aria-label="Search services"
         />

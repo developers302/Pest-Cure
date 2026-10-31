@@ -28,7 +28,7 @@ export default function App() {
           <Route path="/services/detail/:id" element={<SubServiceDetailPage />} />
           <Route path="/services/:slug/:subSlug" element={<SubServiceDetailPage />} />
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
-          <Route path="/products" element={<ProductsPage />} />
+          {/* <Route path="/products" element={<ProductsPage />} /> */}
           <Route path="/clients" element={<ClientsPage />} />
           <Route path="/certificates" element={<CertificatesPage />} />
           <Route path="/certifications" element={<CertificatesPage />} />
