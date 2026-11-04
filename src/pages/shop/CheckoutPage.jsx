@@ -1,0 +1,248 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
+import { useCart } from '../../context/CartContext'
+import { api } from '../../lib/api'
+import {
+  digitsOnly,
+  isValidName,
+  isValidPhone,
+  isValidPincode,
+} from '../../lib/validation'
+
+export default function CheckoutPage() {
+  const { user, loading } = useAuth()
+  const { items, subtotal, clearCart } = useCart()
+  const navigate = useNavigate()
+  const [form, setForm] = useState({
+    fullName: user?.name || '',
+    phone: (user?.phone || '').replace(/\D/g, '').slice(-10),
+    addressLine1: '',
+    addressLine2: '',
+    city: 'New Delhi',
+    state: 'Delhi',
+    pincode: '',
+  })
+  const [quote, setQuote] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [fieldErrors, setFieldErrors] = useState({})
+
+  const total = useMemo(
+    () => subtotal + (quote?.ok ? quote.charge : 0),
+    [subtotal, quote],
+  )
+
+  useEffect(() => {
+    if (user) {
+      setForm((f) => ({
+        ...f,
+        fullName: f.fullName || user.name || '',
+        phone: f.phone || String(user.phone || '').replace(/\D/g, '').slice(-10),
+      }))
+    }
+  }, [user])
+
+  // Auto-quote when pincode is complete
+  useEffect(() => {
+    const pin = form.pincode
+    if (!isValidPincode(pin)) {
+      setQuote(null)
+      return
+    }
+    let alive = true
+    const t = setTimeout(async () => {
+      try {
+        const data = await api('/orders/delivery-quote', {
+          method: 'POST',
+          body: JSON.stringify({ pincode: pin }),
+        })
+        if (!alive) return
+        setQuote(data)
+        if (!data.ok) setError(data.message || 'Delivery not available')
+        else setError('')
+      } catch (err) {
+        if (!alive) return
+        setQuote(null)
+        setError(err.message)
+      }
+    }, 400)
+    return () => {
+      alive = false
+      clearTimeout(t)
+    }
+  }, [form.pincode])
+
+  if (!loading && !user) return <Navigate to="/login?next=/checkout" replace />
+  if (!items.length) return <Navigate to="/products" replace />
+
+  const onChange = (e) => {
+    const { name, value } = e.target
+    let next = value
+    if (name === 'phone') next = digitsOnly(value, 10)
+    if (name === 'pincode') next = digitsOnly(value, 6)
+    if (name === 'fullName') next = value.replace(/[^A-Za-z\s.'-]/g, '')
+    setForm((f) => ({ ...f, [name]: next }))
+    setFieldErrors((fe) => ({ ...fe, [name]: '' }))
+  }
+
+  const placeOrder = async () => {
+    const errs = {}
+    if (!isValidName(form.fullName)) errs.fullName = 'Enter a valid name'
+    if (!isValidPhone(form.phone)) errs.phone = 'Enter 10-digit phone'
+    if (!form.addressLine1.trim()) errs.addressLine1 = 'Address is required'
+    if (!isValidPincode(form.pincode)) errs.pincode = 'Enter 6-digit pincode'
+    setFieldErrors(errs)
+    if (Object.keys(errs).length) {
+      setError('Please fix the highlighted fields')
+      return
+    }
+    if (!quote?.ok) {
+      setError('Enter a valid serviceable pincode for delivery')
+      return
+    }
+    setBusy(true)
+    setError('')
+    try {
+      const data = await api('/orders', {
+        method: 'POST',
+        body: JSON.stringify({
+          items: items.map((i) => ({
+            productId: i.productId,
+            quantity: i.quantity,
+          })),
+          shippingAddress: form,
+          pincode: form.pincode,
+          lat: quote.lat,
+          lng: quote.lng,
+          paymentMethod: 'online',
+        }),
+      })
+      clearCart()
+      navigate(`/pay/${data.order._id}`)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="min-h-[60vh] bg-gradient-to-b from-[#EAF3EC] to-[#F7F9F7]">
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+        <h1 className="text-3xl font-extrabold text-pc-forest-text">Checkout</h1>
+        <p className="mt-2 text-sm text-pc-muted">
+          Enter your delivery details. Charges are calculated from your pincode.
+        </p>
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-3xl border border-black/5 bg-white p-6 shadow-sm sm:p-7">
+            <h2 className="text-lg font-extrabold text-pc-forest-text">
+              Delivery details
+            </h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {[
+                ['fullName', 'Full name', 'text', true],
+                ['phone', 'Phone (10 digits)', 'tel', true],
+                ['addressLine1', 'Address line 1', 'text', true],
+                ['addressLine2', 'Address line 2 (optional)', 'text', false],
+                ['city', 'City', 'text', true],
+                ['state', 'State', 'text', true],
+                ['pincode', 'Pincode', 'tel', true],
+              ].map(([name, label, type, full]) => (
+                <label
+                  key={name}
+                  className={`block text-sm ${
+                    name === 'addressLine1' || name === 'addressLine2'
+                      ? 'sm:col-span-2'
+                      : ''
+                  }`}
+                >
+                  <span className="font-semibold text-pc-forest-text">
+                    {label}
+                    {full ? ' *' : ''}
+                  </span>
+                  <input
+                    name={name}
+                    type={type}
+                    inputMode={
+                      name === 'phone' || name === 'pincode' ? 'numeric' : undefined
+                    }
+                    maxLength={
+                      name === 'phone' ? 10 : name === 'pincode' ? 6 : undefined
+                    }
+                    value={form[name]}
+                    onChange={onChange}
+                    className={`mt-1.5 w-full rounded-xl border px-3 py-2.5 outline-none focus:border-pc-green ${
+                      fieldErrors[name]
+                        ? 'border-red-400 bg-red-50'
+                        : 'border-black/10'
+                    }`}
+                  />
+                  {fieldErrors[name] ? (
+                    <span className="mt-1 block text-xs text-red-600">
+                      {fieldErrors[name]}
+                    </span>
+                  ) : null}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="h-fit rounded-3xl border border-black/5 bg-white p-6 shadow-sm sm:p-7">
+            <h2 className="text-lg font-extrabold text-pc-forest-text">
+              Order summary
+            </h2>
+            <ul className="mt-4 space-y-3 text-sm">
+              {items.map((i) => (
+                <li key={i.productId} className="flex justify-between gap-3">
+                  <span className="text-pc-body">
+                    {i.name} × {i.quantity}
+                  </span>
+                  <span className="font-semibold">₹{i.price * i.quantity}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-5 space-y-2 border-t border-black/5 pt-4 text-sm">
+              <p className="flex justify-between">
+                <span className="text-pc-muted">Subtotal</span>
+                <span className="font-semibold">₹{subtotal}</span>
+              </p>
+              <p className="flex justify-between">
+                <span className="text-pc-muted">Delivery</span>
+                <span className="font-semibold">
+                  {quote?.ok ? `₹${quote.charge}` : form.pincode.length === 6 ? '…' : 'Enter pincode'}
+                </span>
+              </p>
+              <p className="flex justify-between pt-2 text-lg font-extrabold text-pc-green">
+                <span>Total</span>
+                <span>₹{quote?.ok ? total : subtotal}</span>
+              </p>
+            </div>
+
+            {error ? (
+              <p className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-600">
+                {error}
+              </p>
+            ) : null}
+
+            <button
+              type="button"
+              disabled={busy || !quote?.ok}
+              onClick={placeOrder}
+              className="mt-6 w-full rounded-full bg-pc-green py-3.5 text-sm font-semibold text-white hover:bg-pc-green-dark disabled:opacity-50"
+            >
+              {busy ? 'Placing order…' : 'Place order & pay'}
+            </button>
+            <Link
+              to="/cart"
+              className="mt-3 block text-center text-sm font-semibold text-pc-green"
+            >
+              Back to cart
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

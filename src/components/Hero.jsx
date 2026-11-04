@@ -1,52 +1,89 @@
-
 import { useState } from 'react'
 import { ChevronDown, Shield } from 'lucide-react'
 import { dummy, services } from '../data/content'
+import { api } from '../lib/api'
+import { digitsOnly, isValidName, isValidPhone } from '../lib/validation'
 
 export default function Hero() {
+  const [name, setName] = useState('')
   const [contact, setContact] = useState('')
+  const [service, setService] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+
+  const onSubmit = async (e) => {
+    e.preventDefault()
+    if (!isValidName(name)) {
+      setMsg('Enter a valid name')
+      return
+    }
+    if (!isValidPhone(contact)) {
+      setMsg('Enter a 10-digit phone number')
+      return
+    }
+    if (!service) {
+      setMsg('Select a service')
+      return
+    }
+    setBusy(true)
+    setMsg('')
+    try {
+      await api('/submissions', {
+        method: 'POST',
+        body: JSON.stringify({
+          type: 'hero',
+          source: 'Home hero',
+          name: name.trim(),
+          phone: contact,
+          message: `Service enquiry: ${service}`,
+          meta: { service },
+        }),
+      })
+      setName('')
+      setContact('')
+      setService('')
+      setMsg('Thank you! We will call you soon.')
+    } catch (err) {
+      setMsg(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
 
   const formFields = (compact) => (
     <>
-      {/* Name */}
       <input
         type="text"
         placeholder="Name"
+        value={name}
+        onChange={(e) =>
+          setName(e.target.value.replace(/[^A-Za-z\s.'-]/g, ''))
+        }
         className={`w-full min-w-0 flex-1 rounded-full px-5 py-3 text-sm text-pc-forest-text outline-none placeholder:text-pc-muted ${
           compact ? 'bg-transparent' : 'bg-[#F4F6F4]'
         }`}
       />
 
-      {compact && (
-        <div className="h-8 w-px shrink-0 bg-black/10" />
-      )}
+      {compact && <div className="h-8 w-px shrink-0 bg-black/10" />}
 
-      {/* Contact Number */}
       <input
         type="tel"
         inputMode="numeric"
-        pattern="[0-9]{10}"
         maxLength={10}
         value={contact}
-        onChange={(e) =>
-          setContact(
-            e.target.value.replace(/\D/g, '').slice(0, 10)
-          )
-        }
+        onChange={(e) => setContact(digitsOnly(e.target.value, 10))}
         placeholder="Contact Number"
         className={`w-full min-w-0 flex-1 rounded-full px-5 py-3 text-sm text-pc-forest-text outline-none placeholder:text-pc-muted ${
           compact ? 'bg-transparent' : 'bg-[#F4F6F4]'
         }`}
       />
 
-      {compact && (
-        <div className="h-8 w-px shrink-0 bg-black/10" />
-      )}
+      {compact && <div className="h-8 w-px shrink-0 bg-black/10" />}
 
-      {/* Service */}
       <div className="relative w-full min-w-0 flex-1">
         <select
-          defaultValue=""
+          value={service}
+          onChange={(e) => setService(e.target.value)}
           className={`w-full cursor-pointer appearance-none rounded-full px-5 py-3 pr-10 text-sm text-pc-forest-text outline-none ${
             compact ? 'bg-transparent' : 'bg-[#F4F6F4]'
           }`}
@@ -54,28 +91,26 @@ export default function Hero() {
           <option value="" disabled>
             Select Service
           </option>
-
           {services.map((s) => (
             <option key={s} value={s}>
               {s}
             </option>
           ))}
         </select>
-
         <ChevronDown
           className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pc-muted"
           aria-hidden
         />
       </div>
 
-      {/* Submit */}
       <button
         type="submit"
-        className={`shrink-0 rounded-full bg-pc-green px-8 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark ${
+        disabled={busy}
+        className={`shrink-0 rounded-full bg-pc-green px-8 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark disabled:opacity-60 ${
           compact ? 'w-auto' : 'w-full'
         }`}
       >
-        Submit
+        {busy ? '…' : 'Submit'}
       </button>
     </>
   )
@@ -257,7 +292,7 @@ export default function Hero() {
 
         <div className="mt-7 w-full sm:hidden">
           <form
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={onSubmit}
             className="
               flex
               w-full
@@ -271,6 +306,11 @@ export default function Hero() {
           >
             {formFields(false)}
           </form>
+          {msg ? (
+            <p className="mt-2 text-center text-xs font-semibold text-white">
+              {msg}
+            </p>
+          ) : null}
 
           <p
             className="
@@ -314,7 +354,7 @@ export default function Hero() {
           "
         >
           <form
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={onSubmit}
             className="
               flex
               w-full
@@ -329,6 +369,11 @@ export default function Hero() {
           >
             {formFields(true)}
           </form>
+          {msg ? (
+            <p className="mt-2 text-center text-sm font-semibold text-white">
+              {msg}
+            </p>
+          ) : null}
 
           <p
             className="

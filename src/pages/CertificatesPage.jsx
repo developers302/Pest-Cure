@@ -13,9 +13,11 @@ export default function CertificatesPage() {
           <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-pc-green">
             Certifications
           </p>
-          <h1 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
+
+          <h1 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:whitespace-nowrap lg:text-[56px]">
             Standards That Stand Behind Our Service.
           </h1>
+
           <p className="mx-auto mt-4 max-w-2xl text-base text-white/85 sm:text-lg">
             Licences, memberships and quality certifications that support every
             visit.
@@ -41,12 +43,13 @@ export default function CertificatesPage() {
                     loading="lazy"
                   />
                 </div>
+
                 <div className="border-t border-black/5 p-4">
                   <p className="text-sm font-bold text-pc-forest-text">
                     {item.title}
                   </p>
                   <p className="mt-1 text-xs font-semibold text-pc-green">
-                    View certificate →
+                    View Certificate →
                   </p>
                 </div>
               </button>
@@ -74,9 +77,11 @@ export default function CertificatesPage() {
             >
               <X className="h-5 w-5" />
             </button>
+
             <p className="mb-3 pr-10 text-lg font-extrabold text-pc-forest-text">
               {preview.title}
             </p>
+
             <img
               src={preview.src}
               alt={preview.title}

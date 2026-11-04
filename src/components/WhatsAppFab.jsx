@@ -10,6 +10,7 @@ export default function WhatsAppFab() {
     const onDoc = (e) => {
       if (!wrapRef.current?.contains(e.target)) setOpen(false)
     }
+
     document.addEventListener('mousedown', onDoc)
     return () => document.removeEventListener('mousedown', onDoc)
   }, [])
@@ -24,16 +25,17 @@ export default function WhatsAppFab() {
           <a
             href={`tel:${phones[0].replace(/\s/g, '')}`}
             aria-label="Call Pestcure"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-pc-forest-deep text-white shadow-lg transition hover:scale-105 hover:bg-pc-green-mid"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-pc-forest-deep text-white shadow-lg transition duration-200 hover:scale-110 hover:bg-pc-green-mid"
           >
             <Phone className="h-5 w-5" strokeWidth={2.25} />
           </a>
+
           <a
             href={`https://wa.me/${whatsapp}`}
             target="_blank"
             rel="noreferrer"
             aria-label="Chat on WhatsApp"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-[#1ebe57]"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition duration-200 hover:scale-110 hover:bg-[#1ebe57]"
           >
             <svg
               viewBox="0 0 32 32"
@@ -47,23 +49,52 @@ export default function WhatsAppFab() {
         </>
       ) : null}
 
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-label={open ? 'Close contact options' : 'Open contact options'}
-        aria-expanded={open}
-        className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-white shadow-lg ring-2 ring-pc-green/30 transition hover:scale-105 hover:ring-pc-green"
-      >
-        {open ? (
-          <X className="h-6 w-6 text-pc-forest-text" strokeWidth={2.25} />
-        ) : (
-          <img
-            src="/home/Pestcure%20logo%20new.png"
-            alt=""
-            className="h-10 w-10 object-contain"
-          />
+      <div className="relative">
+        {!open && (
+          <>
+            <span className="pointer-events-none absolute inset-0 rounded-full bg-pc-green/35 animate-ping" />
+            <span className="pointer-events-none absolute -inset-1 rounded-full border-2 border-pc-green/60 animate-[fabBlink_2s_ease-in-out_infinite]" />
+          </>
         )}
-      </button>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? 'Close contact options' : 'Open contact options'}
+          aria-expanded={open}
+          className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-white shadow-lg ring-2 ring-pc-green/30 transition duration-200 hover:scale-105 hover:ring-pc-green"
+        >
+          {open ? (
+            <X className="h-6 w-6 text-pc-forest-text" strokeWidth={2.25} />
+          ) : (
+            <img
+              src="/home/Pestcure%20logo%20new.png"
+              alt=""
+              className="h-10 w-10 object-contain"
+            />
+          )}
+        </button>
+      </div>
+
+      <style>{`
+        @keyframes fabBlink {
+          0%, 100% {
+            opacity: 0.25;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.9;
+            transform: scale(1.08);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .animate-ping,
+          .animate-\\[fabBlink_2s_ease-in-out_infinite\\] {
+            animation: none;
+          }
+        }
+      `}</style>
     </div>
   )
 }

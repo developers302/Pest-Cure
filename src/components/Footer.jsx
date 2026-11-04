@@ -1,69 +1,92 @@
 
 import { Link } from 'react-router-dom'
 import { MapPin } from 'lucide-react'
-import Logo from './Logo'
+
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaYoutube,
+  FaGoogle,
+} from 'react-icons/fa'
 
 import {
   addresses,
   dummy,
   exploreLinks,
+  footerMoreLinks,
   footerServices,
   socialLinks,
 } from '../data/content'
 
-const socialIcons = {
-  Facebook: 'f',
-  Instagram: '◎',
-  LinkedIn: 'in',
-  YouTube: '▶',
+// Social Media Icons
+const iconMap = {
+  Facebook: FaFacebookF,
+  Instagram: FaInstagram,
+  LinkedIn: FaLinkedinIn,
+  YouTube: FaYoutube,
+  Google: FaGoogle,
 }
 
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden text-white">
-      {/* Background image and overlay */}
+
+      {/* Background Image */}
       <div className="absolute inset-0">
         <img
           src={dummy.footerTeam}
           alt=""
           className="h-full w-full object-cover"
         />
+
         <div className="absolute inset-0 bg-pc-forest/80" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-8">
+
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-          {/* Company information */}
+
+          {/* Brand Section */}
           <div>
-          <img
-  src="/home/Pestcure-white-logo.png"
-  alt="Pest Cure"
-  className="h-20 w-auto object-contain"
-/>
+            <img
+              src="/home/Pestcure-white-logo.png"
+              alt="Pestcure"
+              className="h-20 w-auto object-contain"
+            />
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/85">
               Professional, Eco-Friendly Pest Control. Delhi NCR — PAN INDIA
               Presence — Since 2001
             </p>
 
-            {/* Social links */}
-            <div className="mt-6 flex items-center gap-3">
-              {socialLinks.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  aria-label={item.label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-sm font-bold text-white transition hover:border-white/50 hover:bg-white/20"
-                >
-                  {socialIcons[item.label] || '↗'}
-                </a>
-              ))}
+            {/* Social Media */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {socialLinks.map((item) => {
+                const Icon = iconMap[item.label]
+
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    aria-label={item.label}
+                    title={item.label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-pc-forest"
+                  >
+                    {Icon ? (
+                      <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                    ) : (
+                      '↗'
+                    )}
+                  </a>
+                )
+              })}
             </div>
           </div>
 
-          {/* Explore links */}
+          {/* Explore Section */}
           <div>
             <p className="text-sm font-bold">Explore</p>
 
@@ -72,7 +95,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.href}
-                    className="text-sm text-white/85 transition hover:text-white"
+                    className="text-sm text-white/85 transition-colors duration-300 hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -81,31 +104,57 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Services & Help Section */}
           <div>
             <p className="text-sm font-bold">Services</p>
 
             <ul className="mt-4 space-y-2">
-              {footerServices.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    to={link.href}
-                    className="text-sm text-white/85 transition hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {footerServices
+                .filter(
+                  (link) =>
+                    ![
+                      'Anti-Termite Treatment',
+                      'Rat Management',
+                    ].includes(link.label)
+                )
+                .map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.href}
+                      className="text-sm text-white/85 transition-colors duration-300 hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+
+            <p className="mt-6 text-sm font-bold">Shop & Help</p>
+
+            <ul className="mt-4 space-y-2">
+              {footerMoreLinks
+                .filter((link) => link.label !== 'FAQs')
+                .map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.href}
+                      className="text-sm text-white/85 transition-colors duration-300 hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </div>
 
-          {/* Locations */}
+          {/* Quick Locations */}
           <div>
-            <p className="text-sm font-bold">Our Locations</p>
+            <p className="text-sm font-bold">Quick Locations</p>
 
             <div className="mt-4 space-y-5">
               {addresses.map((loc) => (
                 <div key={loc.title}>
+
                   <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-white">
                     <MapPin className="h-3.5 w-3.5 shrink-0 text-pc-green" />
                     {loc.title}
@@ -121,10 +170,12 @@ export default function Footer() {
                       </li>
                     ))}
                   </ul>
+
                 </div>
               ))}
             </div>
           </div>
+
         </div>
 
         {/* Copyright */}
@@ -133,6 +184,7 @@ export default function Footer() {
             © Pestcure. All rights reserved.
           </p>
         </div>
+
       </div>
     </footer>
   )

@@ -4,6 +4,10 @@ import ContactCTA from '../components/ContactCTA'
 import { getPostBySlug } from '../data/blog'
 import { phones } from '../data/content'
 
+function toTitleCase(text = '') {
+  return text.replace(/\b\w/g, (char) => char.toUpperCase())
+}
+
 export default function BlogDetailPage() {
   const { slug } = useParams()
   const post = getPostBySlug(slug)
@@ -12,7 +16,7 @@ export default function BlogDetailPage() {
 
   return (
     <>
-      {/* Article hero */}
+      {/* Article Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <img
@@ -22,11 +26,15 @@ export default function BlogDetailPage() {
           />
           <div className="absolute inset-0 bg-pc-forest-deep/78" />
         </div>
-        <div className="relative mx-auto max-w-4xl px-4 py-24 text-center sm:px-6 sm:py-28 lg:px-8">
+
+        <div className="relative mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 sm:py-28 lg:px-8">
           <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-pc-green backdrop-blur-sm">
             {post.categoryLabel}
           </span>
-          <h1 className="pc-heading-light mt-5">{post.title}</h1>
+
+          <h1 className="pc-heading-light mx-auto mt-5 max-w-none text-3xl sm:text-4xl lg:whitespace-nowrap lg:text-5xl">
+            {post.title}
+          </h1>
         </div>
       </section>
 
@@ -54,10 +62,15 @@ export default function BlogDetailPage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_280px] lg:gap-8 lg:px-8">
           <article className="min-w-0">
             {post.sections.map((section) => (
-              <div key={section.id} id={section.id} className="mb-10 scroll-mt-28">
+              <div
+                key={section.id}
+                id={section.id}
+                className="mb-10 scroll-mt-28"
+              >
                 <h2 className="text-2xl font-extrabold tracking-tight text-pc-forest-text">
-                  {section.heading}
+                  {toTitleCase(section.heading)}
                 </h2>
+
                 {section.paragraphs?.map((p) => (
                   <p
                     key={p.slice(0, 24)}
@@ -66,6 +79,7 @@ export default function BlogDetailPage() {
                     {p}
                   </p>
                 ))}
+
                 {section.bullets ? (
                   <ul className="mt-4 space-y-2">
                     {section.bullets.map((item) => (
@@ -79,6 +93,7 @@ export default function BlogDetailPage() {
                     ))}
                   </ul>
                 ) : null}
+
                 {section.pullQuote ? (
                   <blockquote className="mt-6 rounded-2xl bg-pc-forest-deep px-6 py-5 text-base italic leading-relaxed text-white sm:px-8 sm:py-6 sm:text-lg">
                     “{section.pullQuote}”
@@ -90,17 +105,17 @@ export default function BlogDetailPage() {
             {/* Inspection CTA */}
             <div className="mt-4 rounded-2xl bg-pc-forest-deep p-6 text-white sm:p-8">
               <h3 className="text-xl font-extrabold sm:text-2xl">
-                Not sure how bad it actually is?
+                Not Sure How Bad It Actually Is?
               </h3>
               <p className="mt-2 text-sm text-white/80">
-                Book a free inspection — our team will assess your space and
-                recommend the right next step.
+                Book a Free Inspection — Our Team Will Assess Your Space And
+                Recommend The Right Next Step.
               </p>
               <Link
                 to="/contact"
                 className="mt-5 inline-flex rounded-full bg-[#E8A317] px-6 py-3 text-sm font-bold text-pc-forest-deep transition hover:bg-[#f0b32e]"
               >
-                Book a free inspection →
+                Book A Free Inspection →
               </Link>
             </div>
 
@@ -112,20 +127,22 @@ export default function BlogDetailPage() {
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-pc-forest-deep/85" />
+
               <div className="relative px-6 py-8 text-white sm:px-8 sm:py-10">
                 <h3 className="text-xl font-extrabold">
-                  Get one field note a month
+                  Get One Field Note A Month
                 </h3>
                 <p className="mt-2 text-sm text-white/80">
-                  Practical pest tips from our technicians — no spam.
+                  Practical Pest Tips From Our Technicians — No Spam.
                 </p>
+
                 <form
                   onSubmit={(e) => e.preventDefault()}
                   className="mt-5 flex flex-col gap-2 sm:flex-row"
                 >
                   <input
                     type="email"
-                    placeholder="Your email"
+                    placeholder="Your Email"
                     className="flex-1 rounded-full border-0 px-5 py-3 text-sm text-pc-forest-text outline-none"
                   />
                   <button
@@ -155,6 +172,7 @@ export default function BlogDetailPage() {
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-pc-green">
                 In This Article
               </p>
+
               <nav className="mt-4 space-y-3">
                 {post.sections.map((section) => (
                   <a
@@ -163,7 +181,7 @@ export default function BlogDetailPage() {
                     className="flex gap-2 text-sm font-medium text-pc-forest-text transition hover:text-pc-green"
                   >
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pc-green" />
-                    {section.heading}
+                    {toTitleCase(section.heading)}
                   </a>
                 ))}
               </nav>
@@ -173,6 +191,7 @@ export default function BlogDetailPage() {
               <p className="text-xs font-bold uppercase tracking-[0.18em]">
                 Share
               </p>
+
               <div className="mt-4 flex gap-3">
                 <button
                   type="button"
@@ -191,10 +210,11 @@ export default function BlogDetailPage() {
                 >
                   <Share2 className="h-4 w-4" />
                 </button>
+
                 <button
                   type="button"
                   className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition hover:bg-white/25"
-                  aria-label="Copy link"
+                  aria-label="Copy Link"
                   onClick={() =>
                     navigator.clipboard?.writeText(window.location.href)
                   }
@@ -202,11 +222,12 @@ export default function BlogDetailPage() {
                   <Link2 className="h-4 w-4" />
                 </button>
               </div>
+
               <a
                 href={`tel:${phones[0].replace(/\s/g, '')}`}
                 className="mt-5 block text-center text-sm font-semibold underline-offset-2 hover:underline"
               >
-                Or call us now
+                Or Call Us Now
               </a>
             </div>
           </aside>

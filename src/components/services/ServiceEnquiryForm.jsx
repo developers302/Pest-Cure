@@ -1,7 +1,48 @@
+import { useState } from 'react'
+import { api } from '../../lib/api'
+import { digitsOnly, isValidName, isValidPhone } from '../../lib/validation'
+
 const fieldClass =
   'w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-pc-forest-text outline-none transition placeholder:text-pc-muted focus:border-pc-green'
 
 export default function ServiceEnquiryForm({ detail, serviceTitle }) {
+  const [form, setForm] = useState({ name: '', phone: '', message: '' })
+  const [errors, setErrors] = useState({})
+  const [busy, setBusy] = useState(false)
+  const [success, setSuccess] = useState('')
+
+  const onSubmit = async (e) => {
+    e.preventDefault()
+    const next = {}
+    if (!isValidName(form.name)) next.name = 'Enter a valid name'
+    if (!isValidPhone(form.phone)) next.phone = 'Enter 10-digit phone'
+    if (!form.message.trim()) next.message = 'Message is required'
+    setErrors(next)
+    if (Object.keys(next).length) return
+
+    setBusy(true)
+    setSuccess('')
+    try {
+      await api('/submissions', {
+        method: 'POST',
+        body: JSON.stringify({
+          type: 'service-enquiry',
+          source: serviceTitle,
+          name: form.name.trim(),
+          phone: form.phone,
+          message: form.message.trim(),
+          meta: { service: serviceTitle },
+        }),
+      })
+      setForm({ name: '', phone: '', message: '' })
+      setSuccess('Enquiry sent. We will contact you soon.')
+    } catch (err) {
+      setErrors({ form: err.message })
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <div className="rounded-2xl border border-black/5 bg-white p-6 shadow-sm sm:p-7">
       <h3 className="text-xl font-extrabold text-pc-forest-text">
@@ -11,23 +52,45 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
         Enquire about <span className="font-semibold">{serviceTitle}</span>
       </p>
 
-      <form onSubmit={(e) => e.preventDefault()} className="mt-6 space-y-4">
+      <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
         <div>
           <label className="mb-1.5 block text-sm font-semibold text-pc-forest-text">
             Full name <span className="text-red-500">*</span>
           </label>
           <input
             type="text"
-            required
+            value={form.name}
+            onChange={(e) =>
+              setForm((f) => ({
+                ...f,
+                name: e.target.value.replace(/[^A-Za-z\s.'-]/g, ''),
+              }))
+            }
             placeholder="Your name"
             className={fieldClass}
           />
+          {errors.name ? (
+            <p className="mt-1 text-xs text-red-600">{errors.name}</p>
+          ) : null}
         </div>
         <div>
           <label className="mb-1.5 block text-sm font-semibold text-pc-forest-text">
             Phone <span className="text-red-500">*</span>
           </label>
-          <input type="tel" required placeholder="+91" className={fieldClass} />
+          <input
+            type="tel"
+            inputMode="numeric"
+            maxLength={10}
+            value={form.phone}
+            onChange={(e) =>
+              setForm((f) => ({ ...f, phone: digitsOnly(e.target.value, 10) }))
+            }
+            placeholder="10-digit number"
+            className={fieldClass}
+          />
+          {errors.phone ? (
+            <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
+          ) : null}
         </div>
         <div>
           <label className="mb-1.5 block text-sm font-semibold text-pc-forest-text">
@@ -35,16 +98,29 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
           </label>
           <textarea
             rows={4}
-            required
+            value={form.message}
+            onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
             placeholder={detail.formMessagePlaceholder}
             className={`${fieldClass} resize-none`}
           />
+          {errors.message ? (
+            <p className="mt-1 text-xs text-red-600">{errors.message}</p>
+          ) : null}
         </div>
+        {errors.form ? (
+          <p className="text-sm text-red-600">{errors.form}</p>
+        ) : null}
+        {success ? (
+          <p className="rounded-xl bg-pc-mint px-3 py-2 text-sm font-semibold text-pc-forest-text">
+            {success}
+          </p>
+        ) : null}
         <button
           type="submit"
-          className="w-full rounded-full bg-pc-green px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-pc-green-dark"
+          disabled={busy}
+          className="w-full rounded-full bg-pc-green px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-pc-green-dark disabled:opacity-60"
         >
-          {detail.formButton}
+          {busy ? 'Sending…' : detail.formButton}
         </button>
       </form>
     </div>

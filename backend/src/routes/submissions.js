@@ -1,0 +1,68 @@
+import { Router } from 'express'
+import { Submission } from '../models/Submission.js'
+import { protect, adminOnly } from '../middleware/auth.js'
+
+const router = Router()
+
+router.post('/', async (req, res) => {
+  try {
+    const { type, source, name, email, phone, message, meta } = req.body
+    if (!name && !email && !phone) {
+      return res.status(400).json({ message: 'Please fill required fields' })
+    }
+    if (phone && !/^\d{10}$/.test(String(phone).replace(/\D/g, '').slice(-10)) && phone.length < 10) {
+      return res.status(400).json({ message: 'Enter a valid 10-digit phone number' })
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ message: 'Enter a valid email address' })
+    }
+
+    const submission = await Submission.create({
+      type: type || 'other',
+      source: source || '',
+      name: name || '',
+      email: email || '',
+      phone: String(phone || '').replace(/\D/g, '').slice(-10),
+      message: message || '',
+      meta: meta || {},
+    })
+    res.status(201).json({ submission, message: 'Submitted successfully' })
+  } catch (err) {
+    res.status(500).json({ message: err.message })
+  }
+})
+
+router.get('/', protect, adminOnly, async (req, res) => {
+  const filter = {}
+  if (req.query.type) filter.type = req.query.type
+  if (req.query.status) filter.status = req.query.status
+  if (req.query.q) {
+    const q = req.query.q
+    filter.$or = [
+      { name: { $regex: q, $options: 'i' } },
+      { email: { $regex: q, $options: 'i' } },
+      { phone: { $regex: q, $options: 'i' } },
+      { message: { $regex: q, $options: 'i' } },
+    ]
+  }
+  const submissions = await Submission.find(filter).sort({ createdAt: -1 })
+  res.json({ submissions })
+})
+
+router.patch('/:id', protect, adminOnly, async (req, res) => {
+  const submission = await Submission.findByIdAndUpdate(
+    req.params.id,
+    { status: req.body.status },
+    { new: true },
+  )
+  if (!submission) return res.status(404).json({ message: 'Not found' })
+  res.json({ submission })
+})
+
+router.delete('/:id', protect, adminOnly, async (req, res) => {
+  const submission = await Submission.findByIdAndDelete(req.params.id)
+  if (!submission) return res.status(404).json({ message: 'Not found' })
+  res.json({ message: 'Deleted' })
+})
+
+export default router

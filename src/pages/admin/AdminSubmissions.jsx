@@ -1,0 +1,152 @@
+import { useEffect, useMemo, useState } from 'react'
+import { api } from '../../lib/api'
+
+const types = [
+  { value: '', label: 'All types' },
+  { value: 'contact-service', label: 'Contact · Service' },
+  { value: 'contact-job', label: 'Contact · Job' },
+  { value: 'contact-business', label: 'Contact · Business' },
+  { value: 'hero', label: 'Home hero' },
+  { value: 'service-enquiry', label: 'Service enquiry' },
+  { value: 'newsletter', label: 'Newsletter' },
+]
+
+export default function AdminSubmissions() {
+  const [items, setItems] = useState([])
+  const [type, setType] = useState('')
+  const [status, setStatus] = useState('')
+  const [q, setQ] = useState('')
+  const [error, setError] = useState('')
+
+  const load = () => {
+    const params = new URLSearchParams()
+    if (type) params.set('type', type)
+    if (status) params.set('status', status)
+    if (q.trim()) params.set('q', q.trim())
+    return api(`/submissions?${params}`).then((d) => setItems(d.submissions || []))
+  }
+
+  useEffect(() => {
+    load().catch((e) => setError(e.message))
+  }, [type, status])
+
+  const filteredHint = useMemo(() => `${items.length} submission(s)`, [items])
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-extrabold text-pc-forest-text">
+            Form Submissions
+          </h1>
+          <p className="mt-1 text-sm text-pc-muted">{filteredHint}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <select
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+            className="rounded-xl border border-black/10 bg-white px-3 py-2 text-sm"
+          >
+            {types.map((t) => (
+              <option key={t.value || 'all'} value={t.value}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+          <select
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            className="rounded-xl border border-black/10 bg-white px-3 py-2 text-sm"
+          >
+            <option value="">All status</option>
+            {['new', 'read', 'replied', 'archived'].map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && load()}
+            placeholder="Search…"
+            className="rounded-xl border border-black/10 bg-white px-3 py-2 text-sm"
+          />
+          <button
+            type="button"
+            onClick={() => load()}
+            className="rounded-full bg-pc-green px-4 py-2 text-sm font-semibold text-white"
+          >
+            Search
+          </button>
+        </div>
+      </div>
+
+      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+
+      <div className="space-y-3">
+        {items.map((s) => (
+          <article
+            key={s._id}
+            className="rounded-2xl border border-black/5 bg-white p-4"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="font-bold text-pc-forest-text">
+                  {s.name || '—'}{' '}
+                  <span className="text-xs font-semibold uppercase text-pc-green">
+                    {s.type}
+                  </span>
+                </p>
+                <p className="text-sm text-pc-muted">
+                  {[s.email, s.phone, s.source].filter(Boolean).join(' · ')}
+                </p>
+                <p className="mt-2 text-sm text-pc-body whitespace-pre-wrap">
+                  {s.message || JSON.stringify(s.meta || {}, null, 0)}
+                </p>
+                <p className="mt-2 text-xs text-pc-muted">
+                  {new Date(s.createdAt).toLocaleString()}
+                </p>
+              </div>
+              <div className="flex flex-col gap-2">
+                <select
+                  value={s.status}
+                  onChange={async (e) => {
+                    await api(`/submissions/${s._id}`, {
+                      method: 'PATCH',
+                      body: JSON.stringify({ status: e.target.value }),
+                    })
+                    await load()
+                  }}
+                  className="rounded-xl border border-black/10 px-3 py-2 text-sm"
+                >
+                  {['new', 'read', 'replied', 'archived'].map((st) => (
+                    <option key={st} value={st}>
+                      {st}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    if (!confirm('Delete submission?')) return
+                    await api(`/submissions/${s._id}`, { method: 'DELETE' })
+                    await load()
+                  }}
+                  className="text-sm font-semibold text-red-600"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+        {!items.length ? (
+          <p className="rounded-2xl border border-dashed border-black/10 bg-white px-6 py-10 text-center text-pc-muted">
+            No submissions yet.
+          </p>
+        ) : null}
+      </div>
+    </div>
+  )
+}

@@ -1,11 +1,13 @@
 
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { Menu, ShoppingBag, UserRound, X } from 'lucide-react'
 
 import Logo from './Logo'
 import ServiceSearch from './ServiceSearch'
 import ServicesMegaMenu from './ServicesMegaMenu'
+import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/CartContext'
 
 import { email, navLinks, phones } from '../data/content'
 
@@ -14,7 +16,7 @@ function isPageActive(link, isActive) {
 
   if (link.href === '/about') return true
   if (link.label === 'Services' && link.href === '/services') return true
-  // if (link.label === 'Product' && link.href === '/products') return true
+  if (link.label === 'Product' && link.href === '/products') return true
   if (link.label === 'Contact' && link.href === '/contact') return true
   if (link.label === 'Blog' && link.href === '/blog') return true
   if (link.label === 'Clients' && link.href === '/clients') return true
@@ -32,6 +34,9 @@ export default function Header() {
   const [megaOpen, setMegaOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
 
+  const { user, logout } = useAuth()
+  const { count } = useCart()
+
   // Close menus
   const closeAll = () => {
     setOpen(false)
@@ -39,7 +44,7 @@ export default function Header() {
     setMobileServicesOpen(false)
   }
 
-  // Header Scroll Behaviour
+  // Header scroll behaviour
   useEffect(() => {
     let lastY = window.scrollY
 
@@ -109,7 +114,6 @@ export default function Header() {
         onMouseLeave={() => setMegaOpen(false)}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:gap-4 lg:px-8">
-
           {/* Logo */}
           <Link
             to="/home"
@@ -151,20 +155,52 @@ export default function Header() {
             )}
           </nav>
 
-          {/* Search + Call Button + Mobile Toggle */}
+          {/* Search + Cart + Login + Mobile Toggle */}
           <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
+            {/* Desktop Search */}
             <ServiceSearch
-              className="hidden w-[200px] md:block lg:w-[240px]"
+              className="hidden w-[180px] md:block lg:w-[220px]"
               compact
             />
 
-            <a
-              href={`tel:${phones[0].replace(/\s/g, '')}`}
-              className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-pc-green px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-pc-green-dark sm:inline-flex"
+            {/* Cart */}
+            <Link
+              to="/cart"
+              className="relative inline-flex rounded-lg p-2 text-pc-forest-text transition hover:bg-pc-mint"
+              aria-label="Cart"
+              onClick={closeAll}
             >
-              CALL NOW
-            </a>
+              <ShoppingBag className="h-7 w-7" />
 
+              {count > 0 ? (
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-pc-green px-1 text-[10px] font-bold text-white">
+                  {count}
+                </span>
+              ) : null}
+            </Link>
+
+            {/* Login / My Account */}
+            {user ? (
+              <Link
+                to="/account"
+                className="hidden items-center gap-2 rounded-full bg-pc-green px-4 py-2 text-sm font-bold text-white transition hover:bg-pc-green-dark sm:inline-flex"
+                onClick={closeAll}
+              >
+                <UserRound className="h-4 w-4" />
+                My Account
+              </Link>
+            ) : (
+              <Link
+                to="/login"
+                className="hidden items-center gap-2 rounded-full bg-pc-green px-5 py-2.5 text-sm font-bold text-white transition hover:bg-pc-green-dark sm:inline-flex"
+                onClick={closeAll}
+              >
+                <UserRound className="h-4 w-4" />
+                Login
+              </Link>
+            )}
+
+            {/* Mobile Menu Toggle */}
             <button
               type="button"
               className="inline-flex rounded-lg p-2 text-pc-forest-text transition hover:bg-pc-mint lg:hidden"
@@ -233,14 +269,62 @@ export default function Header() {
                 ),
               )}
 
-              {/* Mobile Call Button */}
-              <a
-                href={`tel:${phones[0].replace(/\s/g, '')}`}
+              {/* Mobile Cart */}
+              <Link
+                to="/cart"
                 onClick={closeAll}
-                className="mt-2 inline-flex justify-center whitespace-nowrap rounded-full bg-pc-green px-6 py-3 text-base font-semibold text-white transition hover:bg-pc-green-dark"
+                className="rounded-lg px-3 py-2.5 text-base font-bold text-pc-dark hover:bg-pc-mint"
               >
-                CALL NOW
-              </a>
+                Cart ({count})
+              </Link>
+
+              {user ? (
+                <>
+                  <Link
+                    to="/account"
+                    onClick={closeAll}
+                    className="rounded-lg px-3 py-2.5 text-base font-bold text-pc-green hover:bg-pc-mint"
+                  >
+                    My Account
+                  </Link>
+                  {user.role === 'admin' ? (
+                    <Link
+                      to="/admin"
+                      onClick={closeAll}
+                      className="rounded-lg px-3 py-2.5 text-base font-bold text-pc-dark hover:bg-pc-mint"
+                    >
+                      Admin panel
+                    </Link>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      logout()
+                      closeAll()
+                    }}
+                    className="rounded-lg bg-pc-green px-3 py-2.5 text-left text-base font-bold text-white"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    onClick={closeAll}
+                    className="rounded-lg px-3 py-2.5 text-base font-bold text-pc-dark hover:bg-pc-mint"
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    to="/signup"
+                    onClick={closeAll}
+                    className="rounded-lg px-3 py-2.5 text-base font-bold text-pc-dark hover:bg-pc-mint"
+                  >
+                    Sign up
+                  </Link>
+                </>
+              )}
             </nav>
           </div>
         ) : null}

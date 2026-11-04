@@ -26,6 +26,65 @@ export const addresses = [
   },
 ]
 
+export const officeLocations = [
+  {
+    title: 'Delhi (Corporate Office)',
+    address:
+      'F-5, Deewan House, Commercial Complex, Ajay Enclave, Subhash Nagar, New Delhi - 110018',
+    contact: 'Mrs. Aparna',
+    phone: '8510095200',
+    email: 'info@pest-cure.com',
+  },
+  {
+    title: 'Gurgaon Office',
+    address:
+      'E-206, Sushant Shopping Arcade, Sushant Lok-1, Nr Huda City Centre, Gurgaon - 122009',
+    contact: 'Mr. Shiv Mahender',
+    phone: '+91 77119-99119',
+    email: 'gurgaon@pest-cure.com',
+  },
+  {
+    title: 'Noida Office',
+    address:
+      'Pest-Cure Incorporation Shop #1, Atta, Sunheri Market, Sec 27, Noida, Uttar Pradesh',
+    contact: 'Mr. Akshay Grover',
+    phone: '+91 9212-588-589',
+    email: 'noida@pest-cure.com',
+  },
+  {
+    title: 'Faridabad Office',
+    address:
+      'Pest-Cure Incorporation 1B/216, N.I.T., Faridabad, Near Fortis Hospital, Faridabad',
+    contact: 'Mrs. Sheenu Gupta',
+    phone: '+91 93-110-111-94',
+    email: 'sheenugupta@pest-cure.com',
+  },
+  {
+    title: 'Ludhiana (Punjab)',
+    address:
+      'Pest-Cure Incorporation, Indra Market, Gill Road, Ludhiana, Punjab - 141003',
+    contact: 'Ms. Kajal Gaur',
+    phone: '88606-60698',
+    email: 'info@pest-cure.com',
+  },
+  {
+    title: 'Jaipur (Rajasthan)',
+    address:
+      'Pest-Cure Incorporation, Royal Plaza, Vidhyadhar Nagar, Jaipur, Rajasthan - 302023',
+    contact: 'Ms. Payal Parvanda',
+    phone: '97171-88802',
+    email: 'info@pest-cure.com',
+  },
+  {
+    title: 'Mumbai (Maharashtra)',
+    address:
+      'Pest-Cure Incorporation, Uthalsar Naka, Thane West, Mumbai, Maharashtra - 400601',
+    contact: 'Mr. Praveen Kumar',
+    phone: '+91 88605-83605',
+    email: 'msm3@pest-cure.com',
+  },
+]
+
 export const footerServices = [
   { label: 'Residential', href: '/services' },
   { label: 'Commercial', href: '/services' },
@@ -36,15 +95,32 @@ export const footerServices = [
 ]
 
 export const socialLinks = [
-  { label: 'Facebook', href: '#' },
-  { label: 'Instagram', href: '#' },
-  { label: 'LinkedIn', href: '#' },
-  { label: 'YouTube', href: '#' },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/pestcureinc',
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/pest.cure/',
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/pest-cure-incorporation/',
+  },
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/@pestcureincorporation',
+  },
+  {
+    label: 'Google',
+    href: 'https://www.google.com/search?q=pestcure',
+  },
 ]
 
 export const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
+  { label: 'Product', href: '/products' },
   { label: 'Certifications', href: '/certificates' },
   { label: 'Clients', href: '/clients' },
   { label: 'Blog', href: '/blog' },
@@ -54,10 +130,16 @@ export const navLinks = [
 export const exploreLinks = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
-  { label: 'Process', href: '/home#process' },
-  { label: 'Certifications', href: '/certificates' },
-  { label: 'Clients', href: '/clients' },
+  { label: 'Product', href: '/products' },
+  { label: 'Reviews', href: '/reviews' },
+  { label: 'FAQs', href: '/faqs' },
   { label: 'Contact', href: '/contact' },
+]
+
+export const footerMoreLinks = [
+  { label: 'Product', href: '/products' },
+  { label: 'Reviews', href: '/reviews' },
+  { label: 'FAQs', href: '/faqs' },
 ]
 
 export const aboutStats = [

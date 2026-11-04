@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Search, X } from 'lucide-react'
 import { allSubServices } from '../data/subServices'
+import { api } from '../lib/api'
 
 export default function ServiceSearch({
   className = '',
@@ -10,10 +11,11 @@ export default function ServiceSearch({
 }) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
+  const [products, setProducts] = useState([])
   const wrapRef = useRef(null)
   const navigate = useNavigate()
 
-  const results = useMemo(() => {
+  const serviceResults = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (q.length < 2) return []
     return allSubServices
@@ -24,7 +26,29 @@ export default function ServiceSearch({
           s.badge?.toLowerCase().includes(q) ||
           s.desc?.toLowerCase().includes(q),
       )
-      .slice(0, 8)
+      .slice(0, 5)
+  }, [query])
+
+  useEffect(() => {
+    const q = query.trim()
+    if (q.length < 2) {
+      setProducts([])
+      return
+    }
+    let alive = true
+    const t = setTimeout(() => {
+      api(`/products?q=${encodeURIComponent(q)}`)
+        .then((d) => {
+          if (alive) setProducts((d.products || []).slice(0, 5))
+        })
+        .catch(() => {
+          if (alive) setProducts([])
+        })
+    }, 250)
+    return () => {
+      alive = false
+      clearTimeout(t)
+    }
   }, [query])
 
   useEffect(() => {
@@ -35,12 +59,22 @@ export default function ServiceSearch({
     return () => document.removeEventListener('mousedown', onDoc)
   }, [])
 
-  const goTo = (id) => {
+  const goService = (id) => {
     setQuery('')
     setOpen(false)
     onNavigate?.()
     navigate(`/services/detail/${id}`)
   }
+
+  const goProduct = (slug) => {
+    setQuery('')
+    setOpen(false)
+    onNavigate?.()
+    navigate(`/products/${slug}`)
+  }
+
+  const hasQuery = query.trim().length >= 2
+  const empty = hasQuery && !serviceResults.length && !products.length
 
   return (
     <div ref={wrapRef} className={`relative ${className}`}>
@@ -58,9 +92,9 @@ export default function ServiceSearch({
             setOpen(true)
           }}
           onFocus={() => setOpen(true)}
-          placeholder="Search Services…"
+          placeholder="Search services & products…"
           className="min-w-0 flex-1 bg-transparent text-sm text-pc-forest-text outline-none placeholder:text-pc-muted"
-          aria-label="Search services"
+          aria-label="Search services and products"
         />
         {query ? (
           <button
@@ -77,30 +111,60 @@ export default function ServiceSearch({
         ) : null}
       </div>
 
-      {open && query.trim().length >= 2 ? (
-        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-[60] max-h-80 overflow-auto rounded-2xl border border-black/8 bg-white py-2 shadow-[0_16px_40px_rgba(6,54,29,0.16)]">
-          {results.length ? (
-            results.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => goTo(item.id)}
-                className="flex w-full flex-col gap-0.5 px-4 py-2.5 text-left transition hover:bg-pc-mint"
-              >
-                <span className="text-sm font-semibold text-pc-forest-text">
-                  {item.title}
-                </span>
-                <span className="text-xs text-pc-muted">
-                  {item.groupTitle}
-                  {item.badge ? ` · ${item.badge}` : ''}
-                </span>
-              </button>
-            ))
-          ) : (
+      {open && hasQuery ? (
+        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-[60] max-h-96 overflow-auto rounded-2xl border border-black/8 bg-white py-2 shadow-[0_16px_40px_rgba(6,54,29,0.16)]">
+          {serviceResults.length ? (
+            <>
+              <p className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-pc-muted">
+                Services
+              </p>
+              {serviceResults.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => goService(item.id)}
+                  className="flex w-full flex-col gap-0.5 px-4 py-2.5 text-left transition hover:bg-pc-mint"
+                >
+                  <span className="text-sm font-semibold text-pc-forest-text">
+                    {item.title}
+                  </span>
+                  <span className="text-xs text-pc-muted">
+                    {item.groupTitle}
+                    {item.badge ? ` · ${item.badge}` : ''}
+                  </span>
+                </button>
+              ))}
+            </>
+          ) : null}
+
+          {products.length ? (
+            <>
+              <p className="mt-1 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-pc-muted">
+                Products
+              </p>
+              {products.map((p) => (
+                <button
+                  key={p._id}
+                  type="button"
+                  onClick={() => goProduct(p.slug)}
+                  className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition hover:bg-pc-mint"
+                >
+                  <span className="text-sm font-semibold text-pc-forest-text">
+                    {p.name}
+                  </span>
+                  <span className="text-xs font-bold text-pc-green">
+                    ₹{p.price}
+                  </span>
+                </button>
+              ))}
+            </>
+          ) : null}
+
+          {empty ? (
             <p className="px-4 py-3 text-sm text-pc-muted">
-              No services match “{query.trim()}”.
+              No matches for “{query.trim()}”.
             </p>
-          )}
+          ) : null}
         </div>
       ) : null}
     </div>

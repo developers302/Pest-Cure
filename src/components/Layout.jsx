@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
+import OurLocations from './OurLocations'
 import WhatsAppFab from './WhatsAppFab'
 
 export default function Layout() {
@@ -10,6 +11,7 @@ export default function Layout() {
       <main>
         <Outlet />
       </main>
+      <OurLocations />
       <Footer />
       <WhatsAppFab />
     </div>
