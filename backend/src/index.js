@@ -1,8 +1,10 @@
+
 import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
 import path from 'path'
 import { fileURLToPath } from 'url'
+
 import { connectDB } from './config/db.js'
 import authRoutes from './routes/auth.js'
 import productRoutes from './routes/products.js'
@@ -16,19 +18,73 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
 const PORT = process.env.PORT || 5000
 
+// Allowed frontend origins
+const allowedOrigins = [
+  'https://pest-cure.onrender.com',
+  'http://localhost:5173',
+]
+
+// Normalize CLIENT_URL and remove trailing slashes
+if (process.env.CLIENT_URL) {
+  const clientUrl = process.env.CLIENT_URL.trim().replace(/\/+$/, '')
+
+  if (!allowedOrigins.includes(clientUrl)) {
+    allowedOrigins.push(clientUrl)
+  }
+}
+
+// CORS Configuration
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || true,
+    origin: (origin, callback) => {
+      // Allow requests without origin (server-to-server / health checks)
+      if (!origin) {
+        return callback(null, true)
+      }
+
+      // Exact origin matching
+      if (allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
+        return callback(null, true)
+      }
+
+      return callback(new Error(`CORS blocked for origin: ${origin}`))
+    },
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   }),
 )
+
+// Handle preflight requests
+app.options(/.*/, cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
+      return callback(null, true)
+    }
+
+    return callback(new Error(`CORS blocked for origin: ${origin}`))
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}))
+
+// Body parser
 app.use(express.json({ limit: '5mb' }))
+
+// Static uploads
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')))
 
+// Health check
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, basePoint: BASE_POINT })
+  res.json({
+    ok: true,
+    message: 'Pestcure API is running',
+    basePoint: BASE_POINT,
+  })
 })
 
+// API Routes
 app.use('/api/auth', authRoutes)
 app.use('/api/products', productRoutes)
 app.use('/api/reviews', reviewRoutes)
@@ -36,12 +92,36 @@ app.use('/api/faqs', faqRoutes)
 app.use('/api/orders', orderRoutes)
 app.use('/api/submissions', submissionRoutes)
 
-app.use((err, _req, res, _next) => {
-  console.error(err)
-  res.status(500).json({ message: err.message || 'Server error' })
+// 404 handler
+app.use((req, res) => {
+  res.status(404).json({
+    message: 'API route not found',
+    path: req.originalUrl,
+  })
 })
 
-await connectDB(process.env.MONGO_URI)
-app.listen(PORT, () => {
-  console.log(`Pestcure API running on http://localhost:${PORT}`)
+// Global error handler
+app.use((err, _req, res, _next) => {
+  console.error('Server Error:', err.message)
+
+  res.status(500).json({
+    message: err.message || 'Server error',
+  })
 })
+
+// Start server
+const startServer = async () => {
+  try {
+    await connectDB(process.env.MONGO_URI)
+
+    app.listen(PORT, () => {
+      console.log(`Pestcure API running on port ${PORT}`)
+      console.log('Allowed frontend origins:', allowedOrigins)
+    })
+  } catch (error) {
+    console.error('Failed to start Pestcure API:', error)
+    process.exit(1)
+  }
+}
+
+startServer()
