@@ -8,6 +8,8 @@ import {
   Lock,
   ArrowRight,
   Sparkles,
+  Eye,
+  EyeOff,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import {
@@ -30,27 +32,33 @@ export default function SignupPage() {
     password: '',
   })
 
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
   const onSubmit = async (e) => {
     e.preventDefault()
+
     if (!isValidName(form.name)) {
       setError('Enter a valid name (letters only)')
       return
     }
+
     if (!isValidEmail(form.email)) {
       setError('Enter a valid email address')
       return
     }
+
     if (!isValidPhone(form.phone)) {
       setError('Enter a 10-digit phone number')
       return
     }
+
     if (form.password.length < 6) {
       setError('Password must be at least 6 characters')
       return
     }
+
     setBusy(true)
     setError('')
 
@@ -66,8 +74,12 @@ export default function SignupPage() {
 
   const updateField = (field, value) => {
     let nextVal = value
+
     if (field === 'phone') nextVal = digitsOnly(value, 10)
-    if (field === 'name') nextVal = value.replace(/[^A-Za-z\s.'-]/g, '')
+    if (field === 'name') {
+      nextVal = value.replace(/[^A-Za-z\s.'-]/g, '')
+    }
+
     setForm((prev) => ({
       ...prev,
       [field]: nextVal,
@@ -188,13 +200,29 @@ export default function SignupPage() {
                   />
 
                   <input
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     required
+                    minLength={6}
                     value={form.password}
                     onChange={(e) => updateField('password', e.target.value)}
                     placeholder="Create a password"
-                    className="w-full rounded-2xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-4 text-sm outline-none transition focus:border-[#1d7a46] focus:bg-white focus:ring-4 focus:ring-[#1d7a46]/10"
+                    autoComplete="new-password"
+                    className="w-full rounded-2xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-12 text-sm outline-none transition focus:border-[#1d7a46] focus:bg-white focus:ring-4 focus:ring-[#1d7a46]/10"
                   />
+
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPassword}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-[#1d7a46] focus:outline-none"
+                  >
+                    {showPassword ? (
+                      <EyeOff size={19} />
+                    ) : (
+                      <Eye size={19} />
+                    )}
+                  </button>
                 </div>
               </label>
 
