@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -52,6 +51,70 @@ const trust = [
 export default function GatewayPage() {
   return (
     <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-4 py-9 font-sans sm:px-6 lg:px-8">
+      <style>
+        {`
+          @keyframes pestcureLogoMove {
+            0% {
+              opacity: 0;
+              transform: translateY(38vh) scale(1.8);
+              filter: blur(5px);
+            }
+            15% {
+              opacity: 1;
+              filter: blur(0);
+            }
+            55% {
+              opacity: 1;
+              transform: translateY(38vh) scale(1.8);
+            }
+            100% {
+              opacity: 1;
+              transform: translateY(0) scale(1);
+              filter: blur(0);
+            }
+          }
+
+          @keyframes pestcureReveal {
+            from {
+              opacity: 0;
+              transform: translateY(18px);
+              filter: blur(3px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+              filter: blur(0);
+            }
+          }
+
+          .pestcure-logo-intro {
+            transform-origin: center;
+            animation: pestcureLogoMove 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+          }
+
+          .pestcure-reveal {
+            opacity: 0;
+            animation: pestcureReveal 650ms ease-out both;
+          }
+
+          .pestcure-reveal-1 { animation-delay: 1.65s; }
+          .pestcure-reveal-2 { animation-delay: 1.85s; }
+          .pestcure-reveal-3 { animation-delay: 2.05s; }
+          .pestcure-reveal-4 { animation-delay: 2.25s; }
+          .pestcure-reveal-5 { animation-delay: 2.45s; }
+          .pestcure-reveal-6 { animation-delay: 2.65s; }
+
+          @media (prefers-reduced-motion: reduce) {
+            .pestcure-logo-intro,
+            .pestcure-reveal {
+              opacity: 1;
+              animation: none;
+              filter: none;
+              transform: none;
+            }
+          }
+        `}
+      </style>
 
       {/* Background */}
       <div className="absolute inset-0">
@@ -75,11 +138,9 @@ export default function GatewayPage() {
 
       {/* Main Content */}
       <div className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center text-white">
-
         {/* Logo and Tagline */}
         <div className="mb-6 flex w-full flex-col items-center sm:mb-8">
-
-          <div className="rounded-3xl bg-white/10 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.25)] ring-1 ring-white/20 backdrop-blur-md sm:p-5">
+          <div className="pestcure-logo-intro rounded-3xl bg-white/10 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.25)] ring-1 ring-white/20 backdrop-blur-md sm:p-5">
             <img
               src="/home/Pestcure-white-logo.png"
               alt="Pest Cure"
@@ -87,27 +148,26 @@ export default function GatewayPage() {
             />
           </div>
 
-          <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/85">
+          <p className="pestcure-reveal pestcure-reveal-1 mt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/85">
             Pest Control, Done Right.
           </p>
 
-          {/* Responsive Tagline */}
-          <p className="mt-2 w-full max-w-3xl px-1 text-sm leading-relaxed text-white/75 sm:px-0 sm:text-base">
+          <p className="pestcure-reveal pestcure-reveal-2 mt-2 w-full max-w-3xl px-1 text-sm leading-relaxed text-white/75 sm:px-0 sm:text-base">
             Safe, eco-friendly pest care for homes and businesses across Delhi NCR and Pan India.
           </p>
         </div>
 
         {/* Main Heading */}
-        <h1 className="w-full max-w-3xl text-2xl font-extrabold capitalize leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+        <h1 className="pestcure-reveal pestcure-reveal-2 w-full max-w-3xl text-2xl font-extrabold capitalize leading-tight tracking-tight sm:text-4xl lg:text-5xl">
           What Brings You Here Today?
         </h1>
 
-        <p className="mt-3 max-w-2xl px-2 text-sm leading-relaxed text-white/85 sm:px-0 sm:text-lg">
+        <p className="pestcure-reveal pestcure-reveal-3 mt-3 max-w-2xl px-2 text-sm leading-relaxed text-white/85 sm:px-0 sm:text-lg">
           Choose a path — we&apos;ll take you exactly where you need to go.
         </p>
 
         {/* Trust Badges */}
-        <div className="mt-6 flex w-full flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-3">
+        <div className="pestcure-reveal pestcure-reveal-4 mt-6 flex w-full flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-3">
           {trust.map((item) => {
             const Icon = item.icon
 
@@ -128,7 +188,6 @@ export default function GatewayPage() {
 
         {/* Navigation Cards */}
         <div className="mt-8 grid w-full grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
-
           {cards.map((card, index) => {
             const Icon = card.icon
 
@@ -137,11 +196,10 @@ export default function GatewayPage() {
                 key={card.to}
                 to={card.to}
                 style={{
-                  animationDelay: `${index * 80}ms`,
+                  animationDelay: `${2.45 + index * 0.16}s`,
                 }}
-                className="group relative flex min-h-[220px] min-w-0 flex-col overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-5 text-left shadow-[0_16px_40px_rgba(0,0,0,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-white/40 hover:bg-white/15 hover:shadow-[0_24px_50px_rgba(0,0,0,0.28)]"
+                className="pestcure-reveal group relative flex min-h-[220px] min-w-0 flex-col overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-5 text-left shadow-[0_16px_40px_rgba(0,0,0,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-white/40 hover:bg-white/15 hover:shadow-[0_24px_50px_rgba(0,0,0,0.28)]"
               >
-
                 {/* Top Accent */}
                 <div
                   className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.accent} opacity-90`}
@@ -149,10 +207,7 @@ export default function GatewayPage() {
 
                 {/* Icon */}
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20 transition group-hover:scale-110 group-hover:bg-pc-green">
-                  <Icon
-                    className="h-5 w-5"
-                    strokeWidth={1.75}
-                  />
+                  <Icon className="h-5 w-5" strokeWidth={1.75} />
                 </div>
 
                 {/* Card Title */}
@@ -167,7 +222,6 @@ export default function GatewayPage() {
 
                 {/* Continue Button */}
                 <div className="mt-5 flex items-center justify-between">
-
                   <span className="text-xs font-semibold uppercase tracking-wide text-white/60 transition group-hover:text-white">
                     Continue
                   </span>
@@ -175,16 +229,17 @@ export default function GatewayPage() {
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition group-hover:bg-pc-green">
                     <ArrowRight className="h-4 w-4" />
                   </span>
-
                 </div>
               </Link>
             )
           })}
-
         </div>
 
         {/* Contact */}
-        <p className="mt-8 text-center text-sm text-white/70">
+        <p
+          className="pestcure-reveal mt-8 text-center text-sm text-white/70"
+          style={{ animationDelay: '3.2s' }}
+        >
           Need help now?{' '}
           <a
             href="tel:+918510095200"
@@ -193,7 +248,6 @@ export default function GatewayPage() {
             Call +91 85100 95200
           </a>
         </p>
-
       </div>
     </div>
   )
