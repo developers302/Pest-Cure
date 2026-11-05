@@ -25,7 +25,7 @@ const allowedOrigins = [
   'http://localhost:5173',
 ]
 
-// Normalize CLIENT_URL and remove trailing slashes
+// Normalize CLIENT_URL and add it to allowed origins
 if (process.env.CLIENT_URL) {
   const clientUrl = process.env.CLIENT_URL.trim().replace(/\/+$/, '')
 
@@ -34,44 +34,54 @@ if (process.env.CLIENT_URL) {
   }
 }
 
-// CORS Configuration
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow requests without origin (server-to-server / health checks)
-      if (!origin) {
-        return callback(null, true)
-      }
-
-      // Exact origin matching
-      if (allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
-        return callback(null, true)
-      }
-
-      return callback(new Error(`CORS blocked for origin: ${origin}`))
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-  }),
-)
-
-// Handle preflight requests
-app.options(/.*/, cors({
+// Shared CORS configuration
+const corsOptions = {
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
+    // Allow requests without origin (server-to-server / health checks)
+    if (!origin) {
       return callback(null, true)
     }
 
+    const normalizedOrigin = origin.replace(/\/+$/, '')
+
+    if (allowedOrigins.includes(normalizedOrigin)) {
+      return callback(null, true)
+    }
+
+    console.error(`CORS blocked for origin: ${origin}`)
     return callback(new Error(`CORS blocked for origin: ${origin}`))
   },
+
   credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-}))
+
+  methods: [
+    'GET',
+    'POST',
+    'PUT',
+    'PATCH',
+    'DELETE',
+    'OPTIONS',
+  ],
+
+  allowedHeaders: [
+    'Content-Type',
+    'Authorization',
+    'X-Submission-Token',
+  ],
+
+  optionsSuccessStatus: 204,
+}
+
+// Apply CORS before all routes
+app.use(cors(corsOptions))
+
+// Handle preflight requests
+app.options(/.*/, cors(corsOptions))
 
 // Body parser
 app.use(express.json({ limit: '5mb' }))
+
+app.use(express.urlencoded({ extended: true, limit: '5mb' }))
 
 // Static uploads
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')))
