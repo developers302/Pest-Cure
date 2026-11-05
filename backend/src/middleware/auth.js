@@ -32,3 +32,32 @@ export function adminOnly(req, res, next) {
   }
   next()
 }
+
+/** Short-lived token issued only after the admin's submissions PIN matches. */
+export function requireSubmissionPin(req, res, next) {
+  try {
+    const token = req.headers['x-submission-token']
+    if (!token) {
+      return res.status(403).json({
+        message: 'Enter your submissions PIN',
+        code: 'PIN_REQUIRED',
+      })
+    }
+    const decoded = jwt.verify(token, process.env.JWT_SECRET)
+    if (
+      decoded.scope !== 'submissions' ||
+      String(decoded.id) !== String(req.user._id)
+    ) {
+      return res.status(403).json({
+        message: 'Enter your submissions PIN',
+        code: 'PIN_REQUIRED',
+      })
+    }
+    next()
+  } catch {
+    return res.status(403).json({
+      message: 'PIN session expired. Enter it again.',
+      code: 'PIN_REQUIRED',
+    })
+  }
+}

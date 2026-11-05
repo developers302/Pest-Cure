@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import ContactCTA from '../components/ContactCTA'
 import { blogCategories, blogPosts } from '../data/blog'
+import { api } from '../lib/api'
 
 const iconMap = {
   grid: LayoutGrid,
@@ -21,11 +22,20 @@ const iconMap = {
 
 export default function BlogPage() {
   const [active, setActive] = useState('all')
+  const [source, setSource] = useState(blogPosts)
+
+  useEffect(() => {
+    api('/blogs')
+      .then((d) => {
+        if (d.blogs?.length) setSource(d.blogs)
+      })
+      .catch(() => {})
+  }, [])
 
   const posts = useMemo(() => {
-    if (active === 'all') return blogPosts
-    return blogPosts.filter((p) => p.category === active)
-  }, [active])
+    if (active === 'all') return source
+    return source.filter((p) => p.category === active)
+  }, [active, source])
 
   const featured = posts.find((p) => p.featured) || posts[0]
   const rest = posts.filter((p) => p.slug !== featured?.slug)

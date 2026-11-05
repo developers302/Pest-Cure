@@ -32,7 +32,12 @@ export default function AdminDashboard() {
       api('/reviews?all=1'),
       api('/faqs?all=1'),
       api('/orders'),
-      api('/submissions'),
+      api('/submissions', {
+        headers: {
+          'X-Submission-Token':
+            sessionStorage.getItem('pc_submission_token') || '',
+        },
+      }).catch(() => ({ submissions: null })),
     ])
       .then(([p, r, f, o, s]) => {
         if (!active) return
@@ -42,7 +47,7 @@ export default function AdminDashboard() {
           reviews: r.reviews?.length || 0,
           faqs: f.faqs?.length || 0,
           orders: o.orders?.length || 0,
-          submissions: s.submissions?.length || 0,
+          submissions: s.submissions ? s.submissions.length : 'PIN',
         })
       })
       .catch((error) => {

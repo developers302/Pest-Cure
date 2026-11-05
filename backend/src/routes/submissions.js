@@ -1,6 +1,8 @@
 import { Router } from 'express'
+import jwt from 'jsonwebtoken'
+import bcrypt from 'bcryptjs'
 import { Submission } from '../models/Submission.js'
-import { protect, adminOnly } from '../middleware/auth.js'
+import { protect, adminOnly, requireSubmissionPin } from '../middleware/auth.js'
 
 const router = Router()
 
@@ -32,7 +34,28 @@ router.post('/', async (req, res) => {
   }
 })
 
-router.get('/', protect, adminOnly, async (req, res) => {
+router.post('/unlock', protect, adminOnly, async (req, res) => {
+  const pin = String(req.body.pin || '').trim()
+  if (!req.user.submissionPin) {
+    return res.status(403).json({
+      message:
+        'No submissions PIN is set for this admin. A senior admin must assign a PIN before this ID can open form data.',
+      code: 'PIN_NOT_SET',
+    })
+  }
+  const ok = pin && (await bcrypt.compare(pin, req.user.submissionPin))
+  if (!ok) {
+    return res.status(401).json({ message: 'Incorrect PIN' })
+  }
+  const token = jwt.sign(
+    { id: req.user._id, scope: 'submissions' },
+    process.env.JWT_SECRET,
+    { expiresIn: '30m' },
+  )
+  res.json({ token })
+})
+
+router.get('/', protect, adminOnly, requireSubmissionPin, async (req, res) => {
   const filter = {}
   if (req.query.type) filter.type = req.query.type
   if (req.query.status) filter.status = req.query.status
@@ -49,7 +72,7 @@ router.get('/', protect, adminOnly, async (req, res) => {
   res.json({ submissions })
 })
 
-router.patch('/:id', protect, adminOnly, async (req, res) => {
+router.patch('/:id', protect, adminOnly, requireSubmissionPin, async (req, res) => {
   const submission = await Submission.findByIdAndUpdate(
     req.params.id,
     { status: req.body.status },
@@ -59,7 +82,7 @@ router.patch('/:id', protect, adminOnly, async (req, res) => {
   res.json({ submission })
 })
 
-router.delete('/:id', protect, adminOnly, async (req, res) => {
+router.delete('/:id', protect, adminOnly, requireSubmissionPin, async (req, res) => {
   const submission = await Submission.findByIdAndDelete(req.params.id)
   if (!submission) return res.status(404).json({ message: 'Not found' })
   res.json({ message: 'Deleted' })

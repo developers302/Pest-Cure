@@ -32,6 +32,8 @@ import AdminFaqs from './pages/admin/AdminFaqs'
 import AdminOrders from './pages/admin/AdminOrders'
 import AdminSubmissions from './pages/admin/AdminSubmissions'
 import AdminAdmins from './pages/admin/AdminAdmins'
+import AdminBlogs from './pages/admin/AdminBlogs'
+import AdminBlogForm from './pages/admin/AdminBlogForm'
 
 export default function App() {
   return (
@@ -72,6 +74,9 @@ export default function App() {
           <Route path="products" element={<AdminProducts />} />
           <Route path="products/new" element={<AdminProductForm />} />
           <Route path="products/:id/edit" element={<AdminProductForm />} />
+          <Route path="blogs" element={<AdminBlogs />} />
+          <Route path="blogs/new" element={<AdminBlogForm />} />
+          <Route path="blogs/:id/edit" element={<AdminBlogForm />} />
           <Route path="reviews" element={<AdminReviews />} />
           <Route path="faqs" element={<AdminFaqs />} />
           <Route path="orders" element={<AdminOrders />} />

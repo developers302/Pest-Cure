@@ -1,8 +1,10 @@
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Link2, Share2 } from 'lucide-react'
 import ContactCTA from '../components/ContactCTA'
 import { getPostBySlug } from '../data/blog'
 import { phones } from '../data/content'
+import { api } from '../lib/api'
 
 function toTitleCase(text = '') {
   return text.replace(/\b\w/g, (char) => char.toUpperCase())
@@ -10,9 +12,48 @@ function toTitleCase(text = '') {
 
 export default function BlogDetailPage() {
   const { slug } = useParams()
-  const post = getPostBySlug(slug)
+  const [post, setPost] = useState(() => getPostBySlug(slug) || null)
+  const [missing, setMissing] = useState(false)
 
-  if (!post) return <Navigate to="/blog" replace />
+  useEffect(() => {
+    let alive = true
+    api(`/blogs/${slug}`)
+      .then((d) => {
+        if (alive && d.blog) setPost(d.blog)
+      })
+      .catch(() => {
+        if (!alive) return
+        const local = getPostBySlug(slug)
+        if (local) setPost(local)
+        else setMissing(true)
+      })
+    return () => {
+      alive = false
+    }
+  }, [slug])
+
+  useEffect(() => {
+    if (!post) return
+    const previous = document.title
+    document.title = post.metaTitle || `${post.title} | Pestcure`
+    let tag = document.querySelector('meta[name="description"]')
+    if (!tag) {
+      tag = document.createElement('meta')
+      tag.setAttribute('name', 'description')
+      document.head.appendChild(tag)
+    }
+    const prevDesc = tag.getAttribute('content')
+    tag.setAttribute('content', post.metaDescription || post.excerpt || '')
+    return () => {
+      document.title = previous
+      if (prevDesc) tag.setAttribute('content', prevDesc)
+    }
+  }, [post])
+
+  if (missing) return <Navigate to="/blog" replace />
+  if (!post) {
+    return <p className="px-4 py-16 text-center text-pc-muted">Loading…</p>
+  }
 
   return (
     <>
@@ -61,7 +102,7 @@ export default function BlogDetailPage() {
       <section className="bg-white py-8 sm:py-10">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_280px] lg:gap-8 lg:px-8">
           <article className="min-w-0">
-            {post.sections.map((section) => (
+            {(post.sections || []).map((section) => (
               <div
                 key={section.id}
                 id={section.id}
@@ -174,7 +215,7 @@ export default function BlogDetailPage() {
               </p>
 
               <nav className="mt-4 space-y-3">
-                {post.sections.map((section) => (
+                {(post.sections || []).map((section) => (
                   <a
                     key={section.id}
                     href={`#${section.id}`}

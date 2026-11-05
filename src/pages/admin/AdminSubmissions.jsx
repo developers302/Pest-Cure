@@ -11,24 +11,100 @@ const types = [
   { value: 'newsletter', label: 'Newsletter' },
 ]
 
+const PIN_KEY = 'pc_submission_token'
+
 export default function AdminSubmissions() {
   const [items, setItems] = useState([])
   const [type, setType] = useState('')
   const [status, setStatus] = useState('')
   const [q, setQ] = useState('')
   const [error, setError] = useState('')
+  const [pin, setPin] = useState('')
+  const [token, setToken] = useState(() => sessionStorage.getItem(PIN_KEY) || '')
+  const [busy, setBusy] = useState(false)
+
+  const locked = (path, options = {}) =>
+    api(path, {
+      ...options,
+      headers: {
+        ...(options.headers || {}),
+        'X-Submission-Token': token,
+      },
+    })
 
   const load = () => {
     const params = new URLSearchParams()
     if (type) params.set('type', type)
     if (status) params.set('status', status)
     if (q.trim()) params.set('q', q.trim())
-    return api(`/submissions?${params}`).then((d) => setItems(d.submissions || []))
+    return locked(`/submissions?${params}`).then((d) => setItems(d.submissions || []))
   }
 
   useEffect(() => {
-    load().catch((e) => setError(e.message))
-  }, [type, status])
+    if (!token) return
+    load().catch((e) => {
+      if (/pin/i.test(e.message)) {
+        sessionStorage.removeItem(PIN_KEY)
+        setToken('')
+      }
+      setError(e.message)
+    })
+  }, [type, status, token])
+
+  const unlock = async (e) => {
+    e.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      const data = await api('/submissions/unlock', {
+        method: 'POST',
+        body: JSON.stringify({ pin }),
+      })
+      sessionStorage.setItem(PIN_KEY, data.token)
+      setToken(data.token)
+      setPin('')
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (!token) {
+    return (
+      <div className="mx-auto max-w-md rounded-3xl border border-black/5 bg-white p-8 shadow-sm">
+        <p className="text-xs font-bold uppercase tracking-wide text-pc-green">
+          Protected
+        </p>
+        <h1 className="mt-2 text-2xl font-extrabold text-pc-forest-text">
+          Form Submissions
+        </h1>
+        <p className="mt-2 text-sm text-pc-muted">
+          Enter the PIN assigned to your admin ID. Admins without a PIN cannot
+          open enquiry data.
+        </p>
+        <form onSubmit={unlock} className="mt-6 space-y-3">
+          <input
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={6}
+            value={pin}
+            onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
+            placeholder="4–6 digit PIN"
+            className="w-full rounded-xl border border-black/10 px-4 py-3 text-center text-lg tracking-[0.4em] outline-none focus:border-pc-green"
+          />
+          {error ? <p className="text-sm text-red-600">{error}</p> : null}
+          <button
+            type="submit"
+            disabled={busy || pin.length < 4}
+            className="w-full rounded-full bg-pc-green py-3 text-sm font-semibold text-white disabled:opacity-50"
+          >
+            {busy ? 'Checking…' : 'Open submissions'}
+          </button>
+        </form>
+      </div>
+    )
+  }
 
   const filteredHint = useMemo(() => `${items.length} submission(s)`, [items])
 
@@ -112,7 +188,7 @@ export default function AdminSubmissions() {
                 <select
                   value={s.status}
                   onChange={async (e) => {
-                    await api(`/submissions/${s._id}`, {
+                    await locked(`/submissions/${s._id}`, {
                       method: 'PATCH',
                       body: JSON.stringify({ status: e.target.value }),
                     })
@@ -130,7 +206,7 @@ export default function AdminSubmissions() {
                   type="button"
                   onClick={async () => {
                     if (!confirm('Delete submission?')) return
-                    await api(`/submissions/${s._id}`, { method: 'DELETE' })
+                    await locked(`/submissions/${s._id}`, { method: 'DELETE' })
                     await load()
                   }}
                   className="text-sm font-semibold text-red-600"

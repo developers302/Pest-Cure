@@ -10,6 +10,7 @@ import {
   HelpCircle,
   ShoppingBag,
   ClipboardList,
+  Newspaper,
   Users,
   LogOut,
   ExternalLink,
@@ -37,6 +38,18 @@ const links = [
   {
     to: '/admin/products/new',
     label: 'Add Product',
+    icon: PlusCircle,
+  },
+  {
+    to: '/admin/blogs',
+    label: 'All Blogs',
+    icon: Newspaper,
+    end: true,
+    group: 'CONTENT',
+  },
+  {
+    to: '/admin/blogs/new',
+    label: 'Add Blog',
     icon: PlusCircle,
   },
   {

@@ -12,6 +12,7 @@ import reviewRoutes from './routes/reviews.js'
 import faqRoutes from './routes/faqs.js'
 import orderRoutes from './routes/orders.js'
 import submissionRoutes from './routes/submissions.js'
+import blogRoutes from './routes/blogs.js'
 import { BASE_POINT } from './utils/delivery.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -91,6 +92,7 @@ app.use('/api/reviews', reviewRoutes)
 app.use('/api/faqs', faqRoutes)
 app.use('/api/orders', orderRoutes)
 app.use('/api/submissions', submissionRoutes)
+app.use('/api/blogs', blogRoutes)
 
 // 404 handler
 app.use((req, res) => {

@@ -14,6 +14,7 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, minlength: 6 },
     phone: { type: String, default: '' },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
+    submissionPin: { type: String, default: '' },
   },
   { timestamps: true },
 )
@@ -35,6 +36,7 @@ userSchema.methods.toSafeJSON = function toSafeJSON() {
     email: this.email,
     phone: this.phone,
     role: this.role,
+    hasSubmissionPin: Boolean(this.submissionPin),
     createdAt: this.createdAt,
   }
 }

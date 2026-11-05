@@ -1,0 +1,35 @@
+import mongoose from 'mongoose'
+
+const sectionSchema = new mongoose.Schema(
+  {
+    id: { type: String, default: '' },
+    heading: { type: String, default: '' },
+    paragraphs: [{ type: String }],
+    bullets: [{ type: String }],
+    pullQuote: { type: String, default: '' },
+  },
+  { _id: false },
+)
+
+const blogSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true, trim: true },
+    slug: { type: String, required: true, unique: true, trim: true },
+    excerpt: { type: String, default: '' },
+    category: { type: String, default: 'general' },
+    categoryLabel: { type: String, default: 'Prevention' },
+    date: { type: String, default: '' },
+    readTime: { type: String, default: '5 min read' },
+    author: { type: String, default: 'Pest Cure Technical Team' },
+    image: { type: String, default: '' },
+    heroImage: { type: String, default: '' },
+    featured: { type: Boolean, default: false },
+    isPublished: { type: Boolean, default: true },
+    metaTitle: { type: String, default: '' },
+    metaDescription: { type: String, default: '' },
+    sections: { type: [sectionSchema], default: [] },
+  },
+  { timestamps: true },
+)
+
+export const Blog = mongoose.model('Blog', blogSchema)
