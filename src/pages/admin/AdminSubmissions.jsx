@@ -51,6 +51,8 @@ export default function AdminSubmissions() {
     })
   }, [type, status, token])
 
+  const filteredHint = useMemo(() => `${items.length} submission(s)`, [items])
+
   const unlock = async (e) => {
     e.preventDefault()
     setBusy(true)
@@ -105,8 +107,6 @@ export default function AdminSubmissions() {
       </div>
     )
   }
-
-  const filteredHint = useMemo(() => `${items.length} submission(s)`, [items])
 
   return (
     <div className="space-y-6">

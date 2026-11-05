@@ -34,49 +34,54 @@ if (process.env.CLIENT_URL) {
   }
 }
 
-// Shared CORS configuration
-const corsOptions = {
-  origin: (origin, callback) => {
-    // Allow requests without origin (server-to-server / health checks)
-    if (!origin) {
-      return callback(null, true)
-    }
-
-    const normalizedOrigin = origin.replace(/\/+$/, '')
-
-    if (allowedOrigins.includes(normalizedOrigin)) {
-      return callback(null, true)
-    }
-
-    console.error(`CORS blocked for origin: ${origin}`)
-    return callback(new Error(`CORS blocked for origin: ${origin}`))
-  },
-
-  credentials: true,
-
-  methods: [
-    'GET',
-    'POST',
-    'PUT',
-    'PATCH',
-    'DELETE',
-    'OPTIONS',
-  ],
-
-  allowedHeaders: [
-    'Content-Type',
-    'Authorization',
-    'X-Submission-Token',
-  ],
-
-  optionsSuccessStatus: 204,
+function isAllowedOrigin(origin) {
+  if (!origin) return true
+  return allowedOrigins.includes(origin.replace(/\/+$/, ''))
 }
 
-// Apply CORS before all routes
-app.use(cors(corsOptions))
+// Reflect requested headers so PIN header (x-submission-token) passes preflight
+app.use((req, res, next) => {
+  const origin = req.headers.origin
+  if (origin && isAllowedOrigin(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin)
+    res.setHeader('Vary', 'Origin')
+    res.setHeader('Access-Control-Allow-Credentials', 'true')
+    res.setHeader(
+      'Access-Control-Allow-Methods',
+      'GET,POST,PUT,PATCH,DELETE,OPTIONS',
+    )
+    res.setHeader(
+      'Access-Control-Allow-Headers',
+      req.headers['access-control-request-headers'] ||
+        'Content-Type, Authorization, X-Submission-Token',
+    )
+  } else if (origin) {
+    console.error(`CORS blocked for origin: ${origin}`)
+  }
 
-// Handle preflight requests
-app.options(/.*/, cors(corsOptions))
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204)
+  }
+  next()
+})
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (isAllowedOrigin(origin)) return callback(null, true)
+      return callback(new Error(`CORS blocked for origin: ${origin}`))
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+      'X-Submission-Token',
+      'x-submission-token',
+    ],
+    optionsSuccessStatus: 204,
+  }),
+)
 
 // Body parser
 app.use(express.json({ limit: '5mb' }))

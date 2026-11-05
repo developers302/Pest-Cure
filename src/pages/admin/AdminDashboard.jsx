@@ -32,12 +32,14 @@ export default function AdminDashboard() {
       api('/reviews?all=1'),
       api('/faqs?all=1'),
       api('/orders'),
-      api('/submissions', {
-        headers: {
-          'X-Submission-Token':
-            sessionStorage.getItem('pc_submission_token') || '',
-        },
-      }).catch(() => ({ submissions: null })),
+      (sessionStorage.getItem('pc_submission_token')
+        ? api('/submissions', {
+            headers: {
+              'X-Submission-Token': sessionStorage.getItem('pc_submission_token'),
+            },
+          })
+        : Promise.resolve({ submissions: null })
+      ).catch(() => ({ submissions: null })),
     ])
       .then(([p, r, f, o, s]) => {
         if (!active) return
