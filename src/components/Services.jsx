@@ -51,22 +51,24 @@ export default function Services() {
               key={card.title}
               className="group overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-pc-mint">
+              <Link to={card.href || '/services'} className="block aspect-[4/3] overflow-hidden bg-pc-mint">
                 <img
                   src={card.image}
                   alt={card.title}
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
-              </div>
+              </Link>
               <div className="p-5">
-                <h3 className="text-lg font-bold capitalize text-pc-green">
-                  {card.title}
-                </h3>
+                <Link to={card.href || '/services'}>
+                  <h3 className="text-lg font-bold capitalize text-pc-green">
+                    {card.title}
+                  </h3>
+                </Link>
                 <p className="mt-2 text-sm leading-relaxed text-pc-muted">
                   {card.desc}
                 </p>
                 <Link
-                  to="/contact"
+                  to={card.href || '/services'}
                   className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-pc-green transition hover:text-pc-green-dark"
                 >
                   Enquire now

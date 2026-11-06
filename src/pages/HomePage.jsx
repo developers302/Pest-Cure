@@ -1,6 +1,7 @@
 import About from '../components/About'
 import Spaces from '../components/Spaces'
 import Services from '../components/Services'
+import HomeProducts from '../components/HomeProducts'
 import Process from '../components/Process'
 import Cote from '../components/Cote'
 import Certifications from '../components/Certifications'
@@ -16,6 +17,7 @@ export default function HomePage() {
       <About />
       <Spaces />
       <Services />
+      <HomeProducts />
       <Process />
       <Cote />
       <Certifications />

@@ -1,14 +1,21 @@
 
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, ShoppingBag, UserRound, X } from 'lucide-react'
+import {
+  ShoppingBag,
+  UserRound,
+  X,
+  Menu,
+  PhoneCall,
+  ArrowUpRight,
+  Mail,
+} from 'lucide-react'
 
 import Logo from './Logo'
 import ServiceSearch from './ServiceSearch'
 import ServicesMegaMenu from './ServicesMegaMenu'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
-
 import { email, navLinks, phones } from '../data/content'
 
 function isPageActive(link, isActive) {
@@ -18,6 +25,8 @@ function isPageActive(link, isActive) {
   if (link.label === 'Services' && link.href === '/services') return true
   if (link.label === 'Product' && link.href === '/products') return true
   if (link.label === 'Contact' && link.href === '/contact') return true
+  if (link.label === 'Reviews' && link.href === '/reviews') return true
+  if (link.label === 'FAQs' && link.href === '/faqs') return true
   if (link.label === 'Blog' && link.href === '/blog') return true
   if (link.label === 'Clients' && link.href === '/clients') return true
 
@@ -29,29 +38,26 @@ function isPageActive(link, isActive) {
 }
 
 export default function Header() {
-  const [open, setOpen] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const [megaOpen, setMegaOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
 
   const { user, logout } = useAuth()
   const { count } = useCart()
 
-  // Close menus
-  const closeAll = () => {
-    setOpen(false)
-    setMegaOpen(false)
+  const closeSidebar = () => {
+    setSidebarOpen(false)
     setMobileServicesOpen(false)
   }
 
-  // Header scroll behaviour
+  // Smart scroll behaviour
   useEffect(() => {
     let lastY = window.scrollY
 
     const onScroll = () => {
       const y = window.scrollY
 
-      if (open || megaOpen) {
+      if (sidebarOpen) {
         setHidden(false)
         lastY = y
         return
@@ -68,267 +74,346 @@ export default function Header() {
       lastY = y
     }
 
-    window.addEventListener('scroll', onScroll, {
-      passive: true,
-    })
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [sidebarOpen])
+
+  // Lock body scroll
+  useEffect(() => {
+    document.body.style.overflow = sidebarOpen ? 'hidden' : ''
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') closeSidebar()
+    }
+
+    window.addEventListener('keydown', onKeyDown)
 
     return () => {
-      window.removeEventListener('scroll', onScroll)
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
     }
-  }, [open, megaOpen])
-
-  // Close mobile submenu when mobile menu closes
-  useEffect(() => {
-    if (!open) {
-      setMobileServicesOpen(false)
-    }
-  }, [open])
+  }, [sidebarOpen])
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-transform duration-300 ${
-        hidden ? '-translate-y-full' : 'translate-y-0'
-      }`}
-    >
-      {/* Top Contact Bar */}
-      <div className="bg-pc-forest-deep text-xs text-white sm:text-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
-          <p className="font-medium tracking-wide">
-            {phones[0]}
-            <span className="mx-1 opacity-60">|</span>
-            {phones[1]}
-          </p>
-
-          <a
-            href={`mailto:${email}`}
-            className="hidden font-medium hover:underline sm:inline"
-          >
-            {email}
-          </a>
-        </div>
-      </div>
-
-      {/* Main Navigation */}
-      <div
-        className="relative border-b border-black/5 bg-white"
-        onMouseLeave={() => setMegaOpen(false)}
+    <>
+      {/* MAIN HEADER */}
+      <header
+        className={`sticky top-0 z-50 bg-white transition-transform duration-500 ${
+          hidden ? '-translate-y-full' : 'translate-y-0'
+        }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:gap-4 lg:px-8">
-          {/* Logo */}
-          <Link
-            to="/home"
-            className="shrink-0"
-            onClick={closeAll}
-          >
-            <div className="origin-left scale-110">
-              <Logo />
-            </div>
-          </Link>
+        <div className="border-b border-[#E7EEE8] bg-white shadow-[0_4px_20px_rgba(0,40,20,0.05)]">
 
-          {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-6 xl:gap-8 lg:flex">
-            {navLinks.map((link) =>
-              link.label === 'Services' ? (
-                <ServicesMegaMenu
-                  key={link.label}
-                  open={megaOpen}
-                  onOpen={() => setMegaOpen(true)}
-                  onClose={() => setMegaOpen(false)}
-                  onNavigate={closeAll}
-                />
-              ) : (
-                <NavLink
-                  key={link.label}
-                  to={link.href}
-                  onClick={closeAll}
-                  className={({ isActive }) =>
-                    `whitespace-nowrap text-[17px] font-bold transition hover:text-pc-green ${
-                      isPageActive(link, isActive)
-                        ? 'text-pc-green'
-                        : 'text-pc-dark/80'
-                    }`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              ),
-            )}
-          </nav>
+          <div className="mx-auto flex h-[76px] max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
 
-          {/* Search + Cart + Login + Mobile Toggle */}
-          <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
-            {/* Desktop Search */}
-            <ServiceSearch
-              className="hidden w-[180px] md:block lg:w-[220px]"
-              compact
-            />
-
-            {/* Cart */}
+            {/* LOGO */}
             <Link
-              to="/cart"
-              className="relative inline-flex rounded-lg p-2 text-pc-forest-text transition hover:bg-pc-mint"
-              aria-label="Cart"
-              onClick={closeAll}
+              to="/home"
+              onClick={closeSidebar}
+              className="flex shrink-0 items-center"
             >
-              <ShoppingBag className="h-7 w-7" />
-
-              {count > 0 ? (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-pc-green px-1 text-[10px] font-bold text-white">
-                  {count}
-                </span>
-              ) : null}
+              <Logo />
             </Link>
 
-            {/* Login / My Account */}
-            {user ? (
-              <Link
-                to="/account"
-                className="hidden items-center gap-2 rounded-full bg-pc-green px-4 py-2 text-sm font-bold text-white transition hover:bg-pc-green-dark sm:inline-flex"
-                onClick={closeAll}
-              >
-                <UserRound className="h-4 w-4" />
-                My Account
-              </Link>
-            ) : (
-              <Link
-                to="/login"
-                className="hidden items-center gap-2 rounded-full bg-pc-green px-5 py-2.5 text-sm font-bold text-white transition hover:bg-pc-green-dark sm:inline-flex"
-                onClick={closeAll}
-              >
-                <UserRound className="h-4 w-4" />
-                Login
-              </Link>
-            )}
-
-            {/* Mobile Menu Toggle */}
-            <button
-              type="button"
-              className="inline-flex rounded-lg p-2 text-pc-forest-text transition hover:bg-pc-mint lg:hidden"
-              onClick={() => {
-                setOpen((v) => !v)
-                setMegaOpen(false)
-              }}
-              aria-label="Toggle menu"
-              aria-expanded={open}
-            >
-              {open ? <X size={26} /> : <Menu size={26} />}
-            </button>
-          </div>
-        </div>
-
-        {/* Desktop Mega Menu */}
-        {megaOpen ? (
-          <div
-            className="absolute inset-x-0 top-full z-[60] hidden pt-0 lg:block"
-            onMouseEnter={() => setMegaOpen(true)}
-          >
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <ServicesMegaMenu
-                panel
-                onClose={() => setMegaOpen(false)}
-                onNavigate={closeAll}
+            {/* CENTER SEARCH BAR */}
+            <div className="hidden min-w-0 flex-1 justify-center px-5 md:flex">
+              <ServiceSearch
+                className="w-full max-w-[460px]"
+                compact
               />
             </div>
+
+            {/* RIGHT ACTIONS */}
+            <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 lg:gap-5">
+
+              {/* PHONE */}
+              <a
+                href={`tel:${phones[0].replace(/\s/g, '')}`}
+                className="hidden items-center gap-2 whitespace-nowrap text-sm font-bold text-[#164C2D] transition hover:text-[#0B9B4A] lg:flex"
+              >
+                <PhoneCall size={19} strokeWidth={2} />
+                {phones[0]}
+              </a>
+
+              {/* CART */}
+              <Link
+                to="/cart"
+                onClick={closeSidebar}
+                aria-label="Shopping cart"
+                className="relative flex h-12 w-12 items-center justify-center rounded-full border border-[#E2EBE4] text-[#104C2B] transition duration-300 hover:border-[#0B6B3A] hover:bg-[#EFF7F0]"
+              >
+                <ShoppingBag size={24} strokeWidth={1.9} />
+
+                {count > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#00AD3A] px-1 text-[10px] font-bold text-white">
+                    {count}
+                  </span>
+                )}
+              </Link>
+
+              {user ? (
+                <Link
+                  to="/account"
+                  onClick={closeSidebar}
+                  className="hidden items-center gap-2 rounded-full bg-[#0B6B3A] px-5 py-3 text-sm font-bold text-white transition duration-300 hover:bg-[#073B24] sm:flex"
+                >
+                  <UserRound size={19} />
+                  My Account
+                </Link>
+              ) : null}
+
+              {/* HAMBURGER MENU */}
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(true)}
+                aria-label="Open menu"
+                aria-expanded={sidebarOpen}
+                className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#073B24] text-white shadow-md transition-all duration-300 hover:scale-105 hover:bg-[#0B6B3A] hover:shadow-lg"
+              >
+                <Menu
+                  size={28}
+                  strokeWidth={2.2}
+                  className="transition-transform duration-300 group-hover:scale-110"
+                />
+              </button>
+
+            </div>
           </div>
-        ) : null}
+        </div>
+      </header>
 
-        {/* Mobile Navigation */}
-        {open ? (
-          <div className="max-h-[min(80vh,720px)] overflow-y-auto border-t border-black/5 px-4 py-4 lg:hidden">
+      {/* SIDEBAR OVERLAY */}
+      <div
+        onClick={closeSidebar}
+        className={`fixed inset-0 z-[90] bg-[#061B10]/65 backdrop-blur-[3px] transition-opacity duration-500 ${
+          sidebarOpen
+            ? 'pointer-events-auto opacity-100'
+            : 'pointer-events-none opacity-0'
+        }`}
+      />
+
+      {/* RIGHT SLIDING SIDEBAR */}
+      <aside
+        className={`fixed right-0 top-0 z-[100] flex h-[100dvh] w-full max-w-[430px] flex-col bg-white shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          sidebarOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+        aria-hidden={!sidebarOpen}
+      >
+
+        {/* SIDEBAR HEADER */}
+        <div className="flex items-center justify-between border-b border-[#E9F0EA] px-5 py-5 sm:px-7">
+
+          <Link to="/home" onClick={closeSidebar}>
+            <Logo />
+          </Link>
+
+          <button
+            type="button"
+            onClick={closeSidebar}
+            aria-label="Close menu"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F0F6F1] text-[#073B24] transition hover:rotate-90 hover:bg-[#0B6B3A] hover:text-white"
+          >
+            <X size={23} />
+          </button>
+
+        </div>
+
+        {/* SIDEBAR BODY */}
+        <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-7">
+
+          {/* INTRO */}
+          <div className="mb-6">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0B9B4A]">
+              Explore Pestcure
+            </span>
+
+            <h2 className="mt-2 text-3xl font-black tracking-tight text-[#123B25]">
+              Discover
+              <span className="text-[#0B9B4A]"> More.</span>
+            </h2>
+
+            <p className="mt-2 text-sm leading-relaxed text-gray-500">
+              Professional pest control solutions for healthier and safer spaces.
+            </p>
+          </div>
+
+          {/* MOBILE SEARCH */}
+          <div className="mb-6 md:hidden">
             <ServiceSearch
-              className="mb-4 w-full"
-              onNavigate={closeAll}
+              className="w-full"
+              onNavigate={closeSidebar}
             />
+          </div>
 
-            <nav className="flex flex-col gap-2">
-              {navLinks.map((link) =>
-                link.label === 'Services' ? (
+          {/* NAVIGATION */}
+          <div className="mb-3 flex items-center justify-between">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+              Main Navigation
+            </span>
+            <span className="ml-4 h-px flex-1 bg-[#E9F0EA]" />
+          </div>
+
+          <nav className="flex flex-col gap-1.5">
+
+            {navLinks.map((link, index) => (
+              <div
+                key={link.label}
+                className="animate-[sidebarItem_0.4s_ease_both]"
+                style={{ animationDelay: `${index * 55}ms` }}
+              >
+                {link.label === 'Services' ? (
                   <ServicesMegaMenu
-                    key={link.label}
                     mobile
                     open={mobileServicesOpen}
                     onOpen={() => setMobileServicesOpen(true)}
                     onClose={() => setMobileServicesOpen(false)}
-                    onNavigate={closeAll}
+                    onNavigate={closeSidebar}
                   />
                 ) : (
                   <NavLink
-                    key={link.label}
                     to={link.href}
-                    onClick={closeAll}
-                    className={({ isActive }) =>
-                      `rounded-lg px-3 py-2.5 text-base font-bold transition hover:bg-pc-mint ${
+                    onClick={closeSidebar}
+                    className={({ isActive }) => `
+                      group flex items-center justify-between rounded-xl px-4 py-3.5
+                      text-[15px] font-bold transition-all duration-300
+                      ${
                         isPageActive(link, isActive)
-                          ? 'text-pc-green'
-                          : 'text-pc-dark'
-                      }`
-                    }
+                          ? 'bg-[#EAF5EC] text-[#0B6B3A]'
+                          : 'text-[#294A35] hover:bg-[#F1F7F2] hover:pl-5 hover:text-[#0B6B3A]'
+                      }
+                    `}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <ArrowUpRight
+                      size={17}
+                      className="text-gray-400 transition group-hover:text-[#0B6B3A]"
+                    />
                   </NavLink>
-                ),
-              )}
+                )}
+              </div>
+            ))}
 
-              {/* Mobile Cart */}
-              <Link
-                to="/cart"
-                onClick={closeAll}
-                className="rounded-lg px-3 py-2.5 text-base font-bold text-pc-dark hover:bg-pc-mint"
-              >
-                Cart ({count})
-              </Link>
+          </nav>
 
-              {user ? (
-                <>
+          {/* ACCOUNT */}
+          <div className="mt-7 border-t border-[#E9F0EA] pt-6">
+
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+              Your Account
+            </span>
+
+            {user ? (
+              <div className="mt-3 flex flex-col gap-2">
+
+                <Link
+                  to="/account"
+                  onClick={closeSidebar}
+                  className="flex items-center gap-3 rounded-xl bg-[#F0F7F1] p-4 text-sm font-bold text-[#0B6B3A]"
+                >
+                  <UserRound size={19} />
+                  My Account
+                </Link>
+
+                {user.role === 'admin' && (
                   <Link
-                    to="/account"
-                    onClick={closeAll}
-                    className="rounded-lg px-3 py-2.5 text-base font-bold text-pc-green hover:bg-pc-mint"
+                    to="/admin"
+                    onClick={closeSidebar}
+                    className="rounded-xl p-4 text-sm font-bold text-[#164C2D] hover:bg-[#F0F7F1]"
                   >
-                    My Account
+                    Admin Panel
                   </Link>
-                  {user.role === 'admin' ? (
-                    <Link
-                      to="/admin"
-                      onClick={closeAll}
-                      className="rounded-lg px-3 py-2.5 text-base font-bold text-pc-dark hover:bg-pc-mint"
-                    >
-                      Admin panel
-                    </Link>
-                  ) : null}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      logout()
-                      closeAll()
-                    }}
-                    className="rounded-lg bg-pc-green px-3 py-2.5 text-left text-base font-bold text-white"
-                  >
-                    Logout
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    to="/login"
-                    onClick={closeAll}
-                    className="rounded-lg px-3 py-2.5 text-base font-bold text-pc-dark hover:bg-pc-mint"
-                  >
-                    Login
-                  </Link>
-                  <Link
-                    to="/signup"
-                    onClick={closeAll}
-                    className="rounded-lg px-3 py-2.5 text-base font-bold text-pc-dark hover:bg-pc-mint"
-                  >
-                    Sign up
-                  </Link>
-                </>
-              )}
-            </nav>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    logout()
+                    closeSidebar()
+                  }}
+                  className="rounded-xl bg-[#073B24] p-3.5 text-left text-sm font-bold text-white hover:bg-[#0B6B3A]"
+                >
+                  Logout
+                </button>
+
+              </div>
+            ) : null}
+
           </div>
-        ) : null}
-      </div>
-    </header>
+
+          {/* CONTACT CARD */}
+          <div className="relative mt-7 overflow-hidden rounded-2xl bg-gradient-to-br from-[#073B24] to-[#0B7840] p-5 text-white">
+
+            <span className="relative text-[10px] font-bold uppercase tracking-[0.2em] text-[#A8E5B8]">
+              Need Help?
+            </span>
+
+            <h3 className="mt-2 text-xl font-extrabold">
+              Let's protect your space.
+            </h3>
+
+            <p className="mt-1 text-xs leading-relaxed text-white/75">
+              Talk to our experts for professional pest control assistance.
+            </p>
+
+            <a
+              href={`tel:${phones[0].replace(/\s/g, '')}`}
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-[#073B24] transition hover:bg-[#DDF5E3]"
+            >
+              <PhoneCall size={15} />
+              Call Now
+              <ArrowUpRight size={14} />
+            </a>
+
+          </div>
+
+        </div>
+
+        {/* SIDEBAR FOOTER */}
+        <div className="border-t border-[#E9F0EA] bg-[#F8FBF8] px-5 py-4 sm:px-7">
+
+          <a
+            href={`mailto:${email}`}
+            className="flex items-center gap-2 text-xs font-semibold text-[#526B59] hover:text-[#0B6B3A]"
+          >
+            <Mail size={15} />
+            {email}
+          </a>
+
+          <div className="mt-2 flex items-center justify-between">
+            <span className="text-[10px] font-semibold tracking-wide text-gray-400">
+              PESTCURE · SINCE 2001
+            </span>
+
+            <span className="text-[10px] font-bold text-[#0B6B3A]">
+              DELHI NCR · PAN INDIA
+            </span>
+          </div>
+
+        </div>
+
+      </aside>
+
+      <style>{`
+        @keyframes sidebarItem {
+          from {
+            opacity: 0;
+            transform: translateX(18px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          aside,
+          aside * {
+            animation: none !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+      `}</style>
+    </>
   )
 }

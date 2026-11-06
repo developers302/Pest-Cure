@@ -1,7 +1,9 @@
 import { Router } from 'express'
 import { Order } from '../models/Order.js'
 import { Product } from '../models/Product.js'
-import { protect, adminOnly } from '../middleware/auth.js'
+import { protect, optionalAuth, adminOnly, signToken } from '../middleware/auth.js'
+import { User } from '../models/User.js'
+import { sendNotification } from '../utils/mail.js'
 import {
   BASE_POINT,
   deliveryFromCoords,
@@ -13,14 +15,15 @@ const router = Router()
 
 router.post('/delivery-quote', async (req, res) => {
   try {
-    const { lat, lng, distanceKm, pincode } = req.body
+    const { lat, lng, distanceKm, pincode, subtotal } = req.body
+    const cartTotal = Number(subtotal) || 0
     let result
     if (pincode) {
-      result = await deliveryFromPincode(pincode)
+      result = await deliveryFromPincode(pincode, cartTotal)
     } else if (Number.isFinite(Number(distanceKm))) {
-      result = getDeliveryCharge(distanceKm)
+      result = getDeliveryCharge(distanceKm, cartTotal)
     } else if (Number.isFinite(Number(lat)) && Number.isFinite(Number(lng))) {
-      result = deliveryFromCoords(Number(lat), Number(lng))
+      result = deliveryFromCoords(Number(lat), Number(lng), cartTotal)
     } else {
       return res.status(400).json({
         message: 'Provide pincode, lat/lng or distanceKm',
@@ -35,10 +38,39 @@ router.post('/delivery-quote', async (req, res) => {
   }
 })
 
-router.post('/', protect, async (req, res) => {
+router.post('/', optionalAuth, async (req, res) => {
   try {
-    const { items, shippingAddress, distanceKm, lat, lng, paymentMethod, pincode } =
+    const { items, shippingAddress, distanceKm, lat, lng, paymentMethod, pincode, account } =
       req.body
+
+    let user = req.user
+    let authToken = null
+    if (!user) {
+      const email = String(account?.email || '').trim().toLowerCase()
+      const password = String(account?.password || '')
+      const name = shippingAddress?.fullName || account?.name || ''
+      const phone = shippingAddress?.phone || account?.phone || ''
+      if (!email || !password) {
+        return res.status(400).json({
+          message: 'Email and password are required to place the order',
+        })
+      }
+      if (password.length < 6) {
+        return res.status(400).json({ message: 'Password must be at least 6 characters' })
+      }
+      const existing = await User.findOne({ email })
+      if (existing) {
+        if (!(await existing.comparePassword(password))) {
+          return res.status(400).json({
+            message: 'This email is already registered. Use the same password to continue.',
+          })
+        }
+        user = existing
+      } else {
+        user = await User.create({ name, email, password, phone, role: 'user' })
+      }
+      authToken = signToken(user)
+    }
     if (!Array.isArray(items) || !items.length) {
       return res.status(400).json({ message: 'Cart is empty' })
     }
@@ -80,9 +112,14 @@ router.post('/', protect, async (req, res) => {
       subtotal += product.price * qty
     }
 
+    delivery = getDeliveryCharge(delivery.distanceKm, subtotal)
+    if (!delivery.ok) {
+      return res.status(400).json({ message: delivery.message || 'Delivery not available' })
+    }
+
     const total = subtotal + delivery.charge
     const order = await Order.create({
-      user: req.user._id,
+      user: user._id,
       items: orderItems,
       shippingAddress: {
         ...shippingAddress,
@@ -99,7 +136,23 @@ router.post('/', protect, async (req, res) => {
       orderStatus: 'placed',
     })
 
-    res.status(201).json({ order, basePoint: BASE_POINT })
+    sendNotification({
+      subject: `New Pestcure order ₹${total}`,
+      text: [
+        `Order ${order._id}`,
+        `Customer: ${user.name} · ${user.email} · ${user.phone || ''}`,
+        `Address: ${shippingAddress.addressLine1}, ${shippingAddress.city} ${shippingAddress.pincode}`,
+        `Items: ${orderItems.map((i) => `${i.name} x ${i.quantity}`).join(', ')}`,
+        `Subtotal ₹${subtotal} · Delivery ₹${delivery.charge} · Total ₹${total}`,
+      ].join('\n'),
+    })
+
+    res.status(201).json({
+      order,
+      basePoint: BASE_POINT,
+      token: authToken,
+      user: user.toSafeJSON(),
+    })
   } catch (err) {
     res.status(500).json({ message: err.message })
   }

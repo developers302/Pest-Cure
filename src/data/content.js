@@ -121,6 +121,8 @@ export const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Product', href: '/products' },
+  { label: 'Reviews', href: '/reviews' },
+  { label: 'FAQs', href: '/faqs' },
   { label: 'Certifications', href: '/certificates' },
   { label: 'Clients', href: '/clients' },
   { label: 'Blog', href: '/blog' },
@@ -214,75 +216,155 @@ export const features = [
 
 export const industries = [
   {
+    slug: 'food-beverage-processing',
     name: 'Food & Beverage Processing',
     image: '/home/food-beverage-processing.png',
+    clientCategory: 'industrial-and-warehouses',
+    problem:
+      'Processing floors, drains and storage attract cockroaches, flies and rodents that can reach product and packing lines.',
+    solution:
+      'Scheduled inspection, baiting and fly control around production, stores and waste areas — planned around your shifts so the line stays protected.',
   },
   {
+    slug: 'logistics',
     name: 'Logistics',
     image: '/home/logistics.png',
+    clientCategory: 'industrial-and-warehouses',
+    problem:
+      'Warehouses and docks give rodents and crawling pests cover in pallets, docks and unused corners.',
+    solution:
+      'Perimeter monitoring, bait stations and regular checks at loading bays so stock and vehicles stay clear.',
   },
   {
+    slug: 'food-service',
     name: 'Food Service',
     image: '/home/food-service.png',
+    clientCategory: 'hotels-and-hospitality',
+    problem:
+      'Kitchens, stores and waste rooms are the first places cockroaches and flies settle.',
+    solution:
+      'Kitchen-safe treatment, drain care and follow-up visits timed outside service hours.',
   },
   {
+    slug: 'multifamily',
     name: 'Multifamily',
     image: '/home/multifamily.png',
+    clientCategory: 'construction',
+    problem:
+      'Shared shafts, basements and one affected flat can spread pests across a whole building.',
+    solution:
+      'Society-wide inspection with treatment in common areas and the homes that need it, plus resident guidance.',
   },
   {
+    slug: 'government',
     name: 'Government',
     image: '/home/government.png',
+    clientCategory: 'government-and-psu',
+    problem:
+      'Public buildings see heavy footfall, records rooms and canteens that hide termites, rodents and crawling insects.',
+    solution:
+      'Discreet, documented service for offices, records and staff areas, with visits that fit working hours.',
   },
   {
+    slug: 'office-property-management',
     name: 'Office Property Management',
     image: '/home/office-property-management.png',
+    clientCategory: 'corporate',
+    problem:
+      'Pantries, false ceilings and plant rooms let pests move between tenants without being seen on the floor.',
+    solution:
+      'Building-wide programmes for common areas, pantries and plant rooms, with reports your facility team can share.',
   },
   {
+    slug: 'health-care',
     name: 'Health Care',
     image: '/home/health-care.png',
+    clientCategory: 'healthcare',
+    problem:
+      'Hospitals and clinics cannot risk pests near patients, stores or waste handling.',
+    solution:
+      'Low-odour, targeted care for non-critical zones, with methods chosen for sensitive sites.',
   },
   {
+    slug: 'retail',
     name: 'Retail',
     image: '/home/retail.png',
+    clientCategory: 'retail',
+    problem:
+      'Stock rooms, trial rooms and food counters hide insects that show up on the shop floor.',
+    solution:
+      'After-hours treatment and monitoring so the store stays presentable for customers.',
   },
   {
+    slug: 'hospitality',
     name: 'Hospitality',
     image: '/home/hospitality.png',
+    clientCategory: 'hotels-and-hospitality',
+    problem:
+      'Guest rooms, kitchens and banquets need pest care that never becomes part of the guest experience.',
+    solution:
+      'Quiet room checks, kitchen programmes and fast response when a guest area needs attention.',
   },
   {
+    slug: 'education',
     name: 'Education',
     image: '/home/education.png',
+    clientCategory: 'education',
+    problem:
+      'Canteens, stores and unused classrooms are common harbourage in schools and institutes.',
+    solution:
+      'Treatments planned around class hours, focused on kitchens, stores and wash areas.',
   },
   {
+    slug: 'pharmaceutical',
     name: 'Pharmaceutical',
     image: '/home/pharmaceutical.png',
+    clientCategory: 'healthcare',
+    problem:
+      'Clean rooms and stores need pest prevention that respects hygiene rules.',
+    solution:
+      'Documented monitoring and targeted control outside critical zones, with clear service records.',
   },
   {
+    slug: 'other-industries',
     name: 'Other Industries',
     image: '/home/other-industries.png',
+    clientCategory: 'corporate',
+    problem:
+      'Every site is different — storage, staff areas and the outdoors each bring their own pest pressure.',
+    solution:
+      'A site visit first, then a plan matched to the building, the pest and how you work.',
   },
 ]
+
+export function getIndustry(slug) {
+  return industries.find((item) => item.slug === slug) || null
+}
 
 export const serviceCards = [
   {
     title: 'Invisible Grill',
     desc: 'A cleaner, fresher start for your home or workplace.',
     image: '/home/invisible-grill.png',
+    href: '/services/detail/invisible-grill',
   },
   {
     title: 'Eco-Friendly Pest Control',
     desc: 'Thoughtful pest management, designed around your space.',
     image: '/home/eco-friendly-pest-control.png',
+    href: '/services/detail/efpc-crawling-rat-lizard-mosquito',
   },
   {
     title: 'Anti-Termite Treatment',
     desc: 'Powerful anti-termite solutions are used to create a robust barrier.',
     image: '/home/anti-termite-treatment.png',
+    href: '/services/detail/post-construction-termite',
   },
   {
     title: 'Rat Management',
     desc: 'Site-specific solutions to manage rodent activity.',
     image: '/home/rat-management.png',
+    href: '/services/detail/gpc-rat-bait',
   },
 ]
 

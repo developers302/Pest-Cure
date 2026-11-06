@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken'
 import bcrypt from 'bcryptjs'
 import { Submission } from '../models/Submission.js'
 import { protect, adminOnly, requireSubmissionPin } from '../middleware/auth.js'
+import { sendNotification } from '../utils/mail.js'
 
 const router = Router()
 
@@ -18,6 +19,19 @@ router.post('/', async (req, res) => {
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res.status(400).json({ message: 'Enter a valid email address' })
     }
+
+    sendNotification({
+      subject: `Pestcure form: ${type || 'enquiry'}`,
+      text: [
+        `Type: ${type || 'other'}`,
+        `Source: ${source || ''}`,
+        `Name: ${name || ''}`,
+        `Email: ${email || ''}`,
+        `Phone: ${String(phone || '').replace(/\D/g, '').slice(-10)}`,
+        `Message: ${message || ''}`,
+        `Details: ${JSON.stringify(meta || {})}`,
+      ].join('\n'),
+    })
 
     const submission = await Submission.create({
       type: type || 'other',

@@ -1,5 +1,6 @@
+
 import { useEffect, useRef, useState } from 'react'
-import { Phone, X } from 'lucide-react'
+import { Phone, X, Headset } from 'lucide-react'
 import { phones, whatsapp } from '../data/content'
 
 export default function WhatsAppFab() {
@@ -20,8 +21,9 @@ export default function WhatsAppFab() {
       ref={wrapRef}
       className="fixed bottom-6 right-5 z-50 flex flex-col items-end gap-3 sm:bottom-8 sm:right-8"
     >
-      {open ? (
+      {open && (
         <>
+          {/* Call Button */}
           <a
             href={`tel:${phones[0].replace(/\s/g, '')}`}
             aria-label="Call Pestcure"
@@ -30,6 +32,7 @@ export default function WhatsAppFab() {
             <Phone className="h-5 w-5" strokeWidth={2.25} />
           </a>
 
+          {/* WhatsApp Button */}
           <a
             href={`https://wa.me/${whatsapp}`}
             target="_blank"
@@ -47,12 +50,14 @@ export default function WhatsAppFab() {
             </svg>
           </a>
         </>
-      ) : null}
+      )}
 
+      {/* Main Support Button */}
       <div className="relative">
         {!open && (
           <>
             <span className="pointer-events-none absolute inset-0 rounded-full bg-pc-green/35 animate-ping" />
+
             <span className="pointer-events-none absolute -inset-1 rounded-full border-2 border-pc-green/60 animate-[fabBlink_2s_ease-in-out_infinite]" />
           </>
         )}
@@ -65,17 +70,20 @@ export default function WhatsAppFab() {
           className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-white shadow-lg ring-2 ring-pc-green/30 transition duration-200 hover:scale-105 hover:ring-pc-green"
         >
           {open ? (
-            <X className="h-6 w-6 text-pc-forest-text" strokeWidth={2.25} />
+            <X
+              className="h-6 w-6 text-pc-forest-text"
+              strokeWidth={2.25}
+            />
           ) : (
-            <img
-              src="/home/Pestcure%20logo%20new.png"
-              alt=""
-              className="h-10 w-10 object-contain"
+            <Headset
+              className="h-7 w-7 text-pc-forest-deep"
+              strokeWidth={2.2}
             />
           )}
         </button>
       </div>
 
+      {/* Animation */}
       <style>{`
         @keyframes fabBlink {
           0%, 100% {

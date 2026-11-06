@@ -98,7 +98,7 @@ async function geocodePincode(pincode) {
   }
 }
 
-export async function deliveryFromPincode(pincode) {
+export async function deliveryFromPincode(pincode, subtotal = 0) {
   const pin = String(pincode || '').replace(/\D/g, '')
   if (!/^\d{6}$/.test(pin)) {
     return { ok: false, message: 'Enter a valid 6-digit pincode', charge: 0 }
@@ -106,7 +106,7 @@ export async function deliveryFromPincode(pincode) {
 
   if (Object.prototype.hasOwnProperty.call(KNOWN_KM, pin)) {
     return {
-      ...getDeliveryCharge(KNOWN_KM[pin]),
+      ...getDeliveryCharge(KNOWN_KM[pin], subtotal),
       pincode: pin,
       basePincode: '110018',
       basePoint: BASE_POINT,
@@ -116,7 +116,7 @@ export async function deliveryFromPincode(pincode) {
   const coords = await geocodePincode(pin)
   if (coords && Number.isFinite(coords.lat) && Number.isFinite(coords.lng)) {
     return {
-      ...deliveryFromCoords(coords.lat, coords.lng),
+      ...deliveryFromCoords(coords.lat, coords.lng, subtotal),
       ...coords,
       pincode: pin,
       basePincode: '110018',
@@ -127,7 +127,7 @@ export async function deliveryFromPincode(pincode) {
   const estimated = estimateFromSeries(pin)
   if (estimated != null) {
     return {
-      ...getDeliveryCharge(estimated),
+      ...getDeliveryCharge(estimated, subtotal),
       pincode: pin,
       basePincode: '110018',
       basePoint: BASE_POINT,
@@ -137,7 +137,7 @@ export async function deliveryFromPincode(pincode) {
   return {
     ok: false,
     charge: 0,
-    message: 'Delivery not available for this pincode',
+    message: 'Currently we are not delivering in this area.',
     pincode: pin,
     basePincode: '110018',
     basePoint: BASE_POINT,

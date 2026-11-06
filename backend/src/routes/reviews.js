@@ -21,7 +21,7 @@ router.get('/', async (req, res, next) => {
 
 router.post('/', protect, adminOnly, async (req, res) => {
   try {
-    const { name, role, rating, comment, location, isPublished } = req.body
+    const { name, role, rating, comment, location, isPublished, reply } = req.body
     if (!name || !rating || !comment) {
       return res.status(400).json({ message: 'Name, rating and comment are required' })
     }
@@ -31,6 +31,7 @@ router.post('/', protect, adminOnly, async (req, res) => {
       rating,
       comment,
       location: location || '',
+      reply: Number(rating) <= 2 ? reply || '' : '',
       isPublished: isPublished !== false,
       createdBy: req.user._id,
     })

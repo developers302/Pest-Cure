@@ -1,11 +1,31 @@
-import { useEffect, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { ChevronDown, Search } from 'lucide-react'
 import { api } from '../lib/api'
+
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'delivery', label: 'Delivery' },
+  { id: 'product', label: 'Products' },
+  { id: 'service', label: 'Services' },
+  { id: 'payment', label: 'Payments' },
+]
+
+function matchesFilter(faq, filter) {
+  if (filter === 'all') return true
+  const blob = `${faq.question} ${faq.answer}`.toLowerCase()
+  if (filter === 'delivery') return /deliver|pincode|km|ncr/.test(blob)
+  if (filter === 'product') return /product|stock|safe/.test(blob)
+  if (filter === 'service') return /service|treatment|book/.test(blob)
+  if (filter === 'payment') return /pay|order|cart/.test(blob)
+  return true
+}
 
 export default function FaqsPage() {
   const [faqs, setFaqs] = useState([])
   const [openId, setOpenId] = useState(null)
   const [error, setError] = useState('')
+  const [q, setQ] = useState('')
+  const [filter, setFilter] = useState('all')
 
   useEffect(() => {
     api('/faqs')
@@ -15,6 +35,18 @@ export default function FaqsPage() {
       })
       .catch((err) => setError(err.message))
   }, [])
+
+  const list = useMemo(() => {
+    const query = q.trim().toLowerCase()
+    const filtered = faqs.filter((faq) => matchesFilter(faq, filter))
+    if (!query) return filtered
+    const hits = []
+    filtered.forEach((faq) => {
+      const blob = `${faq.question} ${faq.answer}`.toLowerCase()
+      if (blob.includes(query)) hits.push(faq)
+    })
+    return hits
+  }, [faqs, q, filter])
 
   return (
     <div className="bg-[#F7F9F7]">
@@ -29,9 +61,35 @@ export default function FaqsPage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-        {error ? <p className="text-red-600">{error}</p> : null}
-        <div className="space-y-3">
-          {faqs.map((faq) => {
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pc-muted" />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search FAQs…"
+            className="w-full rounded-full border border-black/10 bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-pc-green"
+          />
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {filters.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setFilter(item.id)}
+              className={`rounded-full px-4 py-2 text-sm font-semibold ${
+                filter === item.id
+                  ? 'bg-pc-green text-white'
+                  : 'bg-white text-pc-forest-text'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        {error ? <p className="mt-4 text-red-600">{error}</p> : null}
+        <div className="mt-6 space-y-3">
+          {list.map((faq) => {
             const open = openId === faq._id
             return (
               <div
@@ -43,9 +101,7 @@ export default function FaqsPage() {
                   onClick={() => setOpenId(open ? null : faq._id)}
                   className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left"
                 >
-                  <span className="font-bold text-pc-forest-text">
-                    {faq.question}
-                  </span>
+                  <span className="font-bold text-pc-forest-text">{faq.question}</span>
                   <ChevronDown
                     className={`h-4 w-4 shrink-0 text-pc-green transition ${open ? 'rotate-180' : ''}`}
                   />
@@ -59,6 +115,9 @@ export default function FaqsPage() {
             )
           })}
         </div>
+        {!error && !list.length ? (
+          <p className="mt-6 text-center text-pc-muted">No FAQs match this search.</p>
+        ) : null}
       </section>
     </div>
   )

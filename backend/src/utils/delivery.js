@@ -16,35 +16,27 @@ export function haversineKm(lat1, lng1, lat2, lng2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
 }
 
-/**
- * Upto 10 km : 100
- * 11–50 km  : 200
- * 51–100 km : 300
- * >100 km   : not serviceable
- */
-export function getDeliveryCharge(distanceKm) {
+/** Delhi NCR only: within 70 km. Cart up to ₹2000 → ₹200, above ₹2000 → ₹100. */
+export function getDeliveryCharge(distanceKm, subtotal = 0) {
   const d = Number(distanceKm)
   if (!Number.isFinite(d) || d < 0) {
     return { ok: false, message: 'Invalid distance', charge: 0, distanceKm: d }
   }
-  if (d <= 10) {
-    return { ok: true, charge: 100, distanceKm: d, slab: 'Upto 10 kms' }
+  if (d > 70) {
+    return {
+      ok: false,
+      charge: 0,
+      distanceKm: d,
+      message:
+        'Currently we are not delivering in this area.',
+    }
   }
-  if (d <= 50) {
-    return { ok: true, charge: 200, distanceKm: d, slab: '11 - 50 kms' }
-  }
-  if (d <= 100) {
-    return { ok: true, charge: 300, distanceKm: d, slab: '51 - 100 kms' }
-  }
-  return {
-    ok: false,
-    charge: 0,
-    distanceKm: d,
-    message: 'Delivery available only up to 100 km from Subhash Nagar, New Delhi',
-  }
+  const amount = Number(subtotal) || 0
+  const charge = amount > 2000 ? 100 : 200
+  return { ok: true, charge, distanceKm: d }
 }
 
-export function deliveryFromCoords(lat, lng) {
+export function deliveryFromCoords(lat, lng, subtotal = 0) {
   const distanceKm = haversineKm(BASE_POINT.lat, BASE_POINT.lng, lat, lng)
-  return getDeliveryCharge(distanceKm)
+  return getDeliveryCharge(distanceKm, subtotal)
 }

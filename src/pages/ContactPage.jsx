@@ -6,7 +6,10 @@ import {
   Mail,
   Phone,
 } from 'lucide-react'
-import { dummy, email, phones, services } from '../data/content'
+import { dummy, email, phones } from '../data/content'
+import { allSubServices } from '../data/subServices'
+
+const services = allSubServices.map((item) => item.title)
 import { api } from '../lib/api'
 import {
   digitsOnly,

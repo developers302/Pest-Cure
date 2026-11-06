@@ -5,13 +5,14 @@ import { useCart } from '../../context/CartContext'
 import { api } from '../../lib/api'
 import {
   digitsOnly,
+  isValidEmail,
   isValidName,
   isValidPhone,
   isValidPincode,
 } from '../../lib/validation'
 
 export default function CheckoutPage() {
-  const { user, loading } = useAuth()
+  const { user, setUser } = useAuth()
   const { items, subtotal, clearCart } = useCart()
   const navigate = useNavigate()
   const [form, setForm] = useState({
@@ -22,11 +23,14 @@ export default function CheckoutPage() {
     city: 'New Delhi',
     state: 'Delhi',
     pincode: '',
+    email: user?.email || '',
+    password: '',
   })
   const [quote, setQuote] = useState(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState({})
+  const [placed, setPlaced] = useState(null)
 
   const total = useMemo(
     () => subtotal + (quote?.ok ? quote.charge : 0),
@@ -55,7 +59,7 @@ export default function CheckoutPage() {
       try {
         const data = await api('/orders/delivery-quote', {
           method: 'POST',
-          body: JSON.stringify({ pincode: pin }),
+          body: JSON.stringify({ pincode: pin, subtotal }),
         })
         if (!alive) return
         setQuote(data)
@@ -71,9 +75,8 @@ export default function CheckoutPage() {
       alive = false
       clearTimeout(t)
     }
-  }, [form.pincode])
+  }, [form.pincode, subtotal])
 
-  if (!loading && !user) return <Navigate to="/login?next=/checkout" replace />
   if (!items.length) return <Navigate to="/products" replace />
 
   const onChange = (e) => {
@@ -92,6 +95,10 @@ export default function CheckoutPage() {
     if (!isValidPhone(form.phone)) errs.phone = 'Enter 10-digit phone'
     if (!form.addressLine1.trim()) errs.addressLine1 = 'Address is required'
     if (!isValidPincode(form.pincode)) errs.pincode = 'Enter 6-digit pincode'
+    if (!user) {
+      if (!isValidEmail(form.email)) errs.email = 'Enter a valid email'
+      if (form.password.length < 6) errs.password = 'Password must be at least 6 characters'
+    }
     setFieldErrors(errs)
     if (Object.keys(errs).length) {
       setError('Please fix the highlighted fields')
@@ -116,10 +123,25 @@ export default function CheckoutPage() {
           lat: quote.lat,
           lng: quote.lng,
           paymentMethod: 'online',
+          account: user
+            ? undefined
+            : {
+                email: form.email.trim(),
+                password: form.password,
+                name: form.fullName,
+                phone: form.phone,
+              },
         }),
       })
+      if (data.token) {
+        localStorage.setItem('pc_token', data.token)
+        setUser(data.user)
+      }
       clearCart()
-      navigate(`/pay/${data.order._id}`)
+      setPlaced({
+        id: data.order._id,
+        email: form.email || user?.email || '',
+      })
     } catch (err) {
       setError(err.message)
     } finally {
@@ -132,7 +154,7 @@ export default function CheckoutPage() {
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-extrabold text-pc-forest-text">Checkout</h1>
         <p className="mt-2 text-sm text-pc-muted">
-          Enter your delivery details. Charges are calculated from your pincode.
+          Enter your details to place the order. Delivery is calculated from your pincode.
         </p>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -143,7 +165,13 @@ export default function CheckoutPage() {
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {[
                 ['fullName', 'Full name', 'text', true],
-                ['phone', 'Phone (10 digits)', 'tel', true],
+                ['phone', 'Phone', 'tel', true],
+                ...(!user
+                  ? [
+                      ['email', 'Email', 'email', true],
+                      ['password', 'Password', 'text', true],
+                    ]
+                  : []),
                 ['addressLine1', 'Address line 1', 'text', true],
                 ['addressLine2', 'Address line 2 (optional)', 'text', false],
                 ['city', 'City', 'text', true],
@@ -243,6 +271,31 @@ export default function CheckoutPage() {
           </div>
         </div>
       </div>
+
+      {placed ? (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/50 px-4">
+          <div className="w-full max-w-md rounded-3xl bg-white p-6 text-center shadow-xl">
+            <p className="text-xs font-bold uppercase tracking-wide text-pc-green">
+              Order placed
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold text-pc-forest-text">
+              Your order is confirmed
+            </h2>
+            <p className="mt-3 text-sm text-pc-muted">
+              {placed.email
+                ? `Sign in later with ${placed.email} and the password you just entered to see this order in My Account.`
+                : 'You can see this order in My Account.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => navigate(`/pay/${placed.id}`)}
+              className="mt-6 w-full rounded-full bg-pc-green py-3 text-sm font-semibold text-white hover:bg-pc-green-dark"
+            >
+              Continue to payment
+            </button>
+          </div>
+        </div>
+      ) : null}
     </div>
   )
 }

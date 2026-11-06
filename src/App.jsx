@@ -23,6 +23,7 @@ import SignupPage from './pages/shop/SignupPage'
 import AccountPage from './pages/shop/AccountPage'
 import ReviewsPage from './pages/ReviewsPage'
 import FaqsPage from './pages/FaqsPage'
+import SpacePage from './pages/SpacePage'
 import AdminLayout from './pages/admin/AdminLayout'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import AdminProducts from './pages/admin/AdminProducts'
@@ -56,6 +57,7 @@ export default function App() {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogDetailPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/spaces/:slug" element={<SpacePage />} />
 
           <Route path="/products" element={<ShopProductsPage />} />
           <Route path="/products/:slug" element={<ProductDetailPage />} />

@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom'
 import { Minus, Plus, Trash2 } from 'lucide-react'
 import { useCart } from '../../context/CartContext'
-import { useAuth } from '../../context/AuthContext'
 
 export default function CartPage() {
   const { items, updateQty, removeItem, subtotal } = useCart()
-  const { user } = useAuth()
 
   return (
     <div className="bg-[#F7F9F7] min-h-[60vh]">
@@ -84,23 +82,14 @@ export default function CartPage() {
                 ₹{subtotal}
               </p>
               <p className="mt-3 text-xs text-pc-muted">
-                Delivery calculated at checkout from Subhash Nagar, New Delhi.
+                Delhi NCR only, within 70 km. Up to ₹2000 the delivery is ₹200, above that it is ₹100.
               </p>
-              {user ? (
-                <Link
-                  to="/checkout"
-                  className="mt-6 flex justify-center rounded-full bg-pc-green px-5 py-3 text-sm font-semibold text-white hover:bg-pc-green-dark"
-                >
-                  Proceed to checkout
-                </Link>
-              ) : (
-                <Link
-                  to="/login?next=/checkout"
-                  className="mt-6 flex justify-center rounded-full bg-pc-green px-5 py-3 text-sm font-semibold text-white hover:bg-pc-green-dark"
-                >
-                  Login to checkout
-                </Link>
-              )}
+              <Link
+                to="/checkout"
+                className="mt-6 flex justify-center rounded-full bg-pc-green px-5 py-3 text-sm font-semibold text-white hover:bg-pc-green-dark"
+              >
+                Proceed to checkout
+              </Link>
             </div>
           </div>
         )}

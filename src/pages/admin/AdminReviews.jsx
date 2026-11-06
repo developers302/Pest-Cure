@@ -8,6 +8,7 @@ const empty = {
   comment: '',
   location: '',
   isPublished: true,
+  reply: '',
 }
 
 export default function AdminReviews() {
@@ -27,7 +28,11 @@ export default function AdminReviews() {
     e.preventDefault()
     setError('')
     try {
-      const payload = { ...form, rating: Number(form.rating) }
+      const payload = {
+        ...form,
+        rating: Number(form.rating),
+        reply: Number(form.rating) <= 2 ? form.reply : '',
+      }
       if (editingId) {
         await api(`/reviews/${editingId}`, {
           method: 'PUT',
@@ -88,6 +93,18 @@ export default function AdminReviews() {
             className="mt-1 w-full rounded-xl border border-black/10 px-3 py-2"
           />
         </label>
+        {Number(form.rating) <= 2 ? (
+          <label className="text-sm sm:col-span-2">
+            <span className="font-semibold">Reply to customer</span>
+            <textarea
+              rows={3}
+              value={form.reply}
+              onChange={(e) => setForm((f) => ({ ...f, reply: e.target.value }))}
+              placeholder="Shown on the reviews page for ratings of 2 and below"
+              className="mt-1 w-full rounded-xl border border-black/10 px-3 py-2"
+            />
+          </label>
+        ) : null}
         <label className="flex items-center gap-2 text-sm font-semibold">
           <input
             type="checkbox"
@@ -132,6 +149,7 @@ export default function AdminReviews() {
                       comment: r.comment,
                       location: r.location || '',
                       isPublished: r.isPublished,
+                      reply: r.reply || '',
                     })
                   }}
                 >
