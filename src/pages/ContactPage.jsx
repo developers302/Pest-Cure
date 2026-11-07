@@ -6,6 +6,7 @@ import {
   Mail,
   Phone,
 } from 'lucide-react'
+import ScrollReveal from '../components/ScrollReveal'
 import { dummy, email, phones } from '../data/content'
 import { allSubServices } from '../data/subServices'
 
@@ -133,18 +134,21 @@ export default function ContactPage() {
   return (
     <section className="bg-[#F2F8F2]">
       <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-10 lg:px-8 lg:py-8">
-        <div className="max-w-3xl">
-          <p className="pc-eyebrow">We&apos;re Here To Help</p>
-          <h1 className="pc-heading text-3xl sm:text-4xl">
-            Let&apos;s Start A Conversation.
-          </h1>
-          <p className="pc-sub max-w-none text-sm sm:text-base lg:whitespace-nowrap">
-            Need pest control, looking to join our team, or have a business idea?
-            Choose an enquiry type below and tell us how we can help.
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="max-w-3xl">
+            <p className="pc-eyebrow">We&apos;re Here To Help</p>
+            <h1 className="pc-heading text-3xl sm:text-4xl">
+              Let&apos;s Start A Conversation.
+            </h1>
+            <p className="pc-sub max-w-none text-sm sm:text-base lg:whitespace-nowrap">
+              Need pest control, looking to join our team, or have a business idea?
+              Choose an enquiry type below and tell us how we can help.
+            </p>
+          </div>
+        </ScrollReveal>
 
         <div className="mt-8 grid items-start gap-10 lg:grid-cols-[0.9fr_1.2fr] lg:gap-12">
+          <ScrollReveal direction="left">
           <div>
             <h2 className="text-xl font-bold text-pc-green sm:text-2xl">
               A Little Help Starts Here.
@@ -198,7 +202,9 @@ export default function ContactPage() {
               India Presence.
             </p>
           </div>
+          </ScrollReveal>
 
+          <ScrollReveal direction="right" delay={80}>
           <div className="rounded-3xl border border-black/5 bg-white p-5 shadow-sm sm:p-8">
             <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
               {enquiryTypes.map((item) => {
@@ -436,6 +442,7 @@ export default function ContactPage() {
               </button>
             </form>
           </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

@@ -81,3 +81,41 @@ img {
     @apply mt-3 max-w-5xl text-[15px] leading-relaxed text-pretty text-pc-muted;
   }
 }
+
+/* Scroll reveal */
+.pc-reveal {
+  opacity: 0;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.pc-reveal-up {
+  transform: translateY(36px);
+}
+
+.pc-reveal-left {
+  transform: translateX(-36px);
+}
+
+.pc-reveal-right {
+  transform: translateX(36px);
+}
+
+.pc-reveal-scale {
+  transform: scale(0.94);
+}
+
+.pc-reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

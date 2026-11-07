@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Search, Star } from 'lucide-react'
+import ScrollReveal from '../components/ScrollReveal'
 import { api } from '../lib/api'
 
 const filters = [
@@ -83,34 +84,33 @@ export default function ReviewsPage() {
 
         {error ? <p className="text-red-600">{error}</p> : null}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((r) => (
-            <article
-              key={r._id}
-              className="rounded-2xl border border-black/5 bg-white p-6 shadow-sm"
-            >
-              <div className="flex gap-1 text-pc-green">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`h-4 w-4 ${i < r.rating ? 'fill-pc-green' : 'opacity-25'}`}
-                  />
-                ))}
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-pc-body">“{r.comment}”</p>
-              <p className="mt-5 font-extrabold text-pc-forest-text">{r.name}</p>
-              <p className="text-xs text-pc-muted">
-                {r.role}
-                {r.location ? ` · ${r.location}` : ''}
-              </p>
-              {r.rating <= 2 && r.reply ? (
-                <div className="mt-4 rounded-xl bg-[#F3F1EC] px-4 py-3">
-                  <p className="text-xs font-bold uppercase tracking-wide text-pc-green">
-                    Pestcure reply
-                  </p>
-                  <p className="mt-1 text-sm text-pc-body">{r.reply}</p>
+          {list.map((r, index) => (
+            <ScrollReveal key={r._id} delay={(index % 6) * 50}>
+              <article className="rounded-2xl border border-black/5 bg-white p-6 shadow-sm">
+                <div className="flex gap-1 text-pc-green">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`h-4 w-4 ${i < r.rating ? 'fill-pc-green' : 'opacity-25'}`}
+                    />
+                  ))}
                 </div>
-              ) : null}
-            </article>
+                <p className="mt-4 text-sm leading-relaxed text-pc-body">“{r.comment}”</p>
+                <p className="mt-5 font-extrabold text-pc-forest-text">{r.name}</p>
+                <p className="text-xs text-pc-muted">
+                  {r.role}
+                  {r.location ? ` · ${r.location}` : ''}
+                </p>
+                {r.rating <= 2 && r.reply ? (
+                  <div className="mt-4 rounded-xl bg-[#F3F1EC] px-4 py-3">
+                    <p className="text-xs font-bold uppercase tracking-wide text-pc-green">
+                      Pestcure reply
+                    </p>
+                    <p className="mt-1 text-sm text-pc-body">{r.reply}</p>
+                  </div>
+                ) : null}
+              </article>
+            </ScrollReveal>
           ))}
         </div>
         {!error && !list.length ? (

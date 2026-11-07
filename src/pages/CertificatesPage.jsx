@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { X } from 'lucide-react'
 import ContactCTA from '../components/ContactCTA'
+import ScrollReveal from '../components/ScrollReveal'
 import { certificates } from '../data/certificates'
 
 export default function CertificatesPage() {
@@ -28,31 +29,32 @@ export default function CertificatesPage() {
       <section className="bg-[#F7F9F7] py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {certificates.map((item) => (
-              <button
-                key={item.src}
-                type="button"
-                onClick={() => setPreview(item)}
-                className="group overflow-hidden rounded-2xl border border-black/5 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-              >
-                <div className="flex aspect-[4/3] items-center justify-center bg-pc-mint p-4">
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    className="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-[1.02]"
-                    loading="lazy"
-                  />
-                </div>
+            {certificates.map((item, index) => (
+              <ScrollReveal key={item.src} delay={(index % 4) * 50} direction="scale">
+                <button
+                  type="button"
+                  onClick={() => setPreview(item)}
+                  className="group overflow-hidden rounded-2xl border border-black/5 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                >
+                  <div className="flex aspect-[4/3] items-center justify-center bg-pc-mint p-4">
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      className="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-[1.02]"
+                      loading="lazy"
+                    />
+                  </div>
 
-                <div className="border-t border-black/5 p-4">
-                  <p className="text-sm font-bold text-pc-forest-text">
-                    {item.title}
-                  </p>
-                  <p className="mt-1 text-xs font-semibold text-pc-green">
-                    View Certificate →
-                  </p>
-                </div>
-              </button>
+                  <div className="border-t border-black/5 p-4">
+                    <p className="text-sm font-bold text-pc-forest-text">
+                      {item.title}
+                    </p>
+                    <p className="mt-1 text-xs font-semibold text-pc-green">
+                      View Certificate →
+                    </p>
+                  </div>
+                </button>
+              </ScrollReveal>
             ))}
           </div>
         </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { api } from '../lib/api'
+import ScrollReveal from './ScrollReveal'
 
 export default function HomeProducts() {
   const [products, setProducts] = useState([])
@@ -37,35 +38,34 @@ export default function HomeProducts() {
         </div>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((product) => (
-            <article
-              key={product._id}
-              className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm"
-            >
-              <Link to={`/products/${product.slug}`} className="block aspect-[4/3] bg-pc-mint">
-                <img
-                  src={product.image || '/home/eco-friendly-pest-control.png'}
-                  alt={product.name}
-                  className="h-full w-full object-cover"
-                />
-              </Link>
-              <div className="p-5">
-                <p className="text-xs font-bold uppercase tracking-wide text-pc-green">
-                  {product.category}
-                </p>
-                <Link to={`/products/${product.slug}`}>
-                  <h3 className="mt-1 text-lg font-bold text-pc-forest-text">
-                    {product.name}
-                  </h3>
+          {products.map((product, index) => (
+            <ScrollReveal key={product._id} delay={index * 70}>
+              <article className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm">
+                <Link to={`/products/${product.slug}`} className="block aspect-[4/3] bg-pc-mint">
+                  <img
+                    src={product.image || '/home/eco-friendly-pest-control.png'}
+                    alt={product.name}
+                    className="h-full w-full object-cover"
+                  />
                 </Link>
-                <p className="mt-2 line-clamp-2 text-sm text-pc-muted">
-                  {product.shortDescription || product.description}
-                </p>
-                <p className="mt-3 text-lg font-extrabold text-pc-green">
-                  ₹{product.price}
-                </p>
-              </div>
-            </article>
+                <div className="p-5">
+                  <p className="text-xs font-bold uppercase tracking-wide text-pc-green">
+                    {product.category}
+                  </p>
+                  <Link to={`/products/${product.slug}`}>
+                    <h3 className="mt-1 text-lg font-bold text-pc-forest-text">
+                      {product.name}
+                    </h3>
+                  </Link>
+                  <p className="mt-2 line-clamp-2 text-sm text-pc-muted">
+                    {product.shortDescription || product.description}
+                  </p>
+                  <p className="mt-3 text-lg font-extrabold text-pc-green">
+                    ₹{product.price}
+                  </p>
+                </div>
+              </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>

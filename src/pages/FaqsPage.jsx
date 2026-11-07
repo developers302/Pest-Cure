@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ChevronDown, Search } from 'lucide-react'
+import ScrollReveal from '../components/ScrollReveal'
 import { api } from '../lib/api'
 
 const filters = [
@@ -89,29 +90,28 @@ export default function FaqsPage() {
 
         {error ? <p className="mt-4 text-red-600">{error}</p> : null}
         <div className="mt-6 space-y-3">
-          {list.map((faq) => {
+          {list.map((faq, index) => {
             const open = openId === faq._id
             return (
-              <div
-                key={faq._id}
-                className="overflow-hidden rounded-2xl border border-black/5 bg-white"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenId(open ? null : faq._id)}
-                  className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left"
-                >
-                  <span className="font-bold text-pc-forest-text">{faq.question}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-pc-green transition ${open ? 'rotate-180' : ''}`}
-                  />
-                </button>
-                {open ? (
-                  <p className="border-t border-black/5 px-5 py-4 text-sm leading-relaxed text-pc-body">
-                    {faq.answer}
-                  </p>
-                ) : null}
-              </div>
+              <ScrollReveal key={faq._id} delay={Math.min(index, 8) * 40}>
+                <div className="overflow-hidden rounded-2xl border border-black/5 bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setOpenId(open ? null : faq._id)}
+                    className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left"
+                  >
+                    <span className="font-bold text-pc-forest-text">{faq.question}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-pc-green transition ${open ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+                  {open ? (
+                    <p className="border-t border-black/5 px-5 py-4 text-sm leading-relaxed text-pc-body">
+                      {faq.answer}
+                    </p>
+                  ) : null}
+                </div>
+              </ScrollReveal>
             )
           })}
         </div>

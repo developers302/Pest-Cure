@@ -9,21 +9,42 @@ import Clients from '../components/Clients'
 import Gallery from '../components/Gallery'
 import ContactCTA from '../components/ContactCTA'
 import Hero from '../components/Hero'
+import ScrollReveal from '../components/ScrollReveal'
 
 export default function HomePage() {
   return (
     <>
-     <Hero/>
-      <About />
-      <Spaces />
-      <Services />
-      <HomeProducts />
-      <Process />
-      <Cote />
-      <Certifications />
-      <Clients />
-      <Gallery />
-      <ContactCTA />
+      <Hero />
+      <ScrollReveal>
+        <About />
+      </ScrollReveal>
+      <ScrollReveal delay={40}>
+        <Spaces />
+      </ScrollReveal>
+      <ScrollReveal delay={40}>
+        <Services />
+      </ScrollReveal>
+      <ScrollReveal delay={40}>
+        <HomeProducts />
+      </ScrollReveal>
+      <ScrollReveal delay={40}>
+        <Process />
+      </ScrollReveal>
+      <ScrollReveal delay={40}>
+        <Cote />
+      </ScrollReveal>
+      <ScrollReveal delay={40}>
+        <Certifications />
+      </ScrollReveal>
+      <ScrollReveal delay={40}>
+        <Clients />
+      </ScrollReveal>
+      <ScrollReveal delay={40}>
+        <Gallery />
+      </ScrollReveal>
+      <ScrollReveal delay={40}>
+        <ContactCTA />
+      </ScrollReveal>
     </>
   )
 }

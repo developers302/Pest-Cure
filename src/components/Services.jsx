@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { serviceCards, whyChoose } from '../data/content'
+import ScrollReveal from './ScrollReveal'
 
 export default function Services() {
   return (
@@ -27,55 +28,55 @@ export default function Services() {
               <span className="font-bold text-pc-green">&quot;PESTCURE&quot;</span>
             </p>
             <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-3">
-              {whyChoose.map((item) => (
-                <Link
-                  key={item.slug}
-                  to={`/why-choose/${item.slug}`}
-                  className="group flex aspect-square items-center justify-center rounded-xl border border-black/5 bg-white p-1.5 shadow-sm transition hover:-translate-y-0.5 hover:border-pc-green/40 hover:shadow-md sm:p-2"
-                  aria-label={item.label}
-                >
-                  <img
-                    src={item.logo}
-                    alt={item.label}
-                    className="h-full w-full object-contain transition group-hover:scale-105"
-                  />
-                </Link>
+              {whyChoose.map((item, index) => (
+                <ScrollReveal key={item.slug} delay={index * 50} direction="scale">
+                  <Link
+                    to={`/why-choose/${item.slug}`}
+                    className="group flex aspect-square items-center justify-center rounded-xl border border-black/5 bg-white p-1.5 shadow-sm transition hover:-translate-y-0.5 hover:border-pc-green/40 hover:shadow-md sm:p-2"
+                    aria-label={item.label}
+                  >
+                    <img
+                      src={item.logo}
+                      alt={item.label}
+                      className="h-full w-full object-contain transition group-hover:scale-105"
+                    />
+                  </Link>
+                </ScrollReveal>
               ))}
             </div>
           </div>
         </div>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {serviceCards.map((card) => (
-            <article
-              key={card.title}
-              className="group overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-            >
-              <Link to={card.href || '/services'} className="block aspect-[4/3] overflow-hidden bg-pc-mint">
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-              </Link>
-              <div className="p-5">
-                <Link to={card.href || '/services'}>
-                  <h3 className="text-lg font-bold capitalize text-pc-green">
-                    {card.title}
-                  </h3>
+          {serviceCards.map((card, index) => (
+            <ScrollReveal key={card.title} delay={index * 70}>
+              <article className="group overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                <Link to={card.href || '/services'} className="block aspect-[4/3] overflow-hidden bg-pc-mint">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
                 </Link>
-                <p className="mt-2 text-sm leading-relaxed text-pc-muted">
-                  {card.desc}
-                </p>
-                <Link
-                  to={card.href || '/services'}
-                  className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-pc-green transition hover:text-pc-green-dark"
-                >
-                  Enquire now
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </article>
+                <div className="p-5">
+                  <Link to={card.href || '/services'}>
+                    <h3 className="text-lg font-bold capitalize text-pc-green">
+                      {card.title}
+                    </h3>
+                  </Link>
+                  <p className="mt-2 text-sm leading-relaxed text-pc-muted">
+                    {card.desc}
+                  </p>
+                  <Link
+                    to={card.href || '/services'}
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-pc-green transition hover:text-pc-green-dark"
+                  >
+                    Enquire now
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>

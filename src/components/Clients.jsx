@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { clientCategories } from '../data/clients'
@@ -80,7 +81,7 @@ export default function Clients() {
       {/* Marquee animation */}
       <style>{`
         .clients-marquee {
-          animation: clients-scroll 85s linear infinite;
+          animation: clients-scroll 150s linear infinite;
           will-change: transform;
         }
 

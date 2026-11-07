@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { industries } from '../data/content'
+import ScrollReveal from './ScrollReveal'
 
 export default function Spaces() {
   return (
@@ -16,9 +17,9 @@ export default function Spaces() {
         </div>
 
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
-          {industries.map((item) => (
+          {industries.map((item, index) => (
+            <ScrollReveal key={item.name} delay={(index % 6) * 50}>
             <Link
-              key={item.name}
               to={`/spaces/${item.slug}`}
               className="group block [perspective:1000px]"
             >
@@ -44,6 +45,7 @@ export default function Spaces() {
                 </div>
               </div>
             </Link>
+            </ScrollReveal>
           ))}
         </div>
       </div>

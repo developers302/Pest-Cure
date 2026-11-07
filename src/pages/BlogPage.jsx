@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import ContactCTA from '../components/ContactCTA'
+import ScrollReveal from '../components/ScrollReveal'
 import { blogCategories, blogPosts } from '../data/blog'
 import { api } from '../lib/api'
 
@@ -99,42 +100,44 @@ export default function BlogPage() {
       <section className="bg-pc-mint-alt pb-10 sm:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {featured ? (
-            <article className="overflow-hidden rounded-3xl border-2 border-pc-green bg-white shadow-sm">
-              <div className="grid lg:grid-cols-2">
-                <div className="min-h-[260px] overflow-hidden lg:min-h-[360px]">
-                  <img
-                    src={featured.image}
-                    alt={featured.title}
-                    className="h-full w-full object-cover"
-                  />
+            <ScrollReveal>
+              <article className="overflow-hidden rounded-3xl border-2 border-pc-green bg-white shadow-sm">
+                <div className="grid lg:grid-cols-2">
+                  <div className="min-h-[260px] overflow-hidden lg:min-h-[360px]">
+                    <img
+                      src={featured.image}
+                      alt={featured.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+
+                  <div className="flex flex-col justify-center p-6 sm:p-10">
+                    <span className="w-fit rounded-full bg-pc-mint-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-pc-green">
+                      {featured.categoryLabel}
+                    </span>
+
+                    <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-pc-forest-text sm:text-3xl">
+                      {featured.title}
+                    </h2>
+
+                    <p className="mt-3 leading-relaxed text-pc-muted">
+                      {featured.excerpt}
+                    </p>
+
+                    <p className="mt-4 text-sm text-pc-muted">
+                      {featured.date} · {featured.readTime}
+                    </p>
+
+                    <Link
+                      to={`/blog/${featured.slug}`}
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-pc-green transition hover:text-pc-green-dark"
+                    >
+                      Read The Full Article <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
                 </div>
-
-                <div className="flex flex-col justify-center p-6 sm:p-10">
-                  <span className="w-fit rounded-full bg-pc-mint-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-pc-green">
-                    {featured.categoryLabel}
-                  </span>
-
-                  <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-pc-forest-text sm:text-3xl">
-                    {featured.title}
-                  </h2>
-
-                  <p className="mt-3 leading-relaxed text-pc-muted">
-                    {featured.excerpt}
-                  </p>
-
-                  <p className="mt-4 text-sm text-pc-muted">
-                    {featured.date} · {featured.readTime}
-                  </p>
-
-                  <Link
-                    to={`/blog/${featured.slug}`}
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-pc-green transition hover:text-pc-green-dark"
-                  >
-                    Read The Full Article <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            </article>
+              </article>
+            </ScrollReveal>
           ) : (
             <p className="rounded-2xl bg-white p-8 text-center text-pc-muted">
               No Articles In This Category Yet.
@@ -143,44 +146,43 @@ export default function BlogPage() {
 
           {rest.length > 0 ? (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {rest.map((post) => (
-                <article
-                  key={post.slug}
-                  className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:border-pc-green/40 hover:shadow-md"
-                >
-                  <div className="aspect-[16/10] overflow-hidden">
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                    />
-                  </div>
+              {rest.map((post, index) => (
+                <ScrollReveal key={post.slug} delay={(index % 3) * 60}>
+                  <article className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:border-pc-green/40 hover:shadow-md">
+                    <div className="aspect-[16/10] overflow-hidden">
+                      <img
+                        src={post.image}
+                        alt={post.title}
+                        className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                      />
+                    </div>
 
-                  <div className="p-5">
-                    <span className="text-xs font-bold uppercase tracking-wide text-pc-green">
-                      {post.categoryLabel}
-                    </span>
+                    <div className="p-5">
+                      <span className="text-xs font-bold uppercase tracking-wide text-pc-green">
+                        {post.categoryLabel}
+                      </span>
 
-                    <h3 className="mt-2 text-lg font-bold text-pc-forest-text">
-                      {post.title}
-                    </h3>
+                      <h3 className="mt-2 text-lg font-bold text-pc-forest-text">
+                        {post.title}
+                      </h3>
 
-                    <p className="mt-2 line-clamp-2 text-sm text-pc-muted">
-                      {post.excerpt}
-                    </p>
+                      <p className="mt-2 line-clamp-2 text-sm text-pc-muted">
+                        {post.excerpt}
+                      </p>
 
-                    <p className="mt-3 text-xs text-pc-muted">
-                      {post.date} · {post.readTime}
-                    </p>
+                      <p className="mt-3 text-xs text-pc-muted">
+                        {post.date} · {post.readTime}
+                      </p>
 
-                    <Link
-                      to={`/blog/${post.slug}`}
-                      className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-pc-green"
-                    >
-                      Read Article <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </article>
+                      <Link
+                        to={`/blog/${post.slug}`}
+                        className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-pc-green"
+                      >
+                        Read Article <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </article>
+                </ScrollReveal>
               ))}
             </div>
           ) : null}

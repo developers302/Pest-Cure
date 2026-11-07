@@ -214,126 +214,213 @@ export const features = [
   },
 ]
 
+const spaceDetail = (file) =>
+  `/pestcure-homepage-different-space--image/${encodeURIComponent(file)}`
+
 export const industries = [
   {
     slug: 'food-beverage-processing',
     name: 'Food & Beverage Processing',
     image: '/home/food-beverage-processing.png',
+    detailImage: spaceDetail('Food & Beverage Processing.png'),
     clientCategory: 'industrial-and-warehouses',
     problem:
       'Processing floors, drains and storage attract cockroaches, flies and rodents that can reach product and packing lines.',
     solution:
       'Scheduled inspection, baiting and fly control around production, stores and waste areas — planned around your shifts so the line stays protected.',
+    services: [
+      { title: 'Cockroach Control', href: '/services/detail/gpc-cockroach', desc: 'Kitchen and packing-line programmes.' },
+      { title: 'Rodent Management', href: '/services/detail/gpc-rat-bait', desc: 'Stations for stores, docks and waste areas.' },
+      { title: 'Fly Control', href: '/services/detail/efpc-sewer-fly', desc: 'Drains and processing areas.' },
+      { title: 'Sanitization', href: '/services/detail/gpc-fungus', desc: 'Hygiene support for production floors.' },
+    ],
   },
   {
     slug: 'logistics',
     name: 'Logistics',
     image: '/home/logistics.png',
+    detailImage: spaceDetail('Logistics.png'),
     clientCategory: 'industrial-and-warehouses',
     problem:
       'Warehouses and docks give rodents and crawling pests cover in pallets, docks and unused corners.',
     solution:
       'Perimeter monitoring, bait stations and regular checks at loading bays so stock and vehicles stay clear.',
+    services: [
+      { title: 'Rodent Management', href: '/services/detail/gpc-rat-bait', desc: 'Dock and warehouse baiting.' },
+      { title: 'Crawling Pest Control', href: '/services/detail/efpc-crawling-rat', desc: 'Pallets, corners and unused bays.' },
+      { title: 'Bird Deterrent', href: '/services/detail/bird-without-framework-repair', desc: 'Loading sheds and open roofs.' },
+      { title: 'General Pest Control', href: '/services', desc: 'Full-site maintenance plans.' },
+    ],
   },
   {
     slug: 'food-service',
     name: 'Food Service',
     image: '/home/food-service.png',
+    detailImage: spaceDetail('Food Service.png'),
     clientCategory: 'hotels-and-hospitality',
     problem:
       'Kitchens, stores and waste rooms are the first places cockroaches and flies settle.',
     solution:
       'Kitchen-safe treatment, drain care and follow-up visits timed outside service hours.',
+    services: [
+      { title: 'Cockroach Control', href: '/services/detail/gpc-cockroach', desc: 'Gel and residual kitchen care.' },
+      { title: 'Fly Control', href: '/services/detail/efpc-sewer-fly', desc: 'Drains and waste rooms.' },
+      { title: 'Rodent Management', href: '/services/detail/gpc-rat-bait', desc: 'Stores and back-of-house.' },
+      { title: 'Eco-Friendly Packages', href: '/services/detail/efpc-crawling-rat-lizard-mosquito', desc: 'Low-odour options for dining spaces.' },
+    ],
   },
   {
     slug: 'multifamily',
     name: 'Multifamily',
     image: '/home/multifamily.png',
+    detailImage: spaceDetail('Multifamily.png'),
     clientCategory: 'construction',
     problem:
       'Shared shafts, basements and one affected flat can spread pests across a whole building.',
     solution:
       'Society-wide inspection with treatment in common areas and the homes that need it, plus resident guidance.',
+    services: [
+      { title: 'Termite Treatment', href: '/services/detail/post-construction-termite', desc: 'Blocks and common structures.' },
+      { title: 'Cockroach Control', href: '/services/detail/gpc-cockroach', desc: 'Flats and shared kitchens.' },
+      { title: 'Rodent Management', href: '/services/detail/gpc-rat-bait', desc: 'Basements and shafts.' },
+      { title: 'Invisible Grill', href: '/services/detail/invisible-grill', desc: 'Balcony and window safety.' },
+    ],
   },
   {
     slug: 'government',
     name: 'Government',
     image: '/home/government.png',
+    detailImage: spaceDetail('Government.png'),
     clientCategory: 'government-and-psu',
     problem:
       'Public buildings see heavy footfall, records rooms and canteens that hide termites, rodents and crawling insects.',
     solution:
       'Discreet, documented service for offices, records and staff areas, with visits that fit working hours.',
+    services: [
+      { title: 'Termite Treatment', href: '/services/detail/post-construction-termite', desc: 'Records rooms and older blocks.' },
+      { title: 'Rodent Management', href: '/services/detail/gpc-rat-bait', desc: 'Stores and plant rooms.' },
+      { title: 'General Pest Control', href: '/services', desc: 'Offices and canteens.' },
+      { title: 'Sanitization', href: '/services/detail/gpc-fungus', desc: 'High-traffic public areas.' },
+    ],
   },
   {
     slug: 'office-property-management',
     name: 'Office Property Management',
     image: '/home/office-property-management.png',
+    detailImage: spaceDetail('Office Property Management.png'),
     clientCategory: 'corporate',
     problem:
       'Pantries, false ceilings and plant rooms let pests move between tenants without being seen on the floor.',
     solution:
       'Building-wide programmes for common areas, pantries and plant rooms, with reports your facility team can share.',
+    services: [
+      { title: 'Cockroach Control', href: '/services/detail/gpc-cockroach', desc: 'Pantries and washrooms.' },
+      { title: 'Rodent Management', href: '/services/detail/gpc-rat-bait', desc: 'Plant rooms and basements.' },
+      { title: 'Termite Treatment', href: '/services/detail/post-construction-termite', desc: 'Wooden interiors and basements.' },
+      { title: 'Mosquito Control', href: '/services/detail/efpc-mosquito', desc: 'Terraces and landscaped edges.' },
+    ],
   },
   {
     slug: 'health-care',
     name: 'Health Care',
     image: '/home/health-care.png',
+    detailImage: spaceDetail('Health Care.png'),
     clientCategory: 'healthcare',
     problem:
       'Hospitals and clinics cannot risk pests near patients, stores or waste handling.',
     solution:
       'Low-odour, targeted care for non-critical zones, with methods chosen for sensitive sites.',
+    services: [
+      { title: 'Cockroach Control', href: '/services/detail/gpc-cockroach', desc: 'Stores and staff areas.' },
+      { title: 'Rodent Management', href: '/services/detail/gpc-rat-bait', desc: 'Waste and utility zones.' },
+      { title: 'Fly Control', href: '/services/detail/efpc-sewer-fly', desc: 'Drains and disposal rooms.' },
+      { title: 'Sanitization', href: '/services/detail/gpc-fungus', desc: 'Shared non-critical surfaces.' },
+    ],
   },
   {
     slug: 'retail',
     name: 'Retail',
     image: '/home/retail.png',
+    detailImage: spaceDetail('Retail.png'),
     clientCategory: 'retail',
     problem:
       'Stock rooms, trial rooms and food counters hide insects that show up on the shop floor.',
     solution:
       'After-hours treatment and monitoring so the store stays presentable for customers.',
+    services: [
+      { title: 'Cockroach Control', href: '/services/detail/gpc-cockroach', desc: 'Stock and food counters.' },
+      { title: 'Rodent Management', href: '/services/detail/gpc-rat-bait', desc: 'Back rooms and storage.' },
+      { title: 'Fly Control', href: '/services/detail/efpc-sewer-fly', desc: 'Food courts and counters.' },
+      { title: 'General Pest Control', href: '/services', desc: 'Mall and store programmes.' },
+    ],
   },
   {
     slug: 'hospitality',
     name: 'Hospitality',
     image: '/home/hospitality.png',
+    detailImage: spaceDetail('Hospitality.png'),
     clientCategory: 'hotels-and-hospitality',
     problem:
       'Guest rooms, kitchens and banquets need pest care that never becomes part of the guest experience.',
     solution:
       'Quiet room checks, kitchen programmes and fast response when a guest area needs attention.',
+    services: [
+      { title: 'Bed Bug Treatment', href: '/services/detail/steam-bed-bugs', desc: 'Guest rooms and mattresses.' },
+      { title: 'Cockroach Control', href: '/services/detail/gpc-cockroach', desc: 'Kitchens and F&B.' },
+      { title: 'Rodent Management', href: '/services/detail/gpc-rat-bait', desc: 'Back-of-house and stores.' },
+      { title: 'Mosquito Control', href: '/services/detail/efpc-mosquito', desc: 'Gardens and outdoor dining.' },
+    ],
   },
   {
     slug: 'education',
     name: 'Education',
     image: '/home/education.png',
+    detailImage: spaceDetail('Education.png'),
     clientCategory: 'education',
     problem:
       'Canteens, stores and unused classrooms are common harbourage in schools and institutes.',
     solution:
       'Treatments planned around class hours, focused on kitchens, stores and wash areas.',
+    services: [
+      { title: 'Cockroach Control', href: '/services/detail/gpc-cockroach', desc: 'Canteens and hostels.' },
+      { title: 'Rodent Management', href: '/services/detail/gpc-rat-bait', desc: 'Stores and basements.' },
+      { title: 'Termite Treatment', href: '/services/detail/post-construction-termite', desc: 'Wooden furniture and blocks.' },
+      { title: 'Mosquito Control', href: '/services/detail/efpc-mosquito', desc: 'Playgrounds and water points.' },
+    ],
   },
   {
     slug: 'pharmaceutical',
     name: 'Pharmaceutical',
     image: '/home/pharmaceutical.png',
+    detailImage: spaceDetail('Pharmaceutical.png'),
     clientCategory: 'healthcare',
     problem:
       'Clean rooms and stores need pest prevention that respects hygiene rules.',
     solution:
       'Documented monitoring and targeted control outside critical zones, with clear service records.',
+    services: [
+      { title: 'Rodent Management', href: '/services/detail/gpc-rat-bait', desc: 'Stores and periphery.' },
+      { title: 'Cockroach Control', href: '/services/detail/gpc-cockroach', desc: 'Non-critical support areas.' },
+      { title: 'Fly Control', href: '/services/detail/efpc-sewer-fly', desc: 'Waste and utility rooms.' },
+      { title: 'Sanitization', href: '/services/detail/gpc-fungus', desc: 'Hygiene programmes with records.' },
+    ],
   },
   {
     slug: 'other-industries',
     name: 'Other Industries',
     image: '/home/other-industries.png',
+    detailImage: spaceDetail('Other Industries.png'),
     clientCategory: 'corporate',
     problem:
       'Every site is different — storage, staff areas and the outdoors each bring their own pest pressure.',
     solution:
       'A site visit first, then a plan matched to the building, the pest and how you work.',
+    services: [
+      { title: 'General Pest Control', href: '/services', desc: 'Custom plans after inspection.' },
+      { title: 'Termite Treatment', href: '/services/detail/post-construction-termite', desc: 'Structures and wooden assets.' },
+      { title: 'Rodent Management', href: '/services/detail/gpc-rat-bait', desc: 'Factories and yards.' },
+      { title: 'Invisible Grill', href: '/services/detail/invisible-grill', desc: 'Openings and safety installs.' },
+    ],
   },
 ]
 
