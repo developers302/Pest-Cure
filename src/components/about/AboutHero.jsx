@@ -1,9 +1,12 @@
+
 import { aboutStats } from '../../data/content'
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 export default function AboutHero() {
   return (
     <section className="relative isolate overflow-hidden bg-[#F4F8F4]">
-      {/* Banner only — video stays in this block so mobile stats sit below it */}
+      {/* Video Banner */}
       <div className="relative isolate overflow-hidden bg-pc-forest-deep text-white">
         <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
           <video
@@ -18,8 +21,10 @@ export default function AboutHero() {
           />
         </div>
 
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-black/25" />
+        {/* Overlay */}
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-black/45" />
 
+        {/* Background Graphics */}
         <div
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
           aria-hidden="true"
@@ -46,9 +51,55 @@ export default function AboutHero() {
           </svg>
         </div>
 
-        <div className="relative h-[340px] sm:h-[380px] lg:h-[460px]" />
+        {/* Hero Content */}
+        <div className="relative mx-auto flex h-[420px] max-w-7xl items-center px-5 sm:h-[440px] sm:px-8 lg:h-[520px] lg:px-8">
+          <div className="max-w-2xl py-10">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 backdrop-blur-sm">
+              <span className="h-2 w-2 rounded-full bg-[#00AD3A] shadow-[0_0_10px_#00AD3A]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white sm:text-sm">
+                Trusted Pest Control Since 2001
+              </span>
+            </div>
 
-        {/* Desktop-only overlapping cards */}
+            <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Protecting Your Spaces.
+              <span className="mt-2 block text-[#36D66C]">
+                Preserving Your Peace.
+              </span>
+            </h1>
+
+            <p className="mt-5 max-w-xl text-sm leading-7 text-white/90 sm:text-base sm:leading-8 lg:text-lg">
+              For over two decades, Pestcure has been delivering reliable,
+              professional and eco-friendly pest management solutions.
+              Creating healthier and safer spaces for homes and businesses.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-3 rounded-full bg-pc-green px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-950/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#008F30] sm:px-7 sm:text-base"
+              >
+                Get In Touch
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-pc-forest-deep sm:text-base"
+              >
+                Explore Our Services
+              </Link>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-white/80 sm:text-sm">
+              <span>✓ Eco-Friendly Solutions</span>
+              <span>✓ Professional Expertise</span>
+              <span>✓ Trusted Since 2001</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop Stats */}
         <div className="relative z-10 mx-auto hidden max-w-7xl px-4 lg:block lg:px-8">
           <div className="grid translate-y-1/2 grid-cols-4 gap-6">
             {aboutStats.map((stat) => (
@@ -70,7 +121,7 @@ export default function AboutHero() {
         <div className="hidden h-20 bg-[#F4F8F4] lg:block" />
       </div>
 
-      {/* Mobile / tablet — cards fully below the banner */}
+      {/* Mobile / Tablet Stats */}
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:hidden">
         <div className="grid grid-cols-2 gap-3 sm:gap-5">
           {aboutStats.map((stat) => (
