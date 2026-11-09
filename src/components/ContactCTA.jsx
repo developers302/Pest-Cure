@@ -4,7 +4,7 @@ import { address, email, phones } from '../data/content'
 export default function ContactCTA() {
   return (
     <section id="contact" className="bg-[#06361D]">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-8 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-10 lg:px-8 lg:py-10">
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 sm:py-7 lg:grid-cols-2 lg:items-center lg:gap-8 lg:px-8 lg:py-8">
         <div>
           <p className="pc-eyebrow-light">
             Let&apos;s Make Room For Peace Of Mind

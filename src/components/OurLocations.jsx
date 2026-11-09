@@ -122,7 +122,7 @@ function AnimatedGlobe() {
 export default function OurLocations() {
   return (
     <section className="overflow-hidden bg-[#F8F9F5] text-[#06361D]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
 
         <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.6fr] lg:gap-12">
 

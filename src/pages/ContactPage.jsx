@@ -133,7 +133,7 @@ export default function ContactPage() {
 
   return (
     <section className="bg-[#F2F8F2]">
-      <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-10 lg:px-8 lg:py-8">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <ScrollReveal>
           <div className="max-w-3xl">
             <p className="pc-eyebrow">We&apos;re Here To Help</p>

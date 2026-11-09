@@ -3,31 +3,11 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, Search } from 'lucide-react'
 import { getSpaceLabel } from '../../data/services'
 import {
+  matchesServiceSpace,
   serviceGroups,
   totalSubServiceCount,
 } from '../../data/subServices'
 import ServiceIcon from './ServiceIcons'
-
-function matchesSpace(item, space) {
-  if (!space) return true
-  const tag =
-    space === 'residential'
-      ? 'Residential'
-      : space === 'commercial'
-        ? 'Commercial'
-        : space === 'industrial'
-          ? 'Industrial'
-          : null
-  if (!tag) {
-    // government — show commercial + industrial tagged
-    return (
-      item.sectors.includes('Commercial') ||
-      item.sectors.includes('Industrial') ||
-      item.sectors.includes('Residential')
-    )
-  }
-  return item.sectors.includes(tag)
-}
 
 export default function ServicesStep({ space, spaceType, onBack }) {
   const [query, setQuery] = useState('')
@@ -39,7 +19,7 @@ export default function ServicesStep({ space, spaceType, onBack }) {
     return serviceGroups
       .map((group) => {
         const items = group.items.filter((item) => {
-          if (!matchesSpace(item, space)) return false
+          if (!matchesServiceSpace(item, space)) return false
           if (!q) return true
           return (
             item.title.toLowerCase().includes(q) ||
@@ -78,15 +58,15 @@ export default function ServicesStep({ space, spaceType, onBack }) {
         ) : null}
       </p>
 
-      <h2 className="mt-4 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize text-pc-forest-text sm:text-[48px] lg:text-[56px]">
+      <h2 className="mt-3 text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize text-pc-forest-text sm:text-[40px] lg:text-[48px]">
         Services For {typeTitle || spaceLabel}
       </h2>
-      <p className="mt-3 text-base text-pc-muted sm:text-lg">
+      <p className="mt-2 text-sm text-pc-muted sm:text-base">
         {visibleCount || totalSubServiceCount} services available. Tap one to see
         details.
       </p>
 
-      <div className="relative mt-6">
+      <div className="relative mt-4 sm:mt-6">
         <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-pc-muted" />
         <input
           type="search"

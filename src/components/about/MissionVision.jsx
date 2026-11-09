@@ -14,7 +14,7 @@ export default function MissionVision() {
       </div>
 
       {/* Content */}
-      <div className="relative mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-10">
+      <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-7 lg:px-12 lg:py-8">
         <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-white sm:text-xs">
           Mission &amp; Vision
         </p>

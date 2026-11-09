@@ -507,3 +507,21 @@ export function getRelatedSubServices(id, limit = 4) {
 }
 
 export const totalSubServiceCount = allSubServices.length
+
+/** Filter catalog items by services flow space id (residential/commercial/…). */
+export function matchesServiceSpace(item, space) {
+  if (!space) return true
+  if (space === 'residential') return item.sectors.includes('Residential')
+  if (space === 'commercial') return item.sectors.includes('Commercial')
+  if (space === 'industrial') return item.sectors.includes('Industrial')
+  // government — offices / public buildings (commercial + industrial tagged)
+  return (
+    item.sectors.includes('Commercial') ||
+    item.sectors.includes('Industrial') ||
+    item.sectors.includes('Offices')
+  )
+}
+
+export function countServicesForSpace(space) {
+  return allSubServices.filter((item) => matchesServiceSpace(item, space)).length
+}

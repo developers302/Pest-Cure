@@ -5,7 +5,7 @@ import ScrollReveal from './ScrollReveal'
 export default function Process() {
   return (
     <section id="process" className="bg-pc-sage">
-      <div className="mx-auto max-w-7xl px-4 pt-6 pb-12 sm:px-6 sm:pt-8 lg:px-8 lg:pt-10 lg:pb-10">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <div>
           <p className="pc-eyebrow text-base sm:text-lg">
             Our Process

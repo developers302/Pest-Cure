@@ -23,7 +23,7 @@ export default function SpacePage() {
           />
           <div className="absolute inset-0 bg-pc-forest-deep/72" />
         </div>
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <ScrollReveal>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-pc-green">
               {space.name}
@@ -38,7 +38,7 @@ export default function SpacePage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-5 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <section className="mx-auto grid max-w-7xl gap-4 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-2 lg:px-8">
         <ScrollReveal direction="left">
           <article className="h-full rounded-3xl border border-black/5 bg-white p-6 sm:p-8">
             <p className="text-xs font-bold uppercase tracking-wide text-pc-green">
@@ -68,7 +68,7 @@ export default function SpacePage() {
       </section>
 
       {space.services?.length ? (
-        <section className="bg-white py-10">
+        <section className="bg-white py-6 sm:py-8">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <ScrollReveal>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-pc-green">
@@ -108,7 +108,7 @@ export default function SpacePage() {
       ) : null}
 
       {category ? (
-        <section className="bg-[#F7F9F7] py-10">
+        <section className="bg-[#F7F9F7] py-6 sm:py-8">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <ScrollReveal>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-pc-green">

@@ -10,7 +10,7 @@ export default function CertificatesPage() {
   return (
     <>
       <section className="relative bg-pc-forest-deep text-white">
-        <div className="relative mx-auto max-w-4xl px-4 py-10 text-center sm:px-6 sm:py-8 lg:px-8">
+        <div className="relative mx-auto max-w-4xl px-4 py-8 text-center sm:px-6 sm:py-9 lg:px-8">
           <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-pc-green">
             Certifications
           </p>
@@ -26,7 +26,7 @@ export default function CertificatesPage() {
         </div>
       </section>
 
-      <section className="bg-[#F7F9F7] py-8 sm:py-10">
+      <section className="bg-[#F7F9F7] py-6 sm:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {certificates.map((item, index) => (

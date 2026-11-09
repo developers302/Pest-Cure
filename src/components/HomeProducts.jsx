@@ -17,7 +17,7 @@ export default function HomeProducts() {
 
   return (
     <section className="bg-[#F7F9F7]">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="pc-eyebrow">Our Products</p>

@@ -52,16 +52,16 @@ export default function FaqsPage() {
   return (
     <div className="bg-[#F7F9F7]">
       <section className="bg-pc-forest-deep text-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-8 text-center sm:px-6 sm:py-10 lg:px-8">
           <p className="pc-eyebrow-light">Help</p>
-          <h1 className="pc-heading-light mt-2">FAQs</h1>
+          <h1 className="pc-heading-light mt-2 text-[28px] sm:text-[40px] lg:text-[52px]">FAQs</h1>
           <p className="mx-auto mt-3 max-w-2xl text-white/85">
             Answers about delivery, products and how Pestcure works.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pc-muted" />
           <input

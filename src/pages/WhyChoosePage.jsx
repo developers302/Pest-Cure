@@ -40,7 +40,7 @@ export default function WhyChoosePage() {
             <circle cx="300" cy="300" r="180" stroke="#00AD3A" strokeWidth="1.5" />
           </svg>
         </div>
-        <div className="relative mx-auto max-w-4xl px-4 py-10 text-center sm:px-6 sm:py-8 lg:px-8">
+        <div className="relative mx-auto max-w-4xl px-4 py-8 text-center sm:px-6 sm:py-9 lg:px-8">
           <p className="pc-eyebrow">Why Choose Pestcure</p>
           <div className="mx-auto mt-6 flex h-24 w-24 items-center justify-center rounded-2xl border border-white/20 bg-white p-3 shadow-lg sm:h-28 sm:w-28">
             {item.logo ? (
@@ -60,7 +60,7 @@ export default function WhyChoosePage() {
         </div>
       </section>
 
-      <section className="bg-pc-mint-alt py-9 sm:py-10">
+      <section className="bg-pc-mint-alt py-6 sm:py-8">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-black/5 bg-white p-6 shadow-sm sm:p-10">
             <h2 className="text-xl font-extrabold text-pc-forest-text sm:text-2xl">

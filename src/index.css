@@ -66,19 +66,23 @@ img {
   }
 
   .pc-heading {
-    @apply mt-3 text-[36px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-pc-green sm:text-[48px] lg:text-[56px];
+    @apply mt-2 text-[28px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-pc-green sm:mt-3 sm:text-[40px] lg:text-[52px];
   }
 
   .pc-heading-dark {
-    @apply mt-3 text-[36px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-pc-forest-text sm:text-[48px] lg:text-[56px];
+    @apply mt-2 text-[28px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-pc-forest-text sm:mt-3 sm:text-[40px] lg:text-[52px];
   }
 
   .pc-heading-light {
-    @apply mt-3 text-[36px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-white sm:text-[48px] lg:text-[56px];
+    @apply mt-2 text-[28px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-white sm:mt-3 sm:text-[40px] lg:text-[52px];
   }
 
   .pc-sub {
-    @apply mt-3 max-w-5xl text-[15px] leading-relaxed text-pretty text-pc-muted;
+    @apply mt-2 max-w-5xl text-[14px] leading-relaxed text-pretty text-pc-muted sm:mt-3 sm:text-[15px];
+  }
+
+  .pc-section {
+    @apply py-6 sm:py-7 lg:py-8;
   }
 }
 

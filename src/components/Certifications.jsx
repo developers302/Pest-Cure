@@ -7,7 +7,7 @@ export default function Certifications() {
 
   return (
     <section id="certifications" className="bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <div className="text-left">
           <p className="pc-eyebrow">Certifications</p>
           <h2 className="pc-heading lg:whitespace-nowrap">

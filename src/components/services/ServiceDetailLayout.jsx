@@ -52,26 +52,26 @@ export default function ServiceDetailLayout({
           </svg>
         </div>
 
-        <div className="relative mx-auto max-w-4xl px-4 pb-14 pt-14 text-center sm:px-6 sm:pb-10 sm:pt-10 lg:px-8">
-          <h1 className="text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[48px] lg:text-[56px]">
+        <div className="relative mx-auto max-w-4xl px-4 pb-10 pt-8 text-center sm:px-6 sm:pb-9 sm:pt-10 lg:px-8">
+          <h1 className="text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[40px] lg:text-[52px]">
             Find The Right Pest Solution
           </h1>
 
-          <p className="mt-3 text-base leading-relaxed text-white/85 sm:text-lg">
+          <p className="mt-2 text-sm leading-relaxed text-white/85 sm:mt-3 sm:text-base lg:text-lg">
             From your home or business, find the right solution for your space.
           </p>
         </div>
       </section>
 
       {/* Sits on the green / light section line — never clipped */}
-      <div className="relative z-30 -mt-7 flex justify-center px-4 sm:-mt-8 sm:px-6 lg:px-8">
+      <div className="relative z-30 -mt-6 flex justify-center px-4 sm:-mt-7 sm:px-6 lg:px-8">
         <div className="w-full max-w-xl">
           <StepIndicator current={3} />
         </div>
       </div>
 
       {/* SERVICE DETAILS */}
-      <section className="relative z-0 bg-pc-mint-alt pb-10 pt-10 sm:pb-12 sm:pt-12">
+      <section className="relative z-0 bg-pc-mint-alt pb-8 pt-6 sm:pb-10 sm:pt-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
           {/* BACK LINK */}

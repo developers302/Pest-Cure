@@ -1,19 +1,20 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import ContactCTA from '../components/ContactCTA'
 import StepIndicator from '../components/services/StepIndicator'
 import SpaceStep from '../components/services/SpaceStep'
 import TypeStep from '../components/services/TypeStep'
 import ServicesStep from '../components/services/ServicesStep'
-import { spaceBanners } from '../data/services'
+
+const SERVICE_VIDEO = '/Service-video-banner.mp4'
 
 export default function ServicesPage() {
   const location = useLocation()
+  const videoRef = useRef(null)
   const [step, setStep] = useState(1)
   const [space, setSpace] = useState(null)
   const [spaceType, setSpaceType] = useState(null)
 
-  // Always start at Space step when opening /services
   useEffect(() => {
     if (location.pathname === '/services') {
       setStep(1)
@@ -22,73 +23,65 @@ export default function ServicesPage() {
     }
   }, [location.key, location.pathname])
 
-  const banner = space ? spaceBanners[space] : null
+  // Muted autoplay — works on mobile Safari / Chrome
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = true
+    video.defaultMuted = true
+    video.setAttribute('muted', '')
+    video.setAttribute('playsinline', '')
+    const play = () => {
+      const p = video.play()
+      if (p?.catch) p.catch(() => {})
+    }
+    play()
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') play()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('touchstart', play, { once: true, passive: true })
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('touchstart', play)
+    }
+  }, [])
 
   return (
     <>
-      <section className="relative z-20 bg-pc-forest-deep text-white">
-        {banner ? (
-          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-            <img
-              src={banner}
-              alt=""
-              className="h-full w-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-pc-forest-deep/55" />
-          </div>
-        ) : (
-          <div
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-            aria-hidden
-          >
-            <svg
-              className="absolute -right-20 -top-24 h-[420px] w-[420px] opacity-20"
-              viewBox="0 0 600 600"
-              fill="none"
-            >
-              <circle
-                cx="300"
-                cy="300"
-                r="260"
-                stroke="#00AD3A"
-                strokeWidth="1.5"
-              />
-              <circle
-                cx="300"
-                cy="300"
-                r="190"
-                stroke="#00AD3A"
-                strokeWidth="1.5"
-              />
-              <circle
-                cx="300"
-                cy="300"
-                r="120"
-                stroke="#00AD3A"
-                strokeWidth="1.5"
-              />
-            </svg>
-          </div>
-        )}
+      <section className="relative z-20 isolate min-h-[240px] overflow-hidden bg-pc-forest-deep text-white sm:min-h-[300px] lg:min-h-[360px]">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+          <video
+            ref={videoRef}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            src={SERVICE_VIDEO}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+          />
+          <div className="absolute inset-0 bg-pc-forest-deep/50" />
+        </div>
 
-        <div className="relative mx-auto max-w-4xl px-4 pb-14 pt-10 text-center sm:px-6 sm:pb-10 sm:pt-12 lg:px-8">
-          <h1 className="text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[48px] lg:text-[56px]">
+        <div className="relative mx-auto flex min-h-[240px] max-w-4xl flex-col items-center justify-center px-4 py-14 text-center sm:min-h-[300px] sm:px-6 sm:py-16 lg:min-h-[360px] lg:px-8 lg:py-20">
+          <h1 className="text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[40px] lg:text-[52px]">
             Find The Right Pest Solution
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-white/85 sm:text-lg">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/90 sm:mt-3 sm:text-base lg:text-lg">
             Three quick steps to the service that fits your space.
           </p>
         </div>
       </section>
 
-      {/* Sits on the green / light section line — never clipped */}
-      <div className="relative z-30 -mt-7 flex justify-center px-4 sm:-mt-8 sm:px-6 lg:px-8">
+      <div className="relative z-30 -mt-6 flex justify-center px-4 sm:-mt-7 sm:px-6 lg:px-8">
         <div className="w-full max-w-xl">
           <StepIndicator current={step} />
         </div>
       </div>
 
-      <section className="relative z-0 bg-[#F7F9F7] pt-10 pb-10 sm:pt-12 sm:pb-12">
+      <section className="relative z-0 bg-[#F7F9F7] pb-8 pt-5 sm:pb-10 sm:pt-7">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {step === 1 && (
             <SpaceStep

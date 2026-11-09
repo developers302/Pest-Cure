@@ -1,15 +1,30 @@
-
+import { useEffect, useRef } from 'react'
 import { aboutStats } from '../../data/content'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export default function AboutHero() {
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = true
+    video.defaultMuted = true
+    const play = () => {
+      const p = video.play()
+      if (p?.catch) p.catch(() => {})
+    }
+    play()
+  }, [])
+
   return (
     <section className="relative isolate overflow-hidden bg-[#F4F8F4]">
       {/* Video Banner */}
       <div className="relative isolate overflow-hidden bg-pc-forest-deep text-white">
         <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
           <video
+            ref={videoRef}
             className="h-full w-full object-cover object-center"
             src="/aboutus-banner.mp4"
             autoPlay
@@ -17,6 +32,7 @@ export default function AboutHero() {
             loop
             playsInline
             preload="auto"
+            disablePictureInPicture
             aria-hidden="true"
           />
         </div>
@@ -52,32 +68,32 @@ export default function AboutHero() {
         </div>
 
         {/* Hero Content */}
-        <div className="relative mx-auto flex h-[420px] max-w-7xl items-center px-5 sm:h-[440px] sm:px-8 lg:h-[520px] lg:px-8">
-          <div className="max-w-2xl py-10">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 backdrop-blur-sm">
+        <div className="relative mx-auto flex min-h-[320px] max-w-7xl items-center px-4 py-8 sm:min-h-[400px] sm:px-8 sm:py-12 lg:min-h-[480px] lg:px-8 lg:py-14">
+          <div className="max-w-2xl">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 backdrop-blur-sm sm:mb-5 sm:px-4 sm:py-2">
               <span className="h-2 w-2 rounded-full bg-[#00AD3A] shadow-[0_0_10px_#00AD3A]" />
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white sm:text-sm">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:text-sm">
                 Trusted Pest Control Since 2001
               </span>
             </div>
 
-            <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Protecting Your Spaces.
-              <span className="mt-2 block text-[#36D66C]">
+              <span className="mt-1 block text-[#36D66C] sm:mt-2">
                 Preserving Your Peace.
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-sm leading-7 text-white/90 sm:text-base sm:leading-8 lg:text-lg">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-white/90 sm:mt-5 sm:text-base sm:leading-8 lg:text-lg">
               For over two decades, Pestcure has been delivering reliable,
               professional and eco-friendly pest management solutions.
               Creating healthier and safer spaces for homes and businesses.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-3 rounded-full bg-pc-green px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-950/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#008F30] sm:px-7 sm:text-base"
+                className="group inline-flex items-center gap-2 rounded-full bg-pc-green px-5 py-3 text-sm font-bold text-white shadow-lg shadow-green-950/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#008F30] sm:gap-3 sm:px-7 sm:py-3.5 sm:text-base"
               >
                 Get In Touch
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -85,13 +101,13 @@ export default function AboutHero() {
 
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-pc-forest-deep sm:text-base"
+                className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-pc-forest-deep sm:px-6 sm:py-3.5 sm:text-base"
               >
                 Explore Our Services
               </Link>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-white/80 sm:text-sm">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-white/80 sm:mt-8 sm:gap-x-6 sm:text-sm">
               <span>✓ Eco-Friendly Solutions</span>
               <span>✓ Professional Expertise</span>
               <span>✓ Trusted Since 2001</span>

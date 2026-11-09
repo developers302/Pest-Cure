@@ -5,7 +5,7 @@ import ScrollReveal from './ScrollReveal'
 export default function Spaces() {
   return (
     <section className="bg-pc-mint">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-9">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <div className="text-left">
           <p className="pc-eyebrow">Made For Your Environment</p>
           <h2 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] text-[#303030] sm:text-[52px] lg:whitespace-nowrap lg:text-[64px]">

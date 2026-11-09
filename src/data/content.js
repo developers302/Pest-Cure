@@ -587,17 +587,12 @@ export const clientLogos = [
 ]
 
 export const galleryImages = [
-  '/home/treatment-professional.png',
-  '/home/hero.png',
-  '/home/anti-termite-treatment.png',
-  '/home/eco-friendly-pest-control.png',
-  '/home/invisible-grill.png',
-  '/home/rat-management.png',
-  '/home/our-team.png',
-  '/home/food-service.png',
-  '/home/hospitality.png',
-  '/home/health-care.png',
-  '/home/office-property-management.png',
+  '/gallary/gallery1.jpeg',
+  '/gallary/gallery2.jpeg',
+  '/gallary/gallery3.jpeg',
+  '/gallary/gallery4.jpeg',
+  '/gallary/gallery5.jpeg',
+  '/gallary/gallery6.jpeg',
 ]
 
 export const dummy = {

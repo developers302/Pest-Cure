@@ -44,16 +44,16 @@ export default function ReviewsPage() {
   return (
     <div className="bg-[#F7F9F7]">
       <section className="bg-pc-forest-deep text-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-8 text-center sm:px-6 sm:py-10 lg:px-8">
           <p className="pc-eyebrow-light">Testimonials</p>
-          <h1 className="pc-heading-light mt-2">Customer Reviews</h1>
+          <h1 className="pc-heading-light mt-2 text-[28px] sm:text-[40px] lg:text-[52px]">Customer Reviews</h1>
           <p className="mx-auto mt-3 max-w-2xl text-white/85">
             Real feedback from homes and businesses who trust Pestcure.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full max-w-md">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pc-muted" />

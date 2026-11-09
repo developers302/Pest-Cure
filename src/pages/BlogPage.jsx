@@ -54,8 +54,8 @@ export default function BlogPage() {
           <div className="absolute inset-0 bg-pc-forest-deep/75" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-24 text-center sm:px-6 sm:py-32 lg:px-8">
-          <h1 className="text-[32px] font-extrabold leading-[120%] tracking-[-0.03em] text-white sm:text-[48px] lg:text-[56px]">
+        <div className="relative mx-auto max-w-7xl px-4 py-12 text-center sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <h1 className="text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] text-white sm:text-[40px] lg:text-[52px]">
             What&apos;s Really Living{' '}
             <span className="text-pc-green">Behind</span> Your Walls.
           </h1>
@@ -68,7 +68,7 @@ export default function BlogPage() {
 
       {/* Categories */}
       <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
           <p className="pc-eyebrow text-center">What We Cover</p>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -97,7 +97,7 @@ export default function BlogPage() {
       </section>
 
       {/* Posts */}
-      <section className="bg-pc-mint-alt pb-10 sm:pb-12">
+      <section className="bg-pc-mint-alt pb-6 sm:pb-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {featured ? (
             <ScrollReveal>
