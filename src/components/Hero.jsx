@@ -1,11 +1,12 @@
+
 import { useState } from 'react'
 import { ChevronDown, Shield } from 'lucide-react'
 import { dummy } from '../data/content'
 import { allSubServices } from '../data/subServices'
-
-const services = allSubServices.map((item) => item.title)
 import { api } from '../lib/api'
 import { digitsOnly, isValidName, isValidPhone } from '../lib/validation'
+
+const services = allSubServices.map((item) => item.title)
 
 export default function Hero() {
   const [name, setName] = useState('')
@@ -16,20 +17,25 @@ export default function Hero() {
 
   const onSubmit = async (e) => {
     e.preventDefault()
+
     if (!isValidName(name)) {
       setMsg('Enter a valid name')
       return
     }
+
     if (!isValidPhone(contact)) {
       setMsg('Enter a 10-digit phone number')
       return
     }
+
     if (!service) {
       setMsg('Select a service')
       return
     }
+
     setBusy(true)
     setMsg('')
+
     try {
       await api('/submissions', {
         method: 'POST',
@@ -42,6 +48,7 @@ export default function Hero() {
           meta: { service },
         }),
       })
+
       setName('')
       setContact('')
       setService('')
@@ -94,12 +101,14 @@ export default function Hero() {
           <option value="" disabled>
             Select Service
           </option>
+
           {services.map((s) => (
             <option key={s} value={s}>
               {s}
             </option>
           ))}
         </select>
+
         <ChevronDown
           className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-pc-muted"
           aria-hidden
@@ -123,59 +132,47 @@ export default function Hero() {
       id="home"
       className="relative isolate w-full overflow-hidden bg-pc-forest-deep"
     >
-      {/* =====================================================
-          HERO BACKGROUND
-          ===================================================== */}
+      {/* HERO BACKGROUND */}
 
-      <div
-        className="
-          absolute
-          inset-0
-          -z-10
-          overflow-hidden
-          bg-pc-forest-deep
-        "
-      >
-        {/* ================= MOBILE ================= */}
+      <div className="absolute inset-0 -z-10 overflow-hidden bg-pc-forest-deep">
+
+        {/* MOBILE BACKGROUND */}
+
         <img
           src={dummy.hero}
           alt="Pest Cure technician at work"
           className="
+            absolute
+            inset-0
             block
             h-full
             w-full
-            object-contain
-            object-top
-
+            object-cover
+            object-center
             sm:hidden
           "
         />
 
-        {/* ================= DESKTOP ================= */}
+        {/* DESKTOP BACKGROUND */}
+
         <img
           src={dummy.hero}
           alt=""
           aria-hidden="true"
           className="
             hidden
-
             sm:absolute
-            sm:left-1/2
-            sm:top-0
+            sm:inset-0
             sm:block
-
             sm:h-full
-            sm:w-screen
-            sm:max-w-none
-
-            sm:-translate-x-1/2
-
+            sm:w-full
             sm:object-cover
             sm:object-center
           "
         />
 
-        {/* Overlay */}
+        {/* OVERLAY */}
+
         <div
           className="
             absolute
@@ -188,9 +185,7 @@ export default function Hero() {
         />
       </div>
 
-      {/* =====================================================
-          HERO CONTENT
-          ===================================================== */}
+      {/* HERO CONTENT */}
 
       <div
         className="
@@ -201,7 +196,7 @@ export default function Hero() {
           items-center
           px-4
           pb-8
-          pt-14
+          pt-6
           text-center
 
           sm:min-h-[78vh]
@@ -213,17 +208,23 @@ export default function Hero() {
           lg:px-8
         "
       >
-        {/* Badge */}
+
+        {/* BADGE */}
+
         <div
           className="
             mb-5
             inline-flex
+            max-w-full
+            flex-wrap
             items-center
+            justify-center
             gap-2
             rounded-full
             bg-pc-green/55
-            px-4
+            px-3
             py-1.5
+            text-center
             text-sm
             font-medium
             text-white
@@ -231,26 +232,28 @@ export default function Hero() {
             backdrop-blur-sm
 
             sm:mb-6
+            sm:px-4
           "
         >
-          <Shield
-            className="h-4 w-4 fill-white text-white"
-          />
+          <Shield className="h-4 w-4 fill-white text-white" />
 
-<span className="text-xl font-semibold">
-  60,000+ HAPPY CUSTOMERS · Since 2001
-</span>
+          <span className="text-sm font-semibold leading-snug sm:text-xl">
+            60,000+ HAPPY CUSTOMERS · Since 2001
+          </span>
         </div>
 
-        {/* Heading */}
+        {/* HEADING */}
+
         <h1
           className="
+            mt-6
             max-w-6xl
             text-3xl
             font-extrabold
             leading-tight
             tracking-tight
 
+            sm:mt-0
             sm:text-6xl
             sm:leading-tight
 
@@ -275,7 +278,8 @@ export default function Hero() {
           </span>
         </h1>
 
-        {/* Subtitle */}
+        {/* SUBTITLE */}
+
         <p
           className="
             mt-4
@@ -289,9 +293,7 @@ export default function Hero() {
           SAFE, ECO-FRIENDLY PEST CONTROL, PAN INDIA.
         </p>
 
-        {/* =====================================================
-            MOBILE FORM
-            ===================================================== */}
+        {/* MOBILE FORM */}
 
         <div className="mt-7 w-full sm:hidden">
           <form
@@ -309,6 +311,7 @@ export default function Hero() {
           >
             {formFields(false)}
           </form>
+
           {msg ? (
             <p className="mt-2 text-center text-xs font-semibold text-white">
               {msg}
@@ -330,9 +333,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* =====================================================
-          DESKTOP FORM
-          ===================================================== */}
+      {/* DESKTOP FORM */}
 
       <div
         className="
@@ -372,6 +373,7 @@ export default function Hero() {
           >
             {formFields(true)}
           </form>
+
           {msg ? (
             <p className="mt-2 text-center text-sm font-semibold text-white">
               {msg}

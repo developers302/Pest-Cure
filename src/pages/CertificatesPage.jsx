@@ -15,8 +15,8 @@ export default function CertificatesPage() {
             Certifications
           </p>
 
-          <h1 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:whitespace-nowrap lg:text-[56px]">
-            Standards That Stand Behind Our Service.
+          <h1 className="mt-3 text-balance text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[40px] lg:text-[48px]">
+            Accreditations That Reflect Our Professional Standards.
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-base text-white/85 sm:text-lg">

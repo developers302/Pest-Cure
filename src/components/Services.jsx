@@ -10,13 +10,13 @@ export default function Services() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 flex-1">
             <p className="pc-eyebrow">Our Services</p>
-            <h2 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[48px] lg:text-[56px]">
-              <span className="block text-pc-forest-text">Small Pests.</span>
-              <span className="block whitespace-nowrap text-pc-green">
-                Big Peace Of Mind.
+            <h2 className="mt-3 max-w-4xl text-balance text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[40px] lg:text-[48px]">
+              <span className="block text-pc-forest-text">Protecting Your Space.</span>
+              <span className="block text-pc-green">
+                Preserving Your Peace.
               </span>
             </h2>
-            <p className="mt-3 text-pc-muted lg:whitespace-nowrap">
+            <p className="mt-3 max-w-xl text-pc-muted">
               From everyday prevention to a specific pest problem, find the
               right care for your space.
             </p>

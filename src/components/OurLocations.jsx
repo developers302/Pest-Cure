@@ -13,12 +13,12 @@ const markers = [
 
 function AnimatedGlobe() {
   return (
-    <div className="relative mx-auto flex aspect-square w-full max-w-[430px] items-center justify-center">
+    <div className="relative mx-auto flex aspect-square w-full max-w-[560px] items-center justify-center">
       <div className="absolute inset-[10%] rounded-full bg-[#00AD3A]/10 blur-3xl" />
       <div className="absolute inset-[4%] animate-[spin_35s_linear_infinite] rounded-full border border-[#00AD3A]/20" />
       <div className="absolute inset-[9%] animate-[spin_45s_linear_infinite_reverse] rounded-full border border-dashed border-[#00AD3A]/30" />
 
-      <div className="relative aspect-square w-[78%] overflow-hidden rounded-full border border-[#00AD3A]/30 bg-gradient-to-br from-[#06361D] via-[#087D3C] to-[#00AD3A] shadow-[0_0_65px_rgba(0,173,58,0.25)]">
+      <div className="relative aspect-square w-[92%] overflow-hidden rounded-full border border-[#00AD3A]/30 bg-gradient-to-br from-[#06361D] via-[#087D3C] to-[#00AD3A] shadow-[0_0_65px_rgba(0,173,58,0.25)]">
         <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_25%,rgba(255,255,255,0.25),transparent_48%)]" />
 
         <div className="absolute inset-0 animate-[spin_60s_linear_infinite]">
@@ -88,26 +88,28 @@ export default function OurLocations() {
   return (
     <section className="overflow-hidden bg-[#F8F9F5] text-[#06361D]">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.6fr] lg:gap-12">
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-10">
 
           {/* LEFT SIDE - ANIMATED GLOBE */}
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#00AD3A]/20 bg-[#00AD3A]/10 px-4 py-2 text-xs font-bold tracking-widest text-[#087D3C]">
-              <Globe2 className="h-4 w-4" />
-              OUR PRESENCE
-            </span>
-
-            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#06361D] sm:text-4xl">
+            <h2 className="text-3xl font-extrabold leading-tight text-[#06361D] sm:text-4xl">
               Find Us
               <span className="block text-[#00AD3A]">Across India.</span>
             </h2>
 
-            <p className="mt-4 max-w-sm text-sm leading-7 text-gray-600">
+            <p className="mt-2 max-w-sm text-sm leading-6 text-gray-600">
               Wherever you are, our team is ready to help you create a
               safer, cleaner and pest-free environment.
             </p>
 
-            <AnimatedGlobe />
+            <span className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#00AD3A]/20 bg-[#00AD3A]/10 px-4 py-2 text-xs font-bold tracking-widest text-[#087D3C]">
+              <Globe2 className="h-4 w-4" />
+              OUR PRESENCE
+            </span>
+
+            <div className="mt-1 w-full">
+              <AnimatedGlobe />
+            </div>
 
             <div className="mt-2 flex items-center gap-2 text-xs font-semibold text-[#087D3C]">
               <MapPin className="h-4 w-4" />

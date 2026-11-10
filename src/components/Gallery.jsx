@@ -10,8 +10,8 @@ export default function Gallery() {
         <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="pc-eyebrow">Our Gallery</p>
-            <h2 className="pc-heading">
-              Professional Care, In Action.
+            <h2 className="pc-heading max-w-5xl text-balance">
+              A Closer Look at Our Commitment in Action.
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-pc-muted sm:text-base">
               A look at the work that goes into cleaner, healthier spaces.

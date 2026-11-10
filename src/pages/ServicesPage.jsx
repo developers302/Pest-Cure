@@ -49,7 +49,7 @@ export default function ServicesPage() {
 
   return (
     <>
-      <section className="relative z-20 isolate min-h-[240px] overflow-hidden bg-pc-forest-deep text-white sm:min-h-[300px] lg:min-h-[360px]">
+      <section className="relative z-20 isolate min-h-[240px] overflow-hidden bg-pc-forest-deep text-white sm:min-h-[300px] lg:min-h-[560px] xl:min-h-[640px]">
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
           <video
             ref={videoRef}
@@ -65,7 +65,7 @@ export default function ServicesPage() {
           <div className="absolute inset-0 bg-pc-forest-deep/50" />
         </div>
 
-        <div className="relative mx-auto flex min-h-[240px] max-w-4xl flex-col items-center justify-center px-4 py-14 text-center sm:min-h-[300px] sm:px-6 sm:py-16 lg:min-h-[360px] lg:px-8 lg:py-20">
+        <div className="relative mx-auto flex min-h-[240px] max-w-4xl flex-col items-center justify-center px-4 py-14 text-center sm:min-h-[300px] sm:px-6 sm:py-16 lg:min-h-[560px] lg:px-8 lg:py-20 xl:min-h-[640px]">
           <h1 className="text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[40px] lg:text-[52px]">
             Find The Right Pest Solution
           </h1>

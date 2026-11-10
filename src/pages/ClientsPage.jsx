@@ -19,7 +19,7 @@ export default function ClientsPage() {
             Our Clients
           </p>
           <h1 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
-            Care For The Places People Count On.
+            We Safeguard the Spaces Our Partners Count On.
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-white/85 sm:text-lg">
             Trusted across industries — from banking and healthcare to hospitality

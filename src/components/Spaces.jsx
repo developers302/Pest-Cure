@@ -8,8 +8,8 @@ export default function Spaces() {
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <div className="text-left">
           <p className="pc-eyebrow">Made For Your Environment</p>
-          <h2 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] text-[#303030] sm:text-[52px] lg:whitespace-nowrap lg:text-[64px]">
-            Different Spaces. The Same Care.
+          <h2 className="mt-3 max-w-5xl text-balance text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] text-[#303030] sm:text-[40px] lg:text-[48px]">
+            Different Spaces. Different Pest Challenges. Tailored Solutions.
           </h2>
           <p className="mt-3 max-w-2xl text-pc-muted">
             Solutions for every space — Tailored to the way you live and work.
