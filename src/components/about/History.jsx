@@ -270,7 +270,7 @@ export default function History() {
               </div>
 
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-                25 years of growth
+                26 years of growth
               </h2>
 
               <p className="mt-2 text-base text-white/65">

@@ -94,7 +94,7 @@ export default function OurLocations() {
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
             <h2 className="text-3xl font-extrabold leading-tight text-[#06361D] sm:text-4xl">
               Find Us
-              <span className="block text-[#00AD3A]">Across India.</span>
+              <span className="block text-[#00AD3A]">Across Different Location In Pan India.</span>
             </h2>
 
             <p className="mt-2 max-w-sm text-sm leading-6 text-gray-600">
