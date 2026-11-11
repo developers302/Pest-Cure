@@ -460,8 +460,8 @@ export const whyChoose = [
     slug: '25-years-experience',
     label: '25 Years Experience',
     icon: 'award',
-    logo: '/why-choose-logo/Group%201000001772.png',
-    title: '25 Years Of Trusted Pest Care',
+    logo: '/why-choose-logo/Group%201000001772.jpeg',
+    title: '26 Years Of Trusted Pest Care',
     intro:
       'Since 2001, Pestcure has protected homes and businesses across Delhi NCR and Pan India — with care that puts people and spaces\u00A0first.',
     points: [
