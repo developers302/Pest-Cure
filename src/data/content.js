@@ -208,7 +208,7 @@ export const features = [
     icon: 'users',
   },
   {
-    title: 'A commitment that transcends treatment',
+    title: 'A Commitment that Transcends Treatment',
     desc: 'Regular check-ups and ongoing service support.',
     icon: 'clipboard',
   },

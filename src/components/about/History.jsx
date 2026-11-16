@@ -5,7 +5,7 @@ import { MapPin, Sparkles } from 'lucide-react'
 const milestones = [
   {
     year: '2001',
-    title: 'The beginning',
+    title: 'The Beginning',
     text: 'Founded as Sapra Pest Control Services in a 50 sq ft room with 3 people and a dream.',
   },
   {
@@ -15,12 +15,12 @@ const milestones = [
   },
   {
     year: '2011',
-    title: 'Industry recognition',
+    title: 'Industry Recognition',
     text: 'Registered with IPCA, raising our responsibility to the entire trade.',
   },
   {
     year: '2014',
-    title: 'What challenged us, ultimately shaped us.',
+    title: 'What Challenged Us, Ultimately Shaped Us.',
     text: 'A journey that tested our strength, shaped our perspective and strengthened our resolve.',
   },
   {
@@ -30,7 +30,7 @@ const milestones = [
   },
   {
     year: '2016',
-    title: 'North India expansion',
+    title: 'North India Expansion',
     text: 'From Delhi NCR, Pestcure is now available in 5 more states in North India.',
   },
   {
@@ -40,17 +40,17 @@ const milestones = [
   },
   {
     year: '2022–24',
-    title: 'National trust',
+    title: 'National Trust',
     text: 'Trusted by INS (Navy), Indian Courts, AIIMS and Airport Authorities; crossed 50,000+ sites across India.',
   },
   {
     year: '2025',
-    title: 'Global standards & clients',
+    title: 'Global Standards & Clients',
     text: 'Introduced international treatment standards and a structured B2B ecosystem. Partnered as a consultant for the first international pest control project in Mauritius.',
   },
   {
     year: '2026–30',
-    title: 'The vision ahead...',
+    title: 'The Vision Ahead...',
     text: 'Becoming a 200-strong, fully tech-driven company, with 3 new service offices by 2030.',
   },
 ]
