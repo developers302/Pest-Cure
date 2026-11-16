@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { getSpaceLabel, getTypesForSpace } from '../../data/services'
 import { countServicesForSpace } from '../../data/subServices'
 import ServiceIcon from './ServiceIcons'
@@ -73,8 +73,8 @@ export default function TypeStep({ space, onBack, onSelect }) {
                   {type.title}
                 </h3>
 
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition group-hover:bg-pc-green sm:h-9 sm:w-9">
-                  <ArrowRight className="h-4 w-4" />
+                <span className="inline-flex shrink-0 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#06361D] transition group-hover:bg-[#00AD3A] group-hover:text-white">
+                  Select
                 </span>
               </div>
             </div>

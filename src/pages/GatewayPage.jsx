@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight,
   Bug,
   CheckCircle2,
   LayoutGrid,
@@ -220,16 +219,9 @@ export default function GatewayPage() {
                   {card.desc}
                 </p>
 
-                {/* Continue Button */}
-                <div className="mt-3 flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wide text-white/60 transition group-hover:text-white">
-                    Continue
-                  </span>
-
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition group-hover:bg-pc-green">
-                    <ArrowRight className="h-4 w-4" />
-                  </span>
-                </div>
+                <span className="mt-4 inline-flex w-fit rounded-full bg-white px-4 py-2 text-xs font-bold text-[#06361D] transition group-hover:bg-[#00AD3A] group-hover:text-white">
+                  Select
+                </span>
               </Link>
             )
           })}

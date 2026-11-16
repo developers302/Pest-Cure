@@ -198,17 +198,17 @@ export const services = [
 
 export const features = [
   {
-    title: 'Thoughtful By Nature',
+    title: 'Care, Embedded in Every Detail',
     desc: 'Eco-friendly solutions, tailored to your needs.',
     icon: 'shield',
   },
   {
-    title: 'People You Can Trust',
+    title: 'A Team Defined by Integrity.',
     desc: 'Trained specialists and a customer-first approach.',
     icon: 'users',
   },
   {
-    title: 'Care Beyond Treatment',
+    title: 'A commitment that transcends treatment',
     desc: 'Regular check-ups and ongoing service support.',
     icon: 'clipboard',
   },

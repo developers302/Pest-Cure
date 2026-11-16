@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { ChevronDown, Shield } from 'lucide-react'
 import { dummy } from '../data/content'
 import { allSubServices } from '../data/subServices'
-import { api } from '../lib/api'
+import { saveEnquiry } from '../lib/enquiry'
 import { digitsOnly, isValidName, isValidPhone } from '../lib/validation'
 
 const services = allSubServices.map((item) => item.title)
@@ -37,16 +37,13 @@ export default function Hero() {
     setMsg('')
 
     try {
-      await api('/submissions', {
-        method: 'POST',
-        body: JSON.stringify({
-          type: 'hero',
-          source: 'Home hero',
-          name: name.trim(),
-          phone: contact,
-          message: `Service enquiry: ${service}`,
-          meta: { service },
-        }),
+      await saveEnquiry({
+        type: 'hero',
+        source: 'Home hero',
+        name: name.trim(),
+        phone: contact,
+        message: `Service enquiry: ${service}`,
+        meta: { service },
       })
 
       setName('')

@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react'
 import { spaceOptions } from '../../data/services'
 import { countServicesForSpace } from '../../data/subServices'
 import ScrollReveal from '../ScrollReveal'
@@ -58,9 +57,8 @@ export default function SpaceStep({ onSelect }) {
                     {space.desc}
                   </p>
 
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-bold text-pc-green">
-                    Choose {space.title}
-                    <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                  <span className="mt-auto inline-flex w-fit rounded-full bg-[#00AD3A] px-4 py-2 text-sm font-bold text-white transition group-hover:bg-[#06361D]">
+                    Select
                   </span>
                 </div>
               </button>

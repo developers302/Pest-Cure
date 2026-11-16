@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
 
 /** Fixed-size related/sub service cards — same width regardless of count. */
 export default function RelatedServiceCards({
@@ -27,14 +26,12 @@ export default function RelatedServiceCards({
                 className="h-full w-full object-cover opacity-90 transition duration-500 group-hover:scale-105"
               />
             </div>
-            <div className="mt-4 flex items-end justify-between gap-3">
-              <h4 className="text-xl font-extrabold leading-snug">
-                {item.title}
-              </h4>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20">
-                <ArrowRight className="h-4 w-4" />
-              </span>
-            </div>
+            <h4 className="mt-4 text-xl font-extrabold leading-snug">
+              {item.title}
+            </h4>
+            <span className="mt-4 inline-flex w-fit rounded-full bg-white px-4 py-2 text-xs font-bold text-[#06361D] transition group-hover:bg-[#00AD3A] group-hover:text-white">
+              Select
+            </span>
           </Link>
         ))}
       </div>

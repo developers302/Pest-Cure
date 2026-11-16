@@ -11,7 +11,7 @@ import { dummy, email, phones } from '../data/content'
 import { allSubServices } from '../data/subServices'
 
 const services = allSubServices.map((item) => item.title)
-import { api } from '../lib/api'
+import { saveEnquiry } from '../lib/enquiry'
 import {
   digitsOnly,
   isValidEmail,
@@ -105,22 +105,19 @@ export default function ContactPage() {
     setBusy(true)
     setSuccess('')
     try {
-      await api('/submissions', {
-        method: 'POST',
-        body: JSON.stringify({
-          type: `contact-${type}`,
-          source: 'Contact page',
-          name: form.name.trim(),
-          email: form.email.trim(),
-          phone: form.phone,
-          message: form.message.trim(),
-          meta: {
-            service: form.service,
-            role: form.role,
-            company: form.company,
-            location: form.location,
-          },
-        }),
+      await saveEnquiry({
+        type: `contact-${type}`,
+        source: 'Contact page',
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone,
+        message: form.message.trim(),
+        meta: {
+          service: form.service,
+          role: form.role,
+          company: form.company,
+          location: form.location,
+        },
       })
       setForm(emptyForm)
       setSuccess('Thank you! We will get back to you soon.')

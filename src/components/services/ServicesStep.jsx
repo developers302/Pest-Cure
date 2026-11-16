@@ -120,8 +120,8 @@ export default function ServicesStep({ space, spaceType, onBack }) {
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-pc-muted transition group-hover:text-white/85">
                       {service.desc}
                     </p>
-                    <span className="mt-4 inline-flex text-sm font-bold text-pc-green transition group-hover:text-white">
-                      View details →
+                    <span className="mt-4 inline-flex w-fit rounded-full bg-[#00AD3A] px-4 py-2 text-sm font-bold text-white transition group-hover:bg-white group-hover:text-[#06361D]">
+                      Select
                     </span>
                   </div>
                 </Link>

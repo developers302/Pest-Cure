@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { api } from '../../lib/api'
+import { saveEnquiry } from '../../lib/enquiry'
 import { digitsOnly, isValidName, isValidPhone } from '../../lib/validation'
 
 const fieldClass =
@@ -23,16 +23,13 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
     setBusy(true)
     setSuccess('')
     try {
-      await api('/submissions', {
-        method: 'POST',
-        body: JSON.stringify({
-          type: 'service-enquiry',
-          source: serviceTitle,
-          name: form.name.trim(),
-          phone: form.phone,
-          message: form.message.trim(),
-          meta: { service: serviceTitle },
-        }),
+      await saveEnquiry({
+        type: 'service-enquiry',
+        source: serviceTitle,
+        name: form.name.trim(),
+        phone: form.phone,
+        message: form.message.trim(),
+        meta: { service: serviceTitle },
       })
       setForm({ name: '', phone: '', message: '' })
       setSuccess('Enquiry sent. We will contact you soon.')

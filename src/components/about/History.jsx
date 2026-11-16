@@ -20,8 +20,8 @@ const milestones = [
   },
   {
     year: '2014',
-    title: 'Rising from the ashes',
-    text: 'After a tough phase, it never took a single day of service away.',
+    title: 'What challenged us, ultimately shaped us.',
+    text: 'A journey that tested our strength, shaped our perspective and strengthened our resolve.',
   },
   {
     year: '2016',
@@ -35,8 +35,8 @@ const milestones = [
   },
   {
     year: '2019–21',
-    title: 'Service to the nation',
-    text: 'Serviced Covid patients and government departments during the pandemic.',
+    title: 'Contribution to National Resilience.',
+    text: 'Supported COVID-19 patients and extended essential services to government departments during the pandemic.',
   },
   {
     year: '2022–24',

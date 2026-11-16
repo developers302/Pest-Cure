@@ -10,7 +10,7 @@ export default function ContactCTA() {
             Let&apos;s Make Room For Peace Of Mind
           </p>
           <h2 className="pc-heading-light">
-            A Pest-Free Space Starts With A Conversation.
+            A Pest-Free Space Starts With  A Conversation.
           </h2>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/80">
             Tell us about your home or business. Our team will guide you to a

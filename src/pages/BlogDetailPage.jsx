@@ -5,6 +5,8 @@ import ContactCTA from '../components/ContactCTA'
 import { getPostBySlug } from '../data/blog'
 import { phones } from '../data/content'
 import { api } from '../lib/api'
+import { saveEnquiry } from '../lib/enquiry'
+import { isValidEmail } from '../lib/validation'
 
 function toTitleCase(text = '') {
   return text.replace(/\b\w/g, (char) => char.toUpperCase())
@@ -14,6 +16,9 @@ export default function BlogDetailPage() {
   const { slug } = useParams()
   const [post, setPost] = useState(() => getPostBySlug(slug) || null)
   const [missing, setMissing] = useState(false)
+  const [newsletterEmail, setNewsletterEmail] = useState('')
+  const [newsletterBusy, setNewsletterBusy] = useState(false)
+  const [newsletterMsg, setNewsletterMsg] = useState('')
 
   useEffect(() => {
     let alive = true
@@ -178,21 +183,50 @@ export default function BlogDetailPage() {
                 </p>
 
                 <form
-                  onSubmit={(e) => e.preventDefault()}
+                  onSubmit={async (e) => {
+                    e.preventDefault()
+                    if (!isValidEmail(newsletterEmail)) {
+                      setNewsletterMsg('Enter a valid email')
+                      return
+                    }
+                    setNewsletterBusy(true)
+                    setNewsletterMsg('')
+                    try {
+                      await saveEnquiry({
+                        type: 'newsletter',
+                        source: 'Blog',
+                        name: 'Newsletter subscriber',
+                        email: newsletterEmail.trim(),
+                        message: 'Newsletter subscription',
+                      })
+                      setNewsletterEmail('')
+                      setNewsletterMsg('Subscribed. We will send the next field note to this email.')
+                    } catch (err) {
+                      setNewsletterMsg(err.message)
+                    } finally {
+                      setNewsletterBusy(false)
+                    }
+                  }}
                   className="mt-5 flex flex-col gap-2 sm:flex-row"
                 >
                   <input
                     type="email"
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder="Your Email"
                     className="flex-1 rounded-full border-0 px-5 py-3 text-sm text-pc-forest-text outline-none"
                   />
                   <button
                     type="submit"
-                    className="rounded-full bg-pc-green px-6 py-3 text-sm font-bold text-white transition hover:bg-pc-green-dark"
+                    disabled={newsletterBusy}
+                    className="rounded-full bg-pc-green px-6 py-3 text-sm font-bold text-white transition hover:bg-pc-green-dark disabled:opacity-60"
                   >
-                    Subscribe
+                    {newsletterBusy ? 'Sending…' : 'Subscribe'}
                   </button>
                 </form>
+                {newsletterMsg ? (
+                  <p className="mt-3 text-sm font-semibold text-white">{newsletterMsg}</p>
+                ) : null}
               </div>
             </div>
 

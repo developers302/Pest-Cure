@@ -6,7 +6,7 @@ export default function OurTeam() {
     <section className="bg-pc-mint">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <p className="pc-eyebrow">Our Team</p>
-        <h2 className="pc-heading">Skilled people, service-first</h2>
+        <h2 className="pc-heading">A Collective Spirit of Excellence.</h2>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {teamRoles.map((member) => (
