@@ -50,10 +50,10 @@ export default function AboutHero() {
             viewBox="0 0 600 600"
             fill="none"
           >
-            <circle cx="300" cy="300" r="280" stroke="#00AD3A" strokeWidth="1.5" />
-            <circle cx="300" cy="300" r="220" stroke="#00AD3A" strokeWidth="1.5" />
-            <circle cx="300" cy="300" r="160" stroke="#00AD3A" strokeWidth="1.5" />
-            <circle cx="300" cy="300" r="100" stroke="#00AD3A" strokeWidth="1.5" />
+            <circle cx="300" cy="300" r="280" stroke="var(--color-pc-green)" strokeWidth="1.5" />
+            <circle cx="300" cy="300" r="220" stroke="var(--color-pc-green)" strokeWidth="1.5" />
+            <circle cx="300" cy="300" r="160" stroke="var(--color-pc-green)" strokeWidth="1.5" />
+            <circle cx="300" cy="300" r="100" stroke="var(--color-pc-green)" strokeWidth="1.5" />
           </svg>
 
           <svg
@@ -61,9 +61,9 @@ export default function AboutHero() {
             viewBox="0 0 600 600"
             fill="none"
           >
-            <circle cx="300" cy="300" r="280" stroke="#00AD3A" strokeWidth="1.5" />
-            <circle cx="300" cy="300" r="210" stroke="#00AD3A" strokeWidth="1.5" />
-            <circle cx="300" cy="300" r="140" stroke="#00AD3A" strokeWidth="1.5" />
+            <circle cx="300" cy="300" r="280" stroke="var(--color-pc-green)" strokeWidth="1.5" />
+            <circle cx="300" cy="300" r="210" stroke="var(--color-pc-green)" strokeWidth="1.5" />
+            <circle cx="300" cy="300" r="140" stroke="var(--color-pc-green)" strokeWidth="1.5" />
           </svg>
         </div>
 
@@ -71,7 +71,7 @@ export default function AboutHero() {
         <div className="relative mx-auto flex min-h-[320px] max-w-7xl items-center px-4 py-8 sm:min-h-[400px] sm:px-8 sm:py-12 lg:min-h-[480px] lg:px-8 lg:py-14">
           <div className="max-w-2xl">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 backdrop-blur-sm sm:mb-5 sm:px-4 sm:py-2">
-              <span className="h-2 w-2 rounded-full bg-[#00AD3A] shadow-[0_0_10px_#00AD3A]" />
+              <span className="h-2 w-2 rounded-full bg-pc-green shadow-[0_0_10px_var(--color-pc-green)]" />
               <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:text-sm">
                 Trusted Pest Control Since 2001
               </span>

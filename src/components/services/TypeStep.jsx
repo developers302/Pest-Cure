@@ -73,7 +73,7 @@ export default function TypeStep({ space, onBack, onSelect }) {
                   {type.title}
                 </h3>
 
-                <span className="inline-flex shrink-0 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#06361D] transition group-hover:bg-[#00AD3A] group-hover:text-white">
+                <span className="inline-flex shrink-0 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#06361D] transition group-hover:bg-pc-green group-hover:text-white">
                   Select
                 </span>
               </div>

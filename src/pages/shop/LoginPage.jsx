@@ -10,6 +10,7 @@ import {
   EyeOff,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
+import { isValidEmail } from '../../lib/validation'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -25,6 +26,14 @@ export default function LoginPage() {
 
   const onSubmit = async (e) => {
     e.preventDefault()
+    if (!isValidEmail(email)) {
+      setError('Enter a valid email address')
+      return
+    }
+    if (!password) {
+      setError('Enter your password')
+      return
+    }
     setBusy(true)
     setError('')
 

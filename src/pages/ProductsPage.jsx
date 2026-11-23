@@ -17,7 +17,7 @@ export default function ProductsPage() {
           viewBox="0 0 600 600"
           fill="none"
         >
-          <circle cx="300" cy="300" r="260" stroke="#00AD3A" strokeWidth="1.5" />
+          <circle cx="300" cy="300" r="260" stroke="var(--color-pc-green)" strokeWidth="1.5" />
           <circle cx="300" cy="300" r="190" stroke="#0B6B3A" strokeWidth="1.5" />
           <circle cx="300" cy="300" r="120" stroke="#06361D" strokeWidth="1.5" />
         </svg>

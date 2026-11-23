@@ -7,20 +7,14 @@ export default function Gallery() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
 
         {/* Heading */}
-        <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
-            <p className="pc-eyebrow">Our Gallery</p>
-            <h2 className="pc-heading max-w-5xl text-balance">
-              A Closer Look at Our Commitment in Action.
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-pc-muted sm:text-base">
-              A look at the work that goes into cleaner, healthier spaces.
-            </p>
-          </div>
-
-          <div className="hidden shrink-0 text-sm font-semibold text-pc-forest md:block">
-            {String(galleryImages.length).padStart(2, '0')} Moments of Care
-          </div>
+        <div className="mb-8">
+          <p className="pc-eyebrow">Our Gallery</p>
+          <h2 className="pc-heading max-w-5xl text-balance">
+            A Closer Look at Our Commitment in Action.
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-pc-muted sm:text-base">
+            A look at the work that goes into cleaner, healthier spaces.
+          </p>
         </div>
 
         {/* Equal Image Grid */}

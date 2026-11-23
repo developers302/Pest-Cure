@@ -4,12 +4,18 @@ import { ChevronDown, Shield } from 'lucide-react'
 import { dummy } from '../data/content'
 import { allSubServices } from '../data/subServices'
 import { saveEnquiry } from '../lib/enquiry'
-import { digitsOnly, isValidName, isValidPhone } from '../lib/validation'
+import {
+  digitsOnly,
+  isValidEmail,
+  isValidName,
+  isValidPhone,
+} from '../lib/validation'
 
 const services = allSubServices.map((item) => item.title)
 
 export default function Hero() {
   const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
   const [contact, setContact] = useState('')
   const [service, setService] = useState('')
   const [busy, setBusy] = useState(false)
@@ -20,6 +26,11 @@ export default function Hero() {
 
     if (!isValidName(name)) {
       setMsg('Enter a valid name')
+      return
+    }
+
+    if (!isValidEmail(email)) {
+      setMsg('Enter a valid email')
       return
     }
 
@@ -41,12 +52,14 @@ export default function Hero() {
         type: 'hero',
         source: 'Home hero',
         name: name.trim(),
+        email: email.trim(),
         phone: contact,
         message: `Service enquiry: ${service}`,
         meta: { service },
       })
 
       setName('')
+      setEmail('')
       setContact('')
       setService('')
       setMsg('Thank you! We will call you soon.')
@@ -66,6 +79,18 @@ export default function Hero() {
         onChange={(e) =>
           setName(e.target.value.replace(/[^A-Za-z\s.'-]/g, ''))
         }
+        className={`w-full min-w-0 flex-1 rounded-full px-5 py-3 text-sm text-pc-forest-text outline-none placeholder:text-pc-muted ${
+          compact ? 'bg-transparent' : 'bg-[#F4F6F4]'
+        }`}
+      />
+
+      {compact && <div className="h-8 w-px shrink-0 bg-black/10" />}
+
+      <input
+        type="email"
+        placeholder="Email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
         className={`w-full min-w-0 flex-1 rounded-full px-5 py-3 text-sm text-pc-forest-text outline-none placeholder:text-pc-muted ${
           compact ? 'bg-transparent' : 'bg-[#F4F6F4]'
         }`}
@@ -232,11 +257,11 @@ export default function Hero() {
             sm:px-4
           "
         >
-          <Shield className="h-4 w-4 fill-white text-white" />
+          {/* <Shield className="h-4 w-4 fill-white text-white" /> */}
 
-          <span className="text-sm font-semibold leading-snug sm:text-xl">
+          {/* <span className="text-sm font-semibold leading-snug sm:text-xl">
             60,000+ HAPPY CUSTOMERS · Since 2001
-          </span>
+          </span> */}
         </div>
 
         {/* HEADING */}
@@ -256,7 +281,7 @@ export default function Hero() {
 
             md:text-7xl
 
-            lg:text-8xl
+            lg:text-7xl
             lg:leading-[1.1]
           "
         >
@@ -277,7 +302,7 @@ export default function Hero() {
 
         {/* SUBTITLE */}
 
-        <p
+        {/* <p
           className="
             mt-4
             text-sm
@@ -288,7 +313,7 @@ export default function Hero() {
           "
         >
           SAFE, ECO-FRIENDLY PEST CONTROL, PAN INDIA.
-        </p>
+        </p> */}
 
         {/* MOBILE FORM */}
 

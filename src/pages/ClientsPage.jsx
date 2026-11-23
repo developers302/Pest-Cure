@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import ContactCTA from '../components/ContactCTA'
 import ScrollReveal from '../components/ScrollReveal'
 import { clientCategories } from '../data/clients'
 
@@ -56,8 +55,7 @@ export default function ClientsPage() {
                 {category.label}
               </h2>
               <p className="mt-2 text-pc-muted">
-                {category.logos.length} client
-                {category.logos.length === 1 ? '' : 's'} in this sector
+                Trusted partners across this sector.
               </p>
             </div>
           </div>
@@ -81,10 +79,6 @@ export default function ClientsPage() {
           </div>
         </div>
       </section>
-
-      <ScrollReveal>
-        <ContactCTA />
-      </ScrollReveal>
     </>
   )
 }

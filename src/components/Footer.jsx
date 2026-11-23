@@ -10,6 +10,7 @@ import {
   FaGoogle,
 } from 'react-icons/fa'
 
+import Logo from './Logo'
 import {
   addresses,
   dummy,
@@ -49,11 +50,9 @@ export default function Footer() {
 
           {/* Brand Section */}
           <div>
-            <img
-              src="/home/Pestcure-white-logo.png"
-              alt="Pestcure"
-              className="h-20 w-auto object-contain"
-            />
+            <Link to="/home" className="inline-flex rounded-xl bg-white/95 px-3 py-2">
+              <Logo className="[&_img]:h-14 [&_img]:sm:h-16 [&_img]:lg:h-16" />
+            </Link>
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/85">
               Professional, Eco-Friendly Pest Control. Delhi NCR — PAN INDIA

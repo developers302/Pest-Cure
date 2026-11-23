@@ -116,7 +116,7 @@ export default function AdminDashboard() {
     <div className="min-h-full space-y-8 rounded-3xl bg-[#F4F8F3] px-4 pb-6 pt-2 sm:px-6 sm:pb-6 sm:pt-3 lg:px-8 lg:pb-4 lg:pt-0">
 
       {/* Welcome Header */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#06361D] via-[#087D3C] to-[#00AD3A] p-6 text-white shadow-lg sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#06361D] via-[#087D3C] to-pc-green p-6 text-white shadow-lg sm:p-8">
         <div className="absolute -right-10 -top-20 h-64 w-64 rounded-full border-[35px] border-white/10" />
         <div className="absolute -bottom-28 right-36 h-64 w-64 rounded-full border-[30px] border-white/10" />
 
@@ -146,7 +146,7 @@ export default function AdminDashboard() {
       {/* Section Heading */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00AD3A]">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-pc-green">
             Your Business
           </p>
           <h2 className="mt-1 text-2xl font-extrabold text-[#06361D]">
@@ -157,8 +157,8 @@ export default function AdminDashboard() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#00AD3A]/15 bg-white px-4 py-2 text-xs font-semibold text-[#087D3C] shadow-sm">
-          <span className="mr-2 inline-block h-2 w-2 rounded-full bg-[#00AD3A]" />
+        <div className="rounded-xl border border-pc-green/15 bg-white px-4 py-2 text-xs font-semibold text-[#087D3C] shadow-sm">
+          <span className="mr-2 inline-block h-2 w-2 rounded-full bg-pc-green" />
           Live Dashboard
         </div>
       </div>
@@ -172,7 +172,7 @@ export default function AdminDashboard() {
             <Link
               key={card.label}
               to={card.to}
-              className="group relative overflow-hidden rounded-2xl border border-[#E6EEE5] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00AD3A]/40 hover:shadow-xl hover:shadow-green-900/5 sm:p-6"
+              className="group relative overflow-hidden rounded-2xl border border-[#E6EEE5] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-pc-green/40 hover:shadow-xl hover:shadow-green-900/5 sm:p-6"
             >
               <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#F4F8F3] transition-transform duration-500 group-hover:scale-150" />
 
@@ -203,7 +203,7 @@ export default function AdminDashboard() {
                   {card.description}
                 </p>
 
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F0F8F0] text-[#087D3C] transition-all duration-300 group-hover:bg-[#00AD3A] group-hover:text-white">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F0F8F0] text-[#087D3C] transition-all duration-300 group-hover:bg-pc-green group-hover:text-white">
                   <ArrowUpRight size={17} />
                 </span>
               </div>

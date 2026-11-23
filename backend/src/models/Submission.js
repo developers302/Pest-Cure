@@ -11,6 +11,7 @@ const submissionSchema = new mongoose.Schema(
         'hero',
         'service-enquiry',
         'newsletter',
+        'career',
         'other',
       ],
       default: 'other',

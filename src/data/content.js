@@ -1,4 +1,12 @@
-export const phones = ['+91 85100 95200', '+91 9999994060']
+/** Display format: +91 XXXXX-XXXXX (5 digits, dash, 5 digits) */
+export function formatPhone(raw) {
+  const digits = String(raw || '').replace(/\D/g, '')
+  const local = digits.length >= 10 ? digits.slice(-10) : digits
+  if (local.length !== 10) return raw || ''
+  return `+91 ${local.slice(0, 5)}-${local.slice(5)}`
+}
+
+export const phones = [formatPhone('8510095200'), formatPhone('9999994060')]
 export const email = 'info@pest-cure.com'
 export const address =
   'F-5, Dewan House, Commercial Complex, Ajay Enclave, Subhash Nagar, New Delhi - 110018'
@@ -32,7 +40,7 @@ export const officeLocations = [
     address:
       'F-5, Deewan House, Commercial Complex, Ajay Enclave, Subhash Nagar, New Delhi - 110018',
     contact: 'Mrs. Aparna',
-    phone: '8510095200',
+    phone: formatPhone('8510095200'),
     email: 'info@pest-cure.com',
   },
   {
@@ -40,7 +48,7 @@ export const officeLocations = [
     address:
       'E-206, Sushant Shopping Arcade, Sushant Lok-1, Nr Huda City Centre, Gurgaon - 122009',
     contact: 'Mr. Shiv Mahender',
-    phone: '+91 77119-99119',
+    phone: formatPhone('7711999119'),
     email: 'gurgaon@pest-cure.com',
   },
   {
@@ -48,7 +56,7 @@ export const officeLocations = [
     address:
       'Pest-Cure Incorporation Shop #1, Atta, Sunheri Market, Sec 27, Noida, Uttar Pradesh',
     contact: 'Mr. Akshay Grover',
-    phone: '+91 9212-588-589',
+    phone: formatPhone('9212588589'),
     email: 'noida@pest-cure.com',
   },
   {
@@ -56,7 +64,7 @@ export const officeLocations = [
     address:
       'Pest-Cure Incorporation 1B/216, N.I.T., Faridabad, Near Fortis Hospital, Faridabad',
     contact: 'Mrs. Sheenu Gupta',
-    phone: '+91 93-110-111-94',
+    phone: formatPhone('9311011194'),
     email: 'sheenugupta@pest-cure.com',
   },
   {
@@ -64,7 +72,7 @@ export const officeLocations = [
     address:
       'Pest-Cure Incorporation, Indra Market, Gill Road, Ludhiana, Punjab - 141003',
     contact: 'Ms. Kajal Gaur',
-    phone: '88606-60698',
+    phone: formatPhone('8860660698'),
     email: 'info@pest-cure.com',
   },
   {
@@ -72,7 +80,7 @@ export const officeLocations = [
     address:
       'Pest-Cure Incorporation, Royal Plaza, Vidhyadhar Nagar, Jaipur, Rajasthan - 302023',
     contact: 'Ms. Payal Parvanda',
-    phone: '97171-88802',
+    phone: formatPhone('9717188802'),
     email: 'info@pest-cure.com',
   },
   {
@@ -80,7 +88,7 @@ export const officeLocations = [
     address:
       'Pest-Cure Incorporation, Uthalsar Naka, Thane West, Mumbai, Maharashtra - 400601',
     contact: 'Mr. Praveen Kumar',
-    phone: '+91 88605-83605',
+    phone: formatPhone('8860583605'),
     email: 'msm3@pest-cure.com',
   },
 ]
@@ -134,6 +142,7 @@ export const exploreLinks = [
   { label: 'Services', href: '/services' },
   { label: 'Product', href: '/products' },
   { label: 'Reviews', href: '/reviews' },
+  { label: 'Careers', href: '/careers' },
   { label: 'FAQs', href: '/faqs' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -141,6 +150,7 @@ export const exploreLinks = [
 export const footerMoreLinks = [
   { label: 'Product', href: '/products' },
   { label: 'Reviews', href: '/reviews' },
+  { label: 'Careers', href: '/careers' },
   { label: 'FAQs', href: '/faqs' },
 ]
 

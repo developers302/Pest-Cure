@@ -8,7 +8,6 @@ import {
   Clock,
   ShieldCheck,
 } from 'lucide-react'
-import ContactCTA from '../components/ContactCTA'
 import { getWhyChooseBySlug, whyChoose } from '../data/content'
 
 const icons = {
@@ -36,8 +35,8 @@ export default function WhyChoosePage() {
             viewBox="0 0 600 600"
             fill="none"
           >
-            <circle cx="300" cy="300" r="250" stroke="#00AD3A" strokeWidth="1.5" />
-            <circle cx="300" cy="300" r="180" stroke="#00AD3A" strokeWidth="1.5" />
+            <circle cx="300" cy="300" r="250" stroke="var(--color-pc-green)" strokeWidth="1.5" />
+            <circle cx="300" cy="300" r="180" stroke="var(--color-pc-green)" strokeWidth="1.5" />
           </svg>
         </div>
         <div className="relative mx-auto max-w-4xl px-4 py-8 text-center sm:px-6 sm:py-9 lg:px-8">
@@ -126,8 +125,6 @@ export default function WhyChoosePage() {
           </div>
         </div>
       </section>
-
-      <ContactCTA />
     </>
   )
 }

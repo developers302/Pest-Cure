@@ -9,6 +9,7 @@ const types = [
   { value: 'hero', label: 'Home hero' },
   { value: 'service-enquiry', label: 'Service enquiry' },
   { value: 'newsletter', label: 'Newsletter' },
+  { value: 'career', label: 'Careers' },
 ]
 
 const PIN_KEY = 'pc_submission_token'
@@ -178,8 +179,24 @@ export default function AdminSubmissions() {
                   {[s.email, s.phone, s.source].filter(Boolean).join(' · ')}
                 </p>
                 <p className="mt-2 text-sm text-pc-body whitespace-pre-wrap">
-                  {s.message || JSON.stringify(s.meta || {}, null, 0)}
+                  {s.message}
                 </p>
+                {s.meta?.role ? (
+                  <p className="mt-2 text-sm text-pc-body">
+                    Role: {s.meta.role}
+                    {s.meta.location ? ` · Location: ${s.meta.location}` : ''}
+                  </p>
+                ) : null}
+                {s.meta?.resumeData ? (
+                  <a
+                    href={s.meta.resumeData}
+                    download={s.meta.resumeName || 'resume.pdf'}
+                    className="mt-2 inline-flex text-sm font-semibold text-pc-green hover:underline"
+                  >
+                    Download resume
+                    {s.meta.resumeName ? ` (${s.meta.resumeName})` : ''}
+                  </a>
+                ) : null}
                 <p className="mt-2 text-xs text-pc-muted">
                   {new Date(s.createdAt).toLocaleString()}
                 </p>

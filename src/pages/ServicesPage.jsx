@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import ContactCTA from '../components/ContactCTA'
 import StepIndicator from '../components/services/StepIndicator'
 import SpaceStep from '../components/services/SpaceStep'
 import TypeStep from '../components/services/TypeStep'
@@ -118,8 +117,6 @@ export default function ServicesPage() {
           )}
         </div>
       </section>
-
-      <ContactCTA />
     </>
   )
 }

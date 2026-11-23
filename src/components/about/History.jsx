@@ -374,7 +374,7 @@ export default function History() {
                           above ? 'top-0' : 'top-[250px]'
                         } ${
                           isCompleted
-                            ? 'border-emerald-300 bg-gradient-to-br from-[#00AD3A] via-[#078C42] to-[#075A32] shadow-[0_0_28px_rgba(0,173,58,0.32)]'
+                            ? 'border-emerald-300 bg-gradient-to-br from-pc-green via-[#078C42] to-[#075A32] shadow-[0_0_28px_rgba(0,173,58,0.32)]'
                             : 'border-emerald-300/20 bg-gradient-to-br from-[#17633F] via-[#104A32] to-[#102B23] shadow-[0_12px_30px_rgba(0,0,0,0.28)]'
                         } ${
                           isCurrent && isCompleted
@@ -395,7 +395,7 @@ export default function History() {
                           <span className={`inline-flex rounded-full border px-3 py-1 text-sm font-bold tracking-wide text-white shadow-sm ${
                             isCompleted
                               ? 'border-white/30 bg-[#075A32]'
-                              : 'border-emerald-200/30 bg-[#00AD3A]'
+                              : 'border-emerald-200/30 bg-pc-green'
                           }`}>
                             {item.year}
                           </span>
@@ -447,7 +447,7 @@ export default function History() {
                       <div
                         className={`absolute left-1/2 top-[229px] z-30 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white transition-all duration-500 ${
                           isCompleted
-                            ? 'scale-125 bg-[#00AD3A] shadow-[0_0_0_5px_rgba(0,173,58,0.22),0_0_18px_rgba(0,255,100,0.85)]'
+                            ? 'scale-125 bg-pc-green shadow-[0_0_0_5px_rgba(0,173,58,0.22),0_0_18px_rgba(0,255,100,0.85)]'
                             : 'bg-[#167D43] shadow-[0_0_0_3px_rgba(0,173,58,0.12)]'
                         }`}
                       >
@@ -468,7 +468,7 @@ export default function History() {
 
               <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-white/10">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#00AD3A] via-[#35E879] to-[#A1FFC1] transition-[width] duration-100"
+                  className="h-full rounded-full bg-gradient-to-r from-pc-green via-[#35E879] to-[#A1FFC1] transition-[width] duration-100"
                   style={{
                     width: `${progress * 100}%`,
                     boxShadow: '0 0 12px rgba(0,173,58,0.45)',
@@ -520,7 +520,7 @@ export default function History() {
             {/* Timeline line */}
             <div className="absolute bottom-5 left-[13px] top-3 w-[3px] rounded-full bg-white/15">
               <div
-                className="h-full origin-top rounded-full bg-gradient-to-b from-[#00AD3A] via-emerald-300 to-[#00AD3A]"
+                className="h-full origin-top rounded-full bg-gradient-to-b from-pc-green via-emerald-300 to-pc-green"
                 style={{
                   transform: `scaleY(${active ? 1 : 0})`,
                   transition: 'transform 1.5s ease-out',
@@ -550,7 +550,7 @@ export default function History() {
                     <div
                       className={`relative z-10 mt-5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-white transition-all duration-500 ${
                         isCompleted
-                          ? 'scale-110 bg-[#00AD3A] shadow-[0_0_0_5px_rgba(0,173,58,0.2),0_0_14px_rgba(0,255,100,0.6)]'
+                          ? 'scale-110 bg-pc-green shadow-[0_0_0_5px_rgba(0,173,58,0.2),0_0_14px_rgba(0,255,100,0.6)]'
                           : 'bg-[#17633F] shadow-[0_0_0_4px_rgba(0,173,58,0.15)]'
                       }`}
                     >
@@ -581,7 +581,7 @@ export default function History() {
                       data-index={index}
                       className={`min-w-0 flex-1 rounded-2xl border p-5 text-white shadow-[0_8px_24px_rgba(0,0,0,0.2)] transition-all duration-700 sm:p-6 ${
                         isCompleted
-                          ? 'border-emerald-300 bg-gradient-to-br from-[#00AD3A] via-[#078C42] to-[#075A32] shadow-[0_0_22px_rgba(0,173,58,0.22)]'
+                          ? 'border-emerald-300 bg-gradient-to-br from-pc-green via-[#078C42] to-[#075A32] shadow-[0_0_22px_rgba(0,173,58,0.22)]'
                           : 'border-emerald-300/25 bg-gradient-to-br from-[#17633F] via-[#104A32] to-[#102B23]'
                       }`}
                     >
@@ -591,7 +591,7 @@ export default function History() {
                         <span className={`inline-flex rounded-full border px-3 py-1 text-sm font-bold text-white ${
                           isCompleted
                             ? 'border-white/30 bg-[#075A32]'
-                            : 'border-emerald-200/30 bg-[#00AD3A]'
+                            : 'border-emerald-200/30 bg-pc-green'
                         }`}>
                           {item.year}
                         </span>

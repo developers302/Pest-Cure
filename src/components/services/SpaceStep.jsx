@@ -57,7 +57,7 @@ export default function SpaceStep({ onSelect }) {
                     {space.desc}
                   </p>
 
-                  <span className="mt-auto inline-flex w-fit rounded-full bg-[#00AD3A] px-4 py-2 text-sm font-bold text-white transition group-hover:bg-[#06361D]">
+                  <span className="mt-auto inline-flex w-fit rounded-full bg-pc-green px-4 py-2 text-sm font-bold text-white transition group-hover:bg-[#06361D]">
                     Select
                   </span>
                 </div>

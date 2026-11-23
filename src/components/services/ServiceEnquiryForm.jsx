@@ -1,12 +1,17 @@
 import { useState } from 'react'
 import { saveEnquiry } from '../../lib/enquiry'
-import { digitsOnly, isValidName, isValidPhone } from '../../lib/validation'
+import {
+  digitsOnly,
+  isValidEmail,
+  isValidName,
+  isValidPhone,
+} from '../../lib/validation'
 
 const fieldClass =
   'w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-pc-forest-text outline-none transition placeholder:text-pc-muted focus:border-pc-green'
 
 export default function ServiceEnquiryForm({ detail, serviceTitle }) {
-  const [form, setForm] = useState({ name: '', phone: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' })
   const [errors, setErrors] = useState({})
   const [busy, setBusy] = useState(false)
   const [success, setSuccess] = useState('')
@@ -15,6 +20,7 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
     e.preventDefault()
     const next = {}
     if (!isValidName(form.name)) next.name = 'Enter a valid name'
+    if (!isValidEmail(form.email)) next.email = 'Enter a valid email'
     if (!isValidPhone(form.phone)) next.phone = 'Enter 10-digit phone'
     if (!form.message.trim()) next.message = 'Message is required'
     setErrors(next)
@@ -27,11 +33,12 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
         type: 'service-enquiry',
         source: serviceTitle,
         name: form.name.trim(),
+        email: form.email.trim(),
         phone: form.phone,
         message: form.message.trim(),
         meta: { service: serviceTitle },
       })
-      setForm({ name: '', phone: '', message: '' })
+      setForm({ name: '', email: '', phone: '', message: '' })
       setSuccess('Enquiry sent. We will contact you soon.')
     } catch (err) {
       setErrors({ form: err.message })
@@ -68,6 +75,21 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
           />
           {errors.name ? (
             <p className="mt-1 text-xs text-red-600">{errors.name}</p>
+          ) : null}
+        </div>
+        <div>
+          <label className="mb-1.5 block text-sm font-semibold text-pc-forest-text">
+            Email <span className="text-red-500">*</span>
+          </label>
+          <input
+            type="email"
+            value={form.email}
+            onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+            placeholder="you@email.com"
+            className={fieldClass}
+          />
+          {errors.email ? (
+            <p className="mt-1 text-xs text-red-600">{errors.email}</p>
           ) : null}
         </div>
         <div>

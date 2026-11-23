@@ -8,7 +8,6 @@ import {
   Rat,
   ShieldCheck,
 } from 'lucide-react'
-import ContactCTA from '../components/ContactCTA'
 import ScrollReveal from '../components/ScrollReveal'
 import { blogCategories, blogPosts } from '../data/blog'
 import { api } from '../lib/api'
@@ -188,8 +187,6 @@ export default function BlogPage() {
           ) : null}
         </div>
       </section>
-
-      <ContactCTA />
     </>
   )
 }

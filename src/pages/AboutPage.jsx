@@ -4,7 +4,6 @@ import Founder from '../components/about/Founder'
 import MissionVision from '../components/about/MissionVision'
 import FutureGoals from '../components/about/FutureGoals'
 import OurTeam from '../components/about/OurTeam'
-import ContactCTA from '../components/ContactCTA'
 import AboutHero from '../components/about/AboutHero'
 import ScrollReveal from '../components/ScrollReveal'
 
@@ -29,9 +28,6 @@ export default function AboutPage() {
       </ScrollReveal>
       <ScrollReveal delay={40}>
         <OurTeam />
-      </ScrollReveal>
-      <ScrollReveal delay={40}>
-        <ContactCTA />
       </ScrollReveal>
     </>
   )

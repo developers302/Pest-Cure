@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom'
 import {
   Bug,
@@ -8,6 +9,7 @@ import {
   Shield,
   Sparkles,
 } from 'lucide-react'
+import { phones } from '../data/content'
 
 const cards = [
   {
@@ -15,7 +17,7 @@ const cards = [
     icon: Shield,
     title: 'Know Pest Cure',
     desc: 'Our Vision, Values & Approach',
-    accent: 'from-[#0B6B3A] to-[#00AD3A]',
+    accent: 'from-[#0B6B3A] to-pc-green',
   },
   {
     to: '/services',
@@ -36,7 +38,7 @@ const cards = [
     icon: Phone,
     title: 'Talk To Us',
     desc: 'Request an Expert Evaluation',
-    accent: 'from-[#00AD3A] to-[#0B6B3A]',
+    accent: 'from-pc-green to-[#0B6B3A]',
   },
 ]
 
@@ -49,7 +51,8 @@ const trust = [
 
 export default function GatewayPage() {
   return (
-    <div className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-hidden px-4 py-4 font-sans sm:px-6 sm:py-5 lg:px-8 lg:py-5">
+    <div className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-hidden px-4 py-5 font-sans sm:px-6 sm:py-7 lg:px-8">
+
       <style>
         {`
           @keyframes pestcureLogoMove {
@@ -115,45 +118,27 @@ export default function GatewayPage() {
         `}
       </style>
 
-      {/* Background */}
+      {/* Background - No Overlay */}
       <div className="absolute inset-0">
         <img
           src="/home/ForkPage.png"
           alt=""
           className="h-full w-full object-cover"
         />
-
-        <div className="absolute inset-0 bg-gradient-to-b from-[#06361D]/55 via-[#06361D]/72 to-[#041f11]/92" />
-
-        <div
-          className="pointer-events-none absolute inset-0 opacity-30"
-          aria-hidden="true"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 20% 20%, rgba(0,173,58,0.35), transparent 40%), radial-gradient(circle at 80% 70%, rgba(0,173,58,0.25), transparent 45%)',
-          }}
-        />
       </div>
 
       {/* Main Content */}
       <div className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center text-white">
-        {/* Logo and Tagline */}
-        <div className="mb-3 flex w-full flex-col items-center sm:mb-4">
-          <div className="pestcure-logo-intro rounded-2xl bg-white/10 p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.25)] ring-1 ring-white/20 backdrop-blur-md sm:p-3">
+
+        {/* Logo */}
+        <div className="mb-5 flex w-full flex-col items-center sm:mb-6">
+          <div className="pestcure-logo-intro rounded-2xl bg-white/10 p-3 shadow-[0_15px_45px_rgba(0,0,0,0.18)] ring-1 ring-white/25 backdrop-blur-sm sm:p-4">
             <img
-              src="/home/Pestcure-white-logo.png"
+              src="/home/Pestcure logo new.png"
               alt="Pest Cure"
-              className="h-12 w-auto object-contain sm:h-14 lg:h-16"
+              className="h-20 w-auto object-contain sm:h-24 lg:h-28"
             />
           </div>
-
-          <p className="pestcure-reveal pestcure-reveal-1 mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/85">
-            Pest Control, Done Right.
-          </p>
-
-          <p className="pestcure-reveal pestcure-reveal-2 mt-1 w-full max-w-3xl px-1 text-xs leading-relaxed text-white/75 sm:text-sm">
-            Safe, eco-friendly pest care for homes and businesses across Delhi NCR and Pan India.
-          </p>
         </div>
 
         {/* Main Heading */}
@@ -165,28 +150,8 @@ export default function GatewayPage() {
           Choose a path — we&apos;ll take you exactly where you need to go.
         </p>
 
-        {/* Trust Badges */}
-        <div className="pestcure-reveal pestcure-reveal-4 mt-3 flex w-full flex-wrap items-center justify-center gap-2 sm:mt-4 sm:gap-2.5">
-          {trust.map((item) => {
-            const Icon = item.icon
-
-            return (
-              <span
-                key={item.label}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm sm:text-xs"
-              >
-                <Icon
-                  className="h-3.5 w-3.5 shrink-0 text-pc-green"
-                  strokeWidth={2.25}
-                />
-                {item.label}
-              </span>
-            )
-          })}
-        </div>
-
         {/* Navigation Cards */}
-        <div className="mt-4 grid w-full grid-cols-1 gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
+        <div className="mt-6 grid w-full grid-cols-1 gap-3 sm:mt-7 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {cards.map((card, index) => {
             const Icon = card.icon
 
@@ -197,7 +162,7 @@ export default function GatewayPage() {
                 style={{
                   animationDelay: `${2.45 + index * 0.16}s`,
                 }}
-                className="pestcure-reveal group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-3.5 text-left shadow-[0_16px_40px_rgba(0,0,0,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-white/40 hover:bg-white/15 hover:shadow-[0_24px_50px_rgba(0,0,0,0.28)] sm:p-4"
+                className="pestcure-reveal group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/25 bg-black/30 p-4 text-left shadow-[0_12px_30px_rgba(0,0,0,0.18)] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-white/50 hover:bg-black/40 hover:shadow-[0_20px_40px_rgba(0,0,0,0.25)] sm:p-5"
               >
                 {/* Top Accent */}
                 <div
@@ -205,21 +170,21 @@ export default function GatewayPage() {
                 />
 
                 {/* Icon */}
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20 transition group-hover:scale-110 group-hover:bg-pc-green">
-                  <Icon className="h-4 w-4" strokeWidth={1.75} />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 transition group-hover:scale-110 group-hover:bg-pc-green">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} />
                 </div>
 
                 {/* Card Title */}
-                <h2 className="mt-3 text-base font-extrabold leading-snug text-white">
+                <h2 className="mt-3 text-base font-extrabold leading-snug text-white sm:text-lg">
                   {card.title}
                 </h2>
 
                 {/* Description */}
-                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-white/80 sm:text-sm">
+                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-white/85 sm:text-sm">
                   {card.desc}
                 </p>
 
-                <span className="mt-4 inline-flex w-fit rounded-full bg-white px-4 py-2 text-xs font-bold text-[#06361D] transition group-hover:bg-[#00AD3A] group-hover:text-white">
+                <span className="mt-4 inline-flex w-fit rounded-full bg-white px-4 py-2 text-xs font-bold text-[#06361D] transition group-hover:bg-pc-green group-hover:text-white">
                   Select
                 </span>
               </Link>
@@ -227,19 +192,40 @@ export default function GatewayPage() {
           })}
         </div>
 
+        {/* Trust Badges - Below All Four Cards */}
+        <div className="pestcure-reveal pestcure-reveal-5 mt-5 flex w-full flex-wrap items-center justify-center gap-2 sm:mt-7 sm:gap-3">
+          {trust.map((item) => {
+            const Icon = item.icon
+
+            return (
+              <span
+                key={item.label}
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/30 px-3.5 py-2 text-[11px] font-semibold text-white backdrop-blur-sm sm:px-4 sm:text-xs"
+              >
+                <Icon
+                  className="h-4 w-4 shrink-0 text-white"
+                  strokeWidth={2.25}
+                />
+                {item.label}
+              </span>
+            )
+          })}
+        </div>
+
         {/* Contact */}
         <p
-          className="pestcure-reveal mt-4 text-center text-xs text-white/70 sm:text-sm"
+          className="pestcure-reveal mt-5 text-center text-xs text-white/80 sm:text-sm"
           style={{ animationDelay: '3.2s' }}
         >
           Need help now?{' '}
           <a
-            href="tel:+918510095200"
-            className="inline-block font-semibold text-white underline decoration-pc-green underline-offset-4 transition hover:text-pc-green"
+            href={`tel:${phones[0].replace(/\s|-/g, '')}`}
+            className="inline-block font-semibold text-white underline decoration-white underline-offset-4 transition hover:text-white/70"
           >
-            Call +91 85100 95200
+            Call {phones[0]}
           </a>
         </p>
+
       </div>
     </div>
   )

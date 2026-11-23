@@ -42,7 +42,7 @@ export default function AccountPage() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center bg-[#F7F9F7]">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#DCEBDD] border-t-[#00AD3A]" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#DCEBDD] border-t-pc-green" />
       </div>
     )
   }
@@ -100,8 +100,8 @@ export default function AccountPage() {
 
         {/* Page Heading */}
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#00AD3A]">
-            <span className="h-2 w-2 rounded-full bg-[#00AD3A]" />
+          <div className="flex items-center gap-2 text-sm font-semibold text-pc-green">
+            <span className="h-2 w-2 rounded-full bg-pc-green" />
             CUSTOMER PORTAL
           </div>
 
@@ -117,7 +117,7 @@ export default function AccountPage() {
 
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 rounded-full bg-[#00AD3A] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-green-900/10 transition hover:-translate-y-0.5 hover:bg-[#008F30]"
+              className="inline-flex items-center gap-2 rounded-full bg-pc-green px-5 py-3 text-sm font-bold text-white shadow-lg shadow-green-900/10 transition hover:-translate-y-0.5 hover:bg-[#008F30]"
             >
               <ShoppingBag size={17} />
               Continue Shopping
@@ -127,7 +127,7 @@ export default function AccountPage() {
         </div>
 
         {/* Profile Card */}
-        <section className="relative mb-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#06361D] via-[#087D3C] to-[#00AD3A] p-6 text-white shadow-xl shadow-green-950/10 sm:p-8">
+        <section className="relative mb-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#06361D] via-[#087D3C] to-pc-green p-6 text-white shadow-xl shadow-green-950/10 sm:p-8">
           <div className="pointer-events-none absolute -right-16 -top-28 h-72 w-72 rounded-full border-[35px] border-white/[0.07]" />
           <div className="pointer-events-none absolute -bottom-28 right-36 h-64 w-64 rounded-full bg-white/[0.06]" />
 
@@ -205,7 +205,7 @@ export default function AccountPage() {
                   {totalOrders}
                 </h3>
               </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-green-50 text-[#00AD3A]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-green-50 text-pc-green">
                 <Package size={23} />
               </div>
             </div>
@@ -275,7 +275,7 @@ export default function AccountPage() {
 
           {ordersLoading ? (
             <div className="rounded-2xl border border-[#E8EEE7] bg-white px-6 py-14 text-center">
-              <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-[#DCEBDD] border-t-[#00AD3A]" />
+              <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-[#DCEBDD] border-t-pc-green" />
               <p className="mt-4 text-sm font-medium text-[#718074]">
                 Loading your orders...
               </p>
@@ -307,7 +307,7 @@ export default function AccountPage() {
                   <div className="p-5 sm:p-6">
                     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2 text-xs text-[#718074]">
-                        <CalendarDays size={15} className="text-[#00AD3A]" />
+                        <CalendarDays size={15} className="text-pc-green" />
                         {formatDate(o.createdAt)}
                       </div>
 
@@ -329,7 +329,7 @@ export default function AccountPage() {
                               className="flex items-center justify-between gap-3 text-sm"
                             >
                               <span className="flex min-w-0 items-center gap-2 font-semibold text-[#304637]">
-                                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EFF7EF] text-[#00AD3A]">
+                                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EFF7EF] text-pc-green">
                                   <Package size={14} />
                                 </span>
                                 <span className="truncate">{i.name}</span>
@@ -356,7 +356,7 @@ export default function AccountPage() {
                         {o.paymentStatus === 'pending' && (
                           <Link
                             to={`/pay/${o._id}`}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#00AD3A] px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-green-900/10 transition hover:bg-[#008F30]"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-pc-green px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-green-900/10 transition hover:bg-[#008F30]"
                           >
                             Complete Payment
                             <ArrowRight size={15} />
@@ -370,7 +370,7 @@ export default function AccountPage() {
 
               {!orders.length && !error && (
                 <div className="rounded-[24px] border border-dashed border-[#CFE2D1] bg-white px-6 py-14 text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF6EC] text-[#00AD3A]">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF6EC] text-pc-green">
                     <ShoppingBag size={29} />
                   </div>
 
@@ -384,7 +384,7 @@ export default function AccountPage() {
 
                   <Link
                     to="/products"
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#00AD3A] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-green-900/10 transition hover:-translate-y-0.5 hover:bg-[#008F30]"
+                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-pc-green px-6 py-3 text-sm font-bold text-white shadow-lg shadow-green-900/10 transition hover:-translate-y-0.5 hover:bg-[#008F30]"
                   >
                     Explore Products
                     <ArrowRight size={16} />
@@ -398,7 +398,7 @@ export default function AccountPage() {
         {/* Bottom Support Strip */}
         <div className="mt-10 flex flex-col justify-between gap-3 rounded-2xl border border-[#DCEBDD] bg-[#ECF6ED] p-5 sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#00AD3A]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-pc-green">
               <Clock3 size={20} />
             </div>
             <div>
@@ -413,7 +413,7 @@ export default function AccountPage() {
 
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#087D3C] transition hover:text-[#00AD3A]"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#087D3C] transition hover:text-pc-green"
           >
             Contact Us
             <ArrowRight size={16} />

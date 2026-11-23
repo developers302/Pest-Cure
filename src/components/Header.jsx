@@ -129,7 +129,7 @@ export default function Header() {
 
               {/* PHONE */}
               <a
-                href={`tel:${phones[0].replace(/\s/g, '')}`}
+                href={`tel:${phones[0].replace(/\s|-/g, '')}`}
                 className="hidden items-center gap-2 whitespace-nowrap text-sm font-bold text-[#164C2D] transition hover:text-[#0B9B4A] lg:flex"
               >
                 <PhoneCall size={19} strokeWidth={2} />
@@ -146,7 +146,7 @@ export default function Header() {
                 <ShoppingBag size={24} strokeWidth={1.9} />
 
                 {count > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#00AD3A] px-1 text-[10px] font-bold text-white">
+                  <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-pc-green px-1 text-[10px] font-bold text-white">
                     {count}
                   </span>
                 )}

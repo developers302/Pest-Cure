@@ -1,7 +1,6 @@
 
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Check } from 'lucide-react'
-import ContactCTA from '../ContactCTA'
 import StepIndicator from './StepIndicator'
 import ServiceEnquiryForm from './ServiceEnquiryForm'
 
@@ -39,14 +38,14 @@ export default function ServiceDetailLayout({
               cx="300"
               cy="300"
               r="250"
-              stroke="#00AD3A"
+              stroke="var(--color-pc-green)"
               strokeWidth="1.5"
             />
             <circle
               cx="300"
               cy="300"
               r="180"
-              stroke="#00AD3A"
+              stroke="var(--color-pc-green)"
               strokeWidth="1.5"
             />
           </svg>
@@ -276,7 +275,6 @@ export default function ServiceDetailLayout({
       </section>
 
       {/* CONTACT CTA */}
-      <ContactCTA />
     </>
   )
 }

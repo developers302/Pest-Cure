@@ -84,9 +84,9 @@ app.use(
 )
 
 // Body parser
-app.use(express.json({ limit: '5mb' }))
+app.use(express.json({ limit: '8mb' }))
 
-app.use(express.urlencoded({ extended: true, limit: '5mb' }))
+app.use(express.urlencoded({ extended: true, limit: '8mb' }))
 
 // Static uploads
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')))

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Link2, Share2 } from 'lucide-react'
-import ContactCTA from '../components/ContactCTA'
 import { getPostBySlug } from '../data/blog'
 import { phones } from '../data/content'
 import { api } from '../lib/api'
@@ -308,8 +307,6 @@ export default function BlogDetailPage() {
           </aside>
         </div>
       </section>
-
-      <ContactCTA />
     </>
   )
 }

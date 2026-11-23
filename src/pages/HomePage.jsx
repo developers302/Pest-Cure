@@ -7,7 +7,6 @@ import Cote from '../components/Cote'
 import Certifications from '../components/Certifications'
 import Clients from '../components/Clients'
 import Gallery from '../components/Gallery'
-import ContactCTA from '../components/ContactCTA'
 import Hero from '../components/Hero'
 import ScrollReveal from '../components/ScrollReveal'
 
@@ -41,9 +40,6 @@ export default function HomePage() {
       </ScrollReveal>
       <ScrollReveal delay={40}>
         <Gallery />
-      </ScrollReveal>
-      <ScrollReveal delay={40}>
-        <ContactCTA />
       </ScrollReveal>
     </>
   )

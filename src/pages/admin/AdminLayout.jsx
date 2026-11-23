@@ -90,7 +90,7 @@ export default function AdminLayout() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F4F8F3]">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#00AD3A]/20 border-t-[#00AD3A]" />
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-pc-green/20 border-t-pc-green" />
           <p className="text-sm font-semibold text-[#06361D]">
             Loading Admin Panel...
           </p>
@@ -139,7 +139,7 @@ export default function AdminLayout() {
             onClick={closeMobileMenu}
             className="flex items-center gap-3"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#00AD3A] to-[#087D3C] shadow-lg shadow-green-950/40">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-pc-green to-[#087D3C] shadow-lg shadow-green-950/40">
               <ShieldCheck size={27} strokeWidth={2.3} />
             </div>
 
@@ -165,7 +165,7 @@ export default function AdminLayout() {
 
         {/* Admin Profile - Fixed */}
         <div className="mx-4 mt-5 flex shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#00AD3A] text-lg font-extrabold uppercase shadow-lg">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pc-green text-lg font-extrabold uppercase shadow-lg">
             {user.name?.charAt(0) || 'A'}
           </div>
 
@@ -206,7 +206,7 @@ export default function AdminLayout() {
                   className={({ isActive }) =>
                     `group flex items-center gap-3 rounded-xl px-3.5 py-3.5 text-[13px] font-semibold transition-all duration-200 ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#00AD3A] to-[#087D3C] text-white shadow-lg shadow-black/20'
+                        ? 'bg-gradient-to-r from-pc-green to-[#087D3C] text-white shadow-lg shadow-black/20'
                         : 'text-white/65 hover:bg-white/[0.08] hover:text-white'
                     }`
                   }
@@ -297,13 +297,13 @@ export default function AdminLayout() {
 
           <div className="flex shrink-0 items-center gap-3">
             <div className="hidden items-center gap-2 rounded-full border border-[#DCEBDD] bg-[#F4F8F3] px-3 py-2 sm:flex">
-              <span className="h-2 w-2 rounded-full bg-[#00AD3A]" />
+              <span className="h-2 w-2 rounded-full bg-pc-green" />
               <span className="text-[11px] font-bold text-[#087D3C]">
                 Admin Active
               </span>
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#00AD3A] to-[#06361D] text-sm font-extrabold uppercase text-white shadow-md">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-pc-green to-[#06361D] text-sm font-extrabold uppercase text-white shadow-md">
               {user.name?.charAt(0) || 'A'}
             </div>
           </div>

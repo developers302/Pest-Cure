@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { X } from 'lucide-react'
-import ContactCTA from '../components/ContactCTA'
 import ScrollReveal from '../components/ScrollReveal'
 import { certificates } from '../data/certificates'
 
@@ -92,8 +91,6 @@ export default function CertificatesPage() {
           </div>
         </div>
       ) : null}
-
-      <ContactCTA />
     </>
   )
 }
