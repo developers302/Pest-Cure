@@ -23,40 +23,32 @@ export default function ServiceDetailLayout({
   return (
     <>
       {/* PAGE HEADER */}
-      <section className="relative z-20 bg-pc-forest-deep text-white">
+      <section className="relative z-20 isolate min-h-[240px] overflow-hidden bg-pc-forest-deep text-white sm:min-h-[300px] lg:min-h-[420px]">
         <div
           className="pointer-events-none absolute inset-0 overflow-hidden"
           aria-hidden="true"
         >
-          <svg
-            className="absolute -right-20 -top-24 h-[400px] w-[400px] opacity-20"
-            viewBox="0 0 600 600"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle
-              cx="300"
-              cy="300"
-              r="250"
-              stroke="var(--color-pc-green)"
-              strokeWidth="1.5"
+          {image ? (
+            <img
+              src={image}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
-            <circle
-              cx="300"
-              cy="300"
-              r="180"
-              stroke="var(--color-pc-green)"
-              strokeWidth="1.5"
-            />
-          </svg>
+          ) : null}
+          <div className="absolute inset-0 bg-pc-forest-deep/55" />
         </div>
 
-        <div className="relative mx-auto max-w-4xl px-4 pb-10 pt-8 text-center sm:px-6 sm:pb-9 sm:pt-10 lg:px-8">
+        <div className="relative mx-auto flex min-h-[240px] max-w-4xl flex-col items-center justify-center px-4 py-12 text-center sm:min-h-[300px] sm:px-6 sm:py-16 lg:min-h-[420px] lg:px-8">
+          {breadcrumbs?.length ? (
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-pc-green">
+              {breadcrumbs.map((c) => c.label).filter(Boolean).join(' · ')}
+            </p>
+          ) : null}
           <h1 className="text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[40px] lg:text-[52px]">
-            Find The Right Pest Solution
+            {title || 'Find The Right Pest Solution'}
           </h1>
 
-          <p className="mt-2 text-sm leading-relaxed text-white/85 sm:mt-3 sm:text-base lg:text-lg">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85 sm:mt-3 sm:text-base lg:text-lg">
             From your home or business, find the right solution for your space.
           </p>
         </div>

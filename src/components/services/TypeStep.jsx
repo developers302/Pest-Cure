@@ -1,13 +1,11 @@
 import { ArrowLeft } from 'lucide-react'
 import { getSpaceLabel, getTypesForSpace } from '../../data/services'
-import { countServicesForSpace } from '../../data/subServices'
 import ServiceIcon from './ServiceIcons'
 
 export default function TypeStep({ space, onBack, onSelect }) {
   const types = getTypesForSpace(space)
   const spaceLabel = getSpaceLabel(space)
   const isResidential = space === 'residential'
-  const serviceCount = countServicesForSpace(space)
 
   return (
     <div className="mx-auto max-w-7xl">
@@ -32,13 +30,9 @@ export default function TypeStep({ space, onBack, onSelect }) {
             What Type Of {spaceLabel} Space?
           </h2>
           <p className="mt-2 text-sm text-pc-muted sm:text-base">
-            {serviceCount} services available for {spaceLabel}. Pick your property type.
+            Pick your property type for {spaceLabel}.
           </p>
         </div>
-
-        <p className="shrink-0 text-sm font-medium text-pc-muted">
-          {types.length} property type{types.length === 1 ? '' : 's'}
-        </p>
       </div>
 
       <div

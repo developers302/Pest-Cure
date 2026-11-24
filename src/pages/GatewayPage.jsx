@@ -15,8 +15,8 @@ const cards = [
   {
     to: '/home',
     icon: Shield,
-    title: 'Know Pest Cure',
-    desc: 'Know More About Pest Cure',
+    title: 'Know More About Pest Cure',
+    desc: 'Our Vision, Values & Approach',
     accent: 'from-[#0B6B3A] to-pc-green',
   },
   {

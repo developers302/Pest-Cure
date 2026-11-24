@@ -1,5 +1,4 @@
 import { spaceOptions } from '../../data/services'
-import { countServicesForSpace } from '../../data/subServices'
 import ScrollReveal from '../ScrollReveal'
 import ServiceIcon from './ServiceIcons'
 
@@ -17,7 +16,6 @@ export default function SpaceStep({ onSelect }) {
 
       <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4">
         {spaceOptions.map((space, index) => {
-          const count = countServicesForSpace(space.id)
           return (
             <ScrollReveal key={space.id} delay={index * 60}>
               <button
@@ -47,9 +45,6 @@ export default function SpaceStep({ onSelect }) {
                       <h3 className="text-lg font-extrabold text-pc-forest-text sm:text-xl">
                         {space.title}
                       </h3>
-                      <p className="text-xs font-semibold text-pc-green">
-                        {count} service{count === 1 ? '' : 's'}
-                      </p>
                     </div>
                   </div>
 

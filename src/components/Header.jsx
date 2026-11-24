@@ -161,7 +161,16 @@ export default function Header() {
                   <UserRound size={19} />
                   My Account
                 </Link>
-              ) : null}
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={closeSidebar}
+                  className="hidden items-center gap-2 rounded-full bg-[#0B6B3A] px-5 py-3 text-sm font-bold text-white transition duration-300 hover:bg-[#073B24] sm:flex"
+                >
+                  <UserRound size={19} />
+                  Login
+                </Link>
+              )}
 
               {/* HAMBURGER MENU */}
               <button
@@ -337,7 +346,25 @@ export default function Header() {
                 </button>
 
               </div>
-            ) : null}
+            ) : (
+              <div className="mt-3 flex flex-col gap-2">
+                <Link
+                  to="/login"
+                  onClick={closeSidebar}
+                  className="flex items-center gap-3 rounded-xl bg-[#0B6B3A] p-4 text-sm font-bold text-white hover:bg-[#073B24]"
+                >
+                  <UserRound size={19} />
+                  Login
+                </Link>
+                <Link
+                  to="/signup"
+                  onClick={closeSidebar}
+                  className="rounded-xl border border-[#0B6B3A]/20 p-4 text-sm font-bold text-[#0B6B3A] hover:bg-[#F0F7F1]"
+                >
+                  Create account
+                </Link>
+              </div>
+            )}
 
           </div>
 

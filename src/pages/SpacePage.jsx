@@ -26,10 +26,10 @@ export default function SpacePage() {
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <ScrollReveal>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-pc-green">
-              {space.name}
+              Space Solutions
             </p>
             <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-              Care built for this space.
+              {space.name}
             </h1>
             <p className="mt-4 max-w-xl text-white/85">
               The problem we see most often, the services we deliver here, and the clients we already serve in this category.
@@ -118,7 +118,7 @@ export default function SpacePage() {
                 {category.label}
               </h2>
               <p className="mt-2 text-pc-muted">
-                {category.logos.length} clients in {category.label}
+                Trusted partners in {category.label}.
               </p>
             </ScrollReveal>
             <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">

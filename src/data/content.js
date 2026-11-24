@@ -554,7 +554,7 @@ export const processSteps = [
     desc: 'After approval, our team visits at the time agreed with you.',
   },
   {
-    title: 'Regular Check-Ups',
+    title: 'Regular Follow-ups',
     desc: 'We follow up to check how your pest control solution is working.',
   },
   {
@@ -565,22 +565,22 @@ export const processSteps = [
 
 export const coteItems = [
   {
-    letter: 'C',
+    
     title: 'Convenient',
     desc: "We make pest management hassle-free with flexible scheduling, seamless service coordination, and customized solutions designed around your property's requirements and everyday convenience.",
   },
   {
-    letter: 'O',
+    
     title: 'Punctual',
     desc: 'We value your time and prioritize punctual service delivery, ensuring scheduled inspections and treatments are carried out efficiently, professionally, and with minimal disruption.',
   },
   {
-    letter: 'T',
+    
     title: 'Trustworthy',
     desc: 'Built on years of experience and customer confidence, we deliver transparent recommendations, responsible practices, and dependable pest management services you can count on.',
   },
   {
-    letter: 'E',
+   
     title: 'Effective',
     desc: 'Our approach combines technical expertise, targeted treatments, and preventive strategies to address pest concerns at their source and support lasting protection.',
   },

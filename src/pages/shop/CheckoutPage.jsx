@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useCart } from '../../context/CartContext'
 import { api } from '../../lib/api'
+import { email, phones } from '../../data/content'
 import {
   digitsOnly,
   isValidEmail,
@@ -239,7 +240,11 @@ export default function CheckoutPage() {
               <p className="flex justify-between">
                 <span className="text-pc-muted">Delivery</span>
                 <span className="font-semibold">
-                  {quote?.ok ? `₹${quote.charge}` : form.pincode.length === 6 ? '…' : 'Enter pincode'}
+                  {quote?.ok
+                    ? `₹${quote.charge}`
+                    : form.pincode.length === 6
+                      ? 'Not available'
+                      : 'Enter pincode'}
                 </span>
               </p>
               <p className="flex justify-between pt-2 text-lg font-extrabold text-pc-green">
@@ -247,6 +252,34 @@ export default function CheckoutPage() {
                 <span>₹{quote?.ok ? total : subtotal}</span>
               </p>
             </div>
+
+            {form.pincode.length === 6 && quote && !quote.ok ? (
+              <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-pc-forest-text">
+                <p className="font-semibold">
+                  {quote.message ||
+                    'Delivery is not available for this pincode.'}
+                </p>
+                <p className="mt-2 text-pc-muted">
+                  For this location, contact us to place a custom order:
+                </p>
+                <p className="mt-2 font-semibold">
+                  <a
+                    href={`tel:${phones[0].replace(/\s|-/g, '')}`}
+                    className="text-pc-green hover:underline"
+                  >
+                    {phones[0]}
+                  </a>
+                </p>
+                <p className="mt-1 font-semibold">
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-pc-green hover:underline"
+                  >
+                    {email}
+                  </a>
+                </p>
+              </div>
+            ) : null}
 
             {error ? (
               <p className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-600">

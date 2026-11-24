@@ -5,9 +5,9 @@ export default function Cote() {
     <section className="bg-pc-sage">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <div className="text-left">
-          <p className="pc-eyebrow">
+          {/* <p className="pc-eyebrow">
             Our Code Of Excellence • COTE
-          </p>
+          </p> */}
           <h2 className="pc-heading max-w-5xl text-balance">
             The Principles That Shape Every Service We Deliver.
           </h2>

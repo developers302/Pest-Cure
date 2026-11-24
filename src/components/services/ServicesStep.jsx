@@ -2,11 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Search } from 'lucide-react'
 import { getSpaceLabel } from '../../data/services'
-import {
-  matchesServiceSpace,
-  serviceGroups,
-  totalSubServiceCount,
-} from '../../data/subServices'
+import { matchesServiceSpace, serviceGroups } from '../../data/subServices'
 import ServiceIcon from './ServiceIcons'
 
 export default function ServicesStep({ space, spaceType, onBack }) {
@@ -32,8 +28,6 @@ export default function ServicesStep({ space, spaceType, onBack }) {
       })
       .filter((g) => g.items.length > 0)
   }, [space, query])
-
-  const visibleCount = groups.reduce((n, g) => n + g.items.length, 0)
 
   return (
     <div className="mx-auto max-w-7xl">
@@ -62,8 +56,7 @@ export default function ServicesStep({ space, spaceType, onBack }) {
         Services For {typeTitle || spaceLabel}
       </h2>
       <p className="mt-2 text-sm text-pc-muted sm:text-base">
-        {visibleCount || totalSubServiceCount} services available. Tap one to see
-        details.
+        Tap a service to see details and enquire.
       </p>
 
       <div className="relative mt-4 sm:mt-6">
@@ -89,10 +82,6 @@ export default function ServicesStep({ space, spaceType, onBack }) {
                   {group.title}
                 </h3>
               </div>
-              <p className="shrink-0 text-sm text-pc-muted">
-                {group.items.length} service
-                {group.items.length === 1 ? '' : 's'}
-              </p>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
