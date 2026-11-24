@@ -18,9 +18,9 @@ export default function CertificatesPage() {
             Accreditations That Reflect Our Professional Standards.
           </h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base text-white/85 sm:text-lg">
-            Licences, memberships and quality certifications that support every
-            visit.
+          <p className="mx-auto mt-4 max-w-3xl text-base text-white/85 sm:text-lg">
+            Professional Accreditations and Quality Certifications That Reflect
+            Our Commitment to Excellence.
           </p>
         </div>
       </section>

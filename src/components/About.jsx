@@ -23,20 +23,28 @@ export default function About() {
             </h2>
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-pc-body">
               <p>
-                Founded in 2001, Pestcure delivers safe, eco-friendly and
-                effective pest management across Delhi NCR, with a Pan India
-                presence.
+                Established in 2001, Pest Cure is a trusted name in professional
+                pest management, delivering safe, eco-friendly, and effective
+                solutions across Delhi NCR, with a pan-India presence.
               </p>
               <p>
-                We tailor every solution to your space and needs. Our trained
-                team brings together customer service expertise and pest control
-                research &amp; development to create healthier, pest-free
-                environments.
+                We understand that every space has unique pest management
+                requirements. That&apos;s why we provide tailored solutions backed
+                by a trained team, strong customer service expertise, and
+                dedicated research and development.
+              </p>
+              <p>
+                Our approach combines knowledge, innovation, and responsible pest
+                management practices to create cleaner, healthier, and
+                pest-protected environments.
               </p>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              {['Customer-first care', 'Skilled professionals'].map((item) => (
+              {[
+                'Services Built Around Your Needs',
+                'Technical Expertise & Precision',
+              ].map((item) => (
                 <span
                   key={item}
                   className="inline-flex items-center gap-2 rounded-full bg-pc-mint-soft px-4 py-2 text-sm font-medium text-pc-forest-text"

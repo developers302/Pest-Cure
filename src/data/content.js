@@ -176,7 +176,7 @@ export const futureGoals = [
   },
   {
     num: '02',
-    title: 'Go greener',
+    title: 'A greener way forward',
     desc: 'Advance responsible treatments that care for the environment.',
   },
   {
@@ -441,25 +441,25 @@ export function getIndustry(slug) {
 export const serviceCards = [
   {
     title: 'Invisible Grill',
-    desc: 'A cleaner, fresher start for your home or workplace.',
+    desc: 'Experience safety that blends seamlessly with your space. Our invisible grills offer dependable protection, a modern finish, and clear, uninterrupted outdoor views.',
     image: '/home/invisible-grill.png',
     href: '/services/detail/invisible-grill',
   },
   {
-    title: 'Eco-Friendly Pest Control',
-    desc: 'Thoughtful pest management, designed around your space.',
+    title: 'Eco-Friendly Pest Cure',
+    desc: 'Our eco-friendly pest control solutions combine effective pest management practices with environmentally responsible methods to create cleaner, healthier, and more comfortable living spaces.',
     image: '/home/eco-friendly-pest-control.png',
     href: '/services/detail/efpc-crawling-rat-lizard-mosquito',
   },
   {
     title: 'Anti-Termite Treatment',
-    desc: 'Powerful anti-termite solutions are used to create a robust barrier.',
+    desc: 'Protect your property from destructive termite activity with effective anti-termite treatments designed to safeguard wooden structures, furniture and building foundations from potential damage.',
     image: '/home/anti-termite-treatment.png',
     href: '/services/detail/post-construction-termite',
   },
   {
     title: 'Rat Management',
-    desc: 'Site-specific solutions to manage rodent activity.',
+    desc: 'Safeguard your home and workplace with specialised rat management solutions designed to control infestations, minimise health and hygiene risks, and protect your valuable property.',
     image: '/home/rat-management.png',
     href: '/services/detail/gpc-rat-bait',
   },
@@ -542,7 +542,7 @@ export const processSteps = [
     desc: 'Our team assesses your space in person or through a video call.',
   },
   {
-    title: 'A Solution Tailored To You',
+    title: 'A Solution Tailored to Your Requirement.',
     desc: 'We determine the right approach for your location and needs.',
   },
   {
@@ -567,22 +567,22 @@ export const coteItems = [
   {
     letter: 'C',
     title: 'Convenient',
-    desc: 'An easy, hassle-free service experience.',
+    desc: "We make pest management hassle-free with flexible scheduling, seamless service coordination, and customized solutions designed around your property's requirements and everyday convenience.",
   },
   {
     letter: 'O',
-    title: 'On-Time',
-    desc: 'Treatment at a time agreed with you.',
+    title: 'Punctual',
+    desc: 'We value your time and prioritize punctual service delivery, ensuring scheduled inspections and treatments are carried out efficiently, professionally, and with minimal disruption.',
   },
   {
     letter: 'T',
     title: 'Trustworthy',
-    desc: 'Clear communication and professional care.',
+    desc: 'Built on years of experience and customer confidence, we deliver transparent recommendations, responsible practices, and dependable pest management services you can count on.',
   },
   {
     letter: 'E',
     title: 'Effective',
-    desc: 'Solutions tailored to the problem at hand.',
+    desc: 'Our approach combines technical expertise, targeted treatments, and preventive strategies to address pest concerns at their source and support lasting protection.',
   },
 ]
 

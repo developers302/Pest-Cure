@@ -14,15 +14,18 @@ export default function OurBrand() {
 
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-pc-body">
               <p>
-                At Pestcure, peace of mind comes first. We believe every home and
-                workplace deserves protection that is thorough, responsible and
-                built around the people who live and work there.
+                At Pest Cure, we see protection as a responsibility that goes
+                beyond pest management. Every home and workplace deserves
+                thoughtful care, dependable solutions, and an environment where
+                people feel secure.
               </p>
 
               <p>
-                Our approach is environment-first — thoughtful prevention, safer
-                treatments and solutions shaped for each space. From Delhi NCR to
-                Pan India, we bring the same careful standard of care.
+                Guided by an environment-conscious approach, we combine proactive
+                prevention, responsible treatment practices, and customized
+                solutions to address the unique requirements of every space. From
+                Delhi NCR to locations across India, we uphold consistent
+                standards of professionalism, care, and service excellence.
               </p>
             </div>
 

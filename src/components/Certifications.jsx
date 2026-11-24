@@ -13,8 +13,9 @@ export default function Certifications() {
           <h2 className="pc-heading max-w-5xl text-balance">
             Accreditations That Reflect Our Professional Standards.
           </h2>
-          <p className="mt-3 max-w-2xl text-pc-muted">
-            A commitment to quality, professional practice and continuous care.
+          <p className="mt-3 max-w-3xl text-pc-muted">
+            Professional Accreditations and Quality Certifications That Reflect
+            Our Commitment to Excellence.
           </p>
         </div>
 

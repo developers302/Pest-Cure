@@ -8,7 +8,7 @@ export default function Founder() {
             <div className="mx-auto max-w-[340px] overflow-hidden rounded-xl sm:max-w-[400px] lg:max-w-[460px]">
               <img
                 src="/founder.jpeg"
-                alt="Founder Ranjan K. Sapra"
+                alt="Founder Ranjan A. Sapraa"
                 className="aspect-[4/3] w-full object-cover object-center sm:aspect-[5/4] lg:aspect-[4/5]"
               />
             </div>
@@ -18,7 +18,7 @@ export default function Founder() {
           <div className="flex flex-col justify-center px-2 pb-4 text-white sm:px-4 lg:px-8 lg:py-10">
             <p className="pc-eyebrow-light">Founder</p>
 
-            <h2 className="pc-heading-light">Ranjan K. Sapra</h2>
+            <h2 className="pc-heading-light">Ranjan A. Sapraa</h2>
 
             <div className="mt-5 space-y-4 text-base leading-relaxed text-white/90 sm:text-lg">
               <p className="text-justify">
@@ -29,7 +29,7 @@ export default function Founder() {
               </p>
 
               <p className="text-justify">
-                Driven by the vision of our founder, Ranjan K. Sapra, we have
+                Driven by the vision of our founder, Ranjan A. Sapraa, we have
                 grown into a PAN-India operation supported by a team of over 80
                 dedicated professionals. With more than two decades of
                 industry experience, Ranjan has built Pest Cure on the values
