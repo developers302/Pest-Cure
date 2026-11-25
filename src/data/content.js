@@ -280,8 +280,8 @@ export const industries = [
     ],
   },
   {
-    slug: 'multifamily',
-    name: 'Multifamily',
+    slug: 'residential',
+    name: 'Residential',
     image: '/home/multifamily.png',
     detailImage: spaceDetail('Multifamily.png'),
     clientCategory: 'construction',
@@ -314,8 +314,8 @@ export const industries = [
     ],
   },
   {
-    slug: 'office-property-management',
-    name: 'Office Property Management',
+    slug: 'office-property',
+    name: 'Office Property',
     image: '/home/office-property-management.png',
     detailImage: spaceDetail('Office Property Management.png'),
     clientCategory: 'corporate',
