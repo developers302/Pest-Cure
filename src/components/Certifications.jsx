@@ -20,7 +20,13 @@ export default function Certifications() {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          {['ISO 9001:2015', 'IPCA', 'HACCP'].map((badge) => (
+          {[
+            'ISO Certified',
+            'FSSAI',
+            'Govt. of NCT',
+            'APMA',
+            'FIPP',
+          ].map((badge) => (
             <span
               key={badge}
               className="inline-flex items-center gap-2 rounded-full bg-pc-green px-4 py-2 text-sm font-semibold text-white"

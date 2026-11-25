@@ -87,9 +87,9 @@ export const officeLocations = [
     title: 'Mumbai (Maharashtra)',
     address:
       'Pest-Cure Incorporation, Uthalsar Naka, Thane West, Mumbai, Maharashtra - 400601',
-    contact: 'Mr. Praveen Kumar',
-    phone: formatPhone('8860583605'),
-    email: 'msm3@pest-cure.com',
+    contact: 'Ms. Alka Ghai',
+    phone: formatPhone('9910075305'),
+    email: 'crt@pest-cure.com',
   },
 ]
 

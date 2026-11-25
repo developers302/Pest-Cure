@@ -3,9 +3,17 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand accent — change ONLY this hex to update the bright accent sitewide */
-  /* Current: warm gold (pairs with forest green). Old green was #00AD3A */
-  --color-pc-green: #D4AF37;
+  /* Brand accent — solid mid-gold for text/borders; gradient used on fills */
+  /* Metallic gold from brand CTA (pairs with forest green). Old green was #00AD3A */
+  --color-pc-green: #C9A84B;
+  --pc-gold-gradient: linear-gradient(
+    90deg,
+    #A8903E 0%,
+    #C5B358 18%,
+    #E8D8A0 48%,
+    #D4C078 72%,
+    #B59E5F 100%
+  );
   /* Mid / dark greens stay as-is */
   --color-pc-green-dark: #06361d;
   --color-pc-green-mid: #0b6b3a;
@@ -68,10 +76,29 @@ img {
   display: block;
 }
 
+/* Gold gradient fills (buttons, badges) — opacity variants still use solid --color-pc-green */
+@layer utilities {
+  .bg-pc-green {
+    background-color: transparent !important;
+    background-image: var(--pc-gold-gradient) !important;
+  }
+
+  .text-pc-green-gradient {
+    background-image: var(--pc-gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
 /* Shared section typography — match home page */
 @layer components {
   .pc-eyebrow {
-    @apply text-sm font-extrabold uppercase tracking-[0.18em] text-pc-green sm:text-base;
+    @apply text-sm font-extrabold uppercase tracking-[0.18em] sm:text-base;
+    background-image: var(--pc-gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .pc-eyebrow-light {
@@ -79,7 +106,11 @@ img {
   }
 
   .pc-heading {
-    @apply mt-2 text-[28px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-pc-green sm:mt-3 sm:text-[40px] lg:text-[52px];
+    @apply mt-2 text-[28px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] sm:mt-3 sm:text-[40px] lg:text-[52px];
+    background-image: var(--pc-gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .pc-heading-dark {

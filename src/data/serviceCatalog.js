@@ -118,17 +118,17 @@ export const serviceCategories = [
     }),
     subServices: [
       sub(
-        'post-construction',
-        'Post-Construction Termite Treatment',
-        ['Residential', 'Commercial', 'Industrial'],
-        'All listed property types after construction is complete.',
-        img.termite,
-      ),
-      sub(
         'pre-construction',
         'Pre-Construction Termite Treatment',
         ['Residential', 'Commercial', 'Industrial'],
         'Applied during foundation / pre-build stages for lasting protection.',
+        img.termite,
+      ),
+      sub(
+        'post-construction',
+        'Post-Construction Termite Treatment',
+        ['Residential', 'Commercial', 'Industrial'],
+        'All listed property types after construction is complete.',
         img.termite,
       ),
       sub(

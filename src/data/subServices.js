@@ -83,15 +83,6 @@ export const serviceGroups = [
     icon: 'termite',
     items: [
       item(
-        'post-construction-termite',
-        SPECIALIST,
-        'Post-Construction Termite Treatment',
-        'For buildings already in use — drill-and-inject treatment around the structure.',
-        null,
-        null,
-        asset('Termite Control', 'Post-Construction Termite Treatment.png'),
-      ),
-      item(
         'pre-construction-termite',
         SPECIALIST,
         'Pre-Construction Termite Treatment',
@@ -99,6 +90,15 @@ export const serviceGroups = [
         null,
         null,
         asset('Termite Control', 'Pre-Construction Termite Treatment.png'),
+      ),
+      item(
+        'post-construction-termite',
+        SPECIALIST,
+        'Post-Construction Termite Treatment',
+        'For buildings already in use — drill-and-inject treatment around the structure.',
+        null,
+        null,
+        asset('Termite Control', 'Post-Construction Termite Treatment.png'),
       ),
       item(
         'termite-during-renovation',

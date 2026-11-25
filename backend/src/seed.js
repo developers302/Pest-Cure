@@ -29,63 +29,84 @@ if (!admin) {
   console.log('Admin updated:', email)
 }
 
-if ((await Product.countDocuments()) === 0) {
-  await Product.insertMany([
-    {
-      name: 'Eco Gel Cockroach Bait',
-      slug: 'eco-gel-cockroach-bait',
-      shortDescription: 'Targeted gel bait for kitchens and cabinets.',
-      description:
-        'Professional-grade cockroach gel bait for homes and commercial kitchens. Apply in cracks and crevices for lasting control.',
-      price: 499,
-      compareAtPrice: 649,
-      category: 'Cockroach Control',
-      image: '/home/eco-friendly-pest-control.png',
-      stock: 50,
-      features: ['Low odour', 'Kitchen safe when used as directed', 'Long residual'],
-    },
-    {
-      name: 'Anti-Termite Concentrate',
-      slug: 'anti-termite-concentrate',
-      shortDescription: 'Soil and wood treatment concentrate.',
-      description:
-        'Concentrated anti-termite formulation for pre and post construction treatment. Dilute as per label instructions.',
-      price: 1299,
-      compareAtPrice: 1499,
-      category: 'Termite Control',
-      image: '/home/anti-termite-treatment.png',
-      stock: 30,
-      features: ['Pre & post construction', 'Strong barrier', 'Professional use'],
-    },
-    {
-      name: 'Rat Bait Station Kit',
-      slug: 'rat-bait-station-kit',
-      shortDescription: 'Tamper-resistant stations with bait.',
-      description:
-        'Complete rodent station kit for homes, warehouses and societies. Place along walls and entry points.',
-      price: 899,
-      compareAtPrice: 1099,
-      category: 'Rodent Control',
-      image: '/home/rat-management.png',
-      stock: 40,
-      features: ['Tamper resistant', 'Reusable stations', 'Indoor / outdoor'],
-    },
-    {
-      name: 'Invisible Grill Starter Pack',
-      slug: 'invisible-grill-starter-pack',
-      shortDescription: 'Near-invisible balcony safety grill kit.',
-      description:
-        'Starter pack components for invisible grill installation on windows and balconies. Professional fitting recommended.',
-      price: 2499,
-      compareAtPrice: 2999,
-      category: 'Safety',
-      image: '/home/invisible-grill.png',
-      stock: 20,
-      features: ['Near invisible', 'Child & pet safety', 'Rust resistant'],
-    },
-  ])
-  console.log('Sample products seeded')
+const productCatalog = [
+  {
+    name: 'Eco Gel Cockroach Bait',
+    slug: 'eco-gel-cockroach-bait',
+    shortDescription:
+      'A targeted cockroach bait solution for homes and workplaces.',
+    description:
+      'A targeted cockroach bait solution designed to help manage cockroach infestations in homes and workplaces, offering a convenient approach to pest management.',
+    price: 499,
+    compareAtPrice: 649,
+    category: 'Cockroach Control',
+    image: '/home/eco-friendly-pest-control.png',
+    stock: 50,
+    features: [
+      'Easy and convenient application',
+      'Targeted bait placement',
+      'Suitable for use in cockroach-prone areas',
+    ],
+  },
+  {
+    name: 'Anti-Termite Concentrate',
+    slug: 'anti-termite-concentrate',
+    shortDescription: 'Soil and wood treatment concentrate.',
+    description:
+      'Concentrated anti-termite formulation for pre and post construction treatment. Dilute as per label instructions.',
+    price: 1299,
+    compareAtPrice: 1499,
+    category: 'Termite Control',
+    image: '/home/anti-termite-treatment.png',
+    stock: 30,
+    features: ['Pre & post construction', 'Strong barrier', 'Professional use'],
+  },
+  {
+    name: 'Rat Bait Station Kit',
+    slug: 'rat-bait-station-kit',
+    shortDescription:
+      'Tamper-resistant baiting solution for safe rodent control.',
+    description:
+      'A secure, tamper-resistant baiting solution designed to manage rodent activity by placing bait strategically while minimizing accidental access by children, pets and non-target animals.',
+    price: 899,
+    compareAtPrice: 1099,
+    category: 'Rodent Control',
+    image: '/home/rat-management.png',
+    stock: 40,
+    features: [
+      'Tamper-Resistant Design',
+      'Reusable Bait Stations',
+      'Suitable for Indoor & Outdoor Use',
+    ],
+  },
+  {
+    name: 'Invisible Grill Starter Pack',
+    slug: 'invisible-grill-starter-pack',
+    shortDescription:
+      'Balcony safety kit with open views, light and ventilation.',
+    description:
+      'A practical safety solution featuring essential components for installing invisible grills, offering secure balcony protection while maintaining open views, natural light and ventilation.',
+    price: 2499,
+    compareAtPrice: 2999,
+    category: 'Safety',
+    image: '/home/invisible-grill.png',
+    stock: 20,
+    features: [
+      'Unobstructed Outdoor Views',
+      'Enhanced Balcony Safety',
+      'Durable & Weather-Resistant Design',
+    ],
+  },
+]
+
+for (const product of productCatalog) {
+  await Product.findOneAndUpdate(
+    { slug: product.slug },
+    { $set: product },
+    { upsert: true, new: true },
+  )
 }
+console.log('Products upserted:', productCatalog.length)
 
 if ((await Review.countDocuments()) === 0) {
   await Review.insertMany([
