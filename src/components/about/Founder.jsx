@@ -18,7 +18,7 @@ export default function Founder() {
           <div className="flex flex-col justify-center px-2 pb-4 text-white sm:px-4 lg:px-8 lg:py-10">
             <p className="pc-eyebrow-light">Founder</p>
 
-            <h2 className="pc-heading-light">Ranjan A. Sapraa</h2>
+            <h2 className="pc-heading-light">Ranjan A Sapraa</h2>
 
             <div className="mt-5 space-y-4 text-base leading-relaxed text-white/90 sm:text-lg">
               <p className="text-justify">
