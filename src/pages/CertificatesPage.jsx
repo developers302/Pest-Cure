@@ -1,10 +1,29 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { X } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
 import { certificates } from '../data/certificates'
 
+const ALL_ID = 'all'
+
 export default function CertificatesPage() {
+  const [active, setActive] = useState(ALL_ID)
   const [preview, setPreview] = useState(null)
+
+  const tabs = useMemo(
+    () => [
+      { id: ALL_ID, label: 'All' },
+      ...certificates.map((item) => ({
+        id: item.title,
+        label: item.title.replace(' Certificate', '').replace(' Certified Organization', ''),
+      })),
+    ],
+    [],
+  )
+
+  const visible = useMemo(() => {
+    if (active === ALL_ID) return certificates
+    return certificates.filter((item) => item.title === active)
+  }, [active])
 
   return (
     <>
@@ -27,8 +46,28 @@ export default function CertificatesPage() {
 
       <section className="bg-[#F7F9F7] py-6 sm:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {certificates.map((item, index) => (
+          <div className="flex flex-wrap gap-2">
+            {tabs.map((tab) => {
+              const isActive = tab.id === active
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActive(tab.id)}
+                  className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                    isActive
+                      ? 'bg-pc-green text-white'
+                      : 'border border-black/10 bg-white text-pc-forest-text hover:border-pc-green/40'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {visible.map((item, index) => (
               <ScrollReveal key={item.src} delay={(index % 4) * 50} direction="scale">
                 <button
                   type="button"

@@ -3,7 +3,12 @@ import jwt from 'jsonwebtoken'
 import bcrypt from 'bcryptjs'
 import { Submission } from '../models/Submission.js'
 import { protect, adminOnly, requireSubmissionPin } from '../middleware/auth.js'
-import { sendNotification } from '../utils/mail.js'
+import {
+  buildCareerAttachments,
+  sendNotification,
+} from '../utils/mail.js'
+
+const CAREER_EMAIL = 'hrhead@pest-cure.com'
 
 const router = Router()
 
@@ -20,8 +25,19 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ message: 'Enter a valid email address' })
     }
 
+    const isCareer = type === 'career'
+    const adminEmail = process.env.NOTIFY_EMAIL || 'info@pest-cure.com'
+    const metaSafe = { ...(meta || {}) }
+    // Keep resume out of the plain-text dump; attach the file instead.
+    const resumeName = metaSafe.resumeName
+    delete metaSafe.resumeData
+
     sendNotification({
-      subject: `Pestcure form: ${type || 'enquiry'}`,
+      subject: isCareer
+        ? `Pestcure career application: ${metaSafe.role || name || 'Applicant'}`
+        : `Pestcure form: ${type || 'enquiry'}`,
+      to: isCareer ? CAREER_EMAIL : undefined,
+      cc: isCareer ? adminEmail : undefined,
       text: [
         `Type: ${type || 'other'}`,
         `Source: ${source || ''}`,
@@ -29,8 +45,12 @@ router.post('/', async (req, res) => {
         `Email: ${email || ''}`,
         `Phone: ${String(phone || '').replace(/\D/g, '').slice(-10)}`,
         `Message: ${message || ''}`,
-        `Details: ${JSON.stringify(meta || {})}`,
-      ].join('\n'),
+        resumeName ? `Resume: ${resumeName}` : '',
+        `Details: ${JSON.stringify(metaSafe)}`,
+      ]
+        .filter(Boolean)
+        .join('\n'),
+      attachments: isCareer ? buildCareerAttachments(meta || {}) : undefined,
     })
 
     const submission = await Submission.create({

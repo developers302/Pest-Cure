@@ -71,7 +71,7 @@ export const officeLocations = [
     title: 'Ludhiana (Punjab)',
     address:
       'Pest-Cure Incorporation, Indra Market, Gill Road, Ludhiana, Punjab - 141003',
-    contact: 'Ms. Kajal Gaur',
+    contact: 'Mrs. Kajal Gaur',
     phone: formatPhone('8860660698'),
     email: 'info@pest-cure.com',
   },
@@ -79,7 +79,7 @@ export const officeLocations = [
     title: 'Jaipur (Rajasthan)',
     address:
       'Pest-Cure Incorporation, Royal Plaza, Vidhyadhar Nagar, Jaipur, Rajasthan - 302023',
-    contact: 'Ms. Payal Parvanda',
+    contact: 'Mrs. Payal Parvanda',
     phone: formatPhone('9717188802'),
     email: 'info@pest-cure.com',
   },
@@ -148,14 +148,14 @@ export const exploreLinks = [
 ]
 
 export const footerMoreLinks = [
-  { label: 'Product', href: '/products' },
-  { label: 'Reviews', href: '/reviews' },
   { label: 'Careers', href: '/careers' },
-  { label: 'FAQs', href: '/faqs' },
+  { label: 'Certifications', href: '/certificates' },
+  { label: 'Clients', href: '/clients' },
+  { label: 'Blog', href: '/blog' },
 ]
 
 export const aboutStats = [
-  { value: '25', label: 'Years of service' },
+  { value: '26', label: 'Years of service' },
   { value: '60K', label: 'Happy customers' },
   { value: '4.9 ★', label: 'Average rating' },
   { value: 'Pan India', label: 'Service network' },
@@ -164,7 +164,7 @@ export const aboutStats = [
 export const historyMilestones = [
   { year: '2001', text: 'Pest Cure founded in Delhi NCR', filled: true },
   { year: '2010', text: "Years that built PestCure's foundation", filled: true },
-  { year: '2026', text: '25 years, Pan India', filled: true },
+  { year: '2026', text: '26 years, Pan India', filled: true },
   { year: 'Add year', text: 'Milestone placeholder', filled: false },
 ]
 
@@ -468,7 +468,7 @@ export const serviceCards = [
 export const whyChoose = [
   {
     slug: '25-years-experience',
-    label: '25 Years Experience',
+    label: '26 Years Experience',
     icon: 'award',
     logo: '/why-choose-logo/Group%201000001772.jpeg',
     title: '26 Years Of Trusted Pest Care',

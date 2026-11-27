@@ -22,6 +22,7 @@ export default function Founder() {
 
             <div className="mt-5 space-y-4 text-base leading-relaxed text-white/90 sm:text-lg">
               <p className="text-justify">
+                
                 Every great journey begins with a simple belief. For Pest Cure,
                 it was the belief that pest control deserved more than a quick
                 fix—it deserved professionalism, accountability, and a
@@ -29,7 +30,7 @@ export default function Founder() {
               </p>
 
               <p className="text-justify">
-                Driven by the vision of our founder, Ranjan A. Sapraa, we have
+                Driven by the vision of our founder, Ranjan A Sapraa, we have
                 grown into a PAN-India operation supported by a team of over 80
                 dedicated professionals. With more than two decades of
                 industry experience, Ranjan has built Pest Cure on the values

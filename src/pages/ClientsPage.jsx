@@ -2,13 +2,26 @@ import { useMemo, useState } from 'react'
 import ScrollReveal from '../components/ScrollReveal'
 import { clientCategories } from '../data/clients'
 
-export default function ClientsPage() {
-  const [active, setActive] = useState(clientCategories[0]?.id || '')
+const ALL_ID = 'all'
 
-  const category = useMemo(
-    () => clientCategories.find((c) => c.id === active) || clientCategories[0],
-    [active],
+export default function ClientsPage() {
+  const [active, setActive] = useState(ALL_ID)
+
+  const tabs = useMemo(
+    () => [{ id: ALL_ID, label: 'All Clients' }, ...clientCategories],
+    [],
   )
+
+  const category = useMemo(() => {
+    if (active === ALL_ID) {
+      return {
+        id: ALL_ID,
+        label: 'All Clients',
+        logos: clientCategories.flatMap((c) => c.logos),
+      }
+    }
+    return clientCategories.find((c) => c.id === active) || clientCategories[0]
+  }, [active])
 
   return (
     <>
@@ -30,7 +43,7 @@ export default function ClientsPage() {
       <section className="bg-[#F7F9F7] py-6 sm:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-2">
-            {clientCategories.map((tab) => {
+            {tabs.map((tab) => {
               const isActive = tab.id === active
               return (
                 <button
@@ -55,14 +68,16 @@ export default function ClientsPage() {
                 {category.label}
               </h2>
               <p className="mt-2 text-pc-muted">
-                Trusted partners across this sector.
+                {active === ALL_ID
+                  ? 'Trusted partners across every sector we serve.'
+                  : 'Trusted partners across this sector.'}
               </p>
             </div>
           </div>
 
           <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {category.logos.map((item, index) => (
-              <ScrollReveal key={item.src} delay={(index % 5) * 40} direction="scale">
+              <ScrollReveal key={`${item.src}-${index}`} delay={(index % 5) * 40} direction="scale">
                 <div
                   className="flex aspect-[5/3] items-center justify-center rounded-2xl border border-black/5 bg-white p-4 shadow-sm"
                   title={item.name}

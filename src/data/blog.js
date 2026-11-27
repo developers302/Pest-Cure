@@ -11,7 +11,7 @@ export const blogCategories = [
 export const blogPosts = [
   {
     slug: 'why-the-roaches-you-see-are-never-the-real-problem',
-    title: 'Why the roaches you see are never the real problem',
+    title: 'Why the cockroaches you see are never the real problem',
     excerpt:
       'What you spot at night is only a fraction of the colony. Here’s how infestations really grow — and what actually stops them.',
     category: 'cockroach',

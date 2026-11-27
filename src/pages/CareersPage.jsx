@@ -210,8 +210,8 @@ export default function CareersPage() {
             Tell Us About Yourself.
           </h2>
           <p className="mt-3 text-sm text-pc-muted sm:text-base">
-            Share your details and resume. Applications go to our team and also
-            appear in the admin panel.
+            Share your details and resume. Applications are emailed to{' '}
+            hrhead@pest-cure.com, copied to admin, and saved in the admin panel.
           </p>
 
           <form

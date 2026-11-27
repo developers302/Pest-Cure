@@ -79,6 +79,16 @@ export default function Services() {
             </ScrollReveal>
           ))}
         </div>
+
+        <div className="mt-8 flex justify-center">
+          <Link
+            to="/services"
+            className="inline-flex items-center gap-1.5 rounded-full bg-pc-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark"
+          >
+            View more
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
     </section>
   )
