@@ -139,10 +139,10 @@ export const navLinks = [
 
 export const exploreLinks = [
   { label: 'About', href: '/about' },
-  { label: 'Services', href: '/services' },
+ 
   { label: 'Product', href: '/products' },
   { label: 'Reviews', href: '/reviews' },
-  { label: 'Careers', href: '/careers' },
+ 
   { label: 'FAQs', href: '/faqs' },
   { label: 'Contact', href: '/contact' },
 ]

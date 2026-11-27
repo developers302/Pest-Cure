@@ -128,7 +128,7 @@ export default function Footer() {
                 ))}
             </ul>
 
-            <p className="mt-6 text-sm font-bold">Shop & Help</p>
+            <p className="mt-6 text-sm font-bold">Important Links</p>
 
             <ul className="mt-4 space-y-2">
               {footerMoreLinks
