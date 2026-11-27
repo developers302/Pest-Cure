@@ -68,9 +68,21 @@ export default function ServicesPage() {
         ? `Services suited to ${spaceType.title} in ${getSpaceLabel(space)}.`
         : `Choose your property type for ${getSpaceLabel(space)}.`
 
+  // Step 1 video a bit shorter; type/service image banners shorter still
+  const bannerShell =
+    step === 1
+      ? 'min-h-[200px] sm:min-h-[260px] lg:min-h-[380px] xl:min-h-[420px]'
+      : 'min-h-[160px] sm:min-h-[200px] lg:min-h-[260px] xl:min-h-[280px]'
+  const bannerPad =
+    step === 1
+      ? 'px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14'
+      : 'px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12'
+
   return (
     <>
-      <section className="relative z-20 isolate min-h-[240px] overflow-hidden bg-pc-forest-deep text-white sm:min-h-[300px] lg:min-h-[560px] xl:min-h-[640px]">
+      <section
+        className={`relative z-20 isolate overflow-hidden bg-pc-forest-deep text-white ${bannerShell}`}
+      >
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
           {step === 1 ? (
             <video
@@ -94,17 +106,18 @@ export default function ServicesPage() {
           <div className="absolute inset-0 bg-pc-forest-deep/50" />
         </div>
 
-        <div className="relative mx-auto flex min-h-[240px] max-w-4xl flex-col items-center justify-center px-4 py-14 text-center sm:min-h-[300px] sm:px-6 sm:py-16 lg:min-h-[560px] lg:px-8 lg:py-20 xl:min-h-[640px]">
-          {step > 1 ? (
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-pc-green">
+        <div
+          className={`relative mx-auto flex max-w-4xl flex-col items-center justify-center text-center ${bannerShell} ${bannerPad}`}
+        >
+          {step === 3 && spaceType ? (
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-pc-green">
               {getSpaceLabel(space)}
-              {spaceType ? ` · ${spaceType.title}` : ''}
             </p>
           ) : null}
-          <h1 className="text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[40px] lg:text-[52px]">
+          <h1 className="text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[40px] lg:text-[48px]">
             {bannerTitle}
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/90 sm:mt-3 sm:text-base lg:text-lg">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/90 sm:mt-3 sm:text-base">
             {bannerSub}
           </p>
         </div>
