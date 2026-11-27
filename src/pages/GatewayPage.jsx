@@ -23,7 +23,7 @@ const cards = [
     to: '/services',
     icon: Search,
     title: 'PestCure Services',
-    desc: 'I am experiencing a pest infestation.',
+    desc: 'I am experiencing a pest infestation',
     accent: 'from-[#06361D] to-[#0B6B3A]',
   },
   {

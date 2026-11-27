@@ -71,7 +71,7 @@ export default function Services() {
                     to={card.href || '/services'}
                     className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-pc-green transition hover:text-pc-green-dark"
                   >
-                    Enquire now
+                    Enquire Now
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -85,7 +85,7 @@ export default function Services() {
             to="/services"
             className="inline-flex items-center gap-1.5 rounded-full bg-pc-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark"
           >
-            View more
+            View More
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>

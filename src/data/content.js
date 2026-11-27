@@ -171,22 +171,22 @@ export const historyMilestones = [
 export const futureGoals = [
   {
     num: '01',
-    title: 'Grow Pan India',
+    title: 'Grow PAN India',
     desc: 'Bring trusted pest care to more communities across India.',
   },
   {
     num: '02',
-    title: 'A greener way forward',
+    title: 'A Greener Way Forward',
     desc: 'Advance responsible treatments that care for the environment.',
   },
   {
     num: '03',
-    title: 'Smarter technology',
+    title: 'Smarter Technology',
     desc: 'Use better tools for precise, proactive pest management.',
   },
   {
     num: '04',
-    title: 'Train experts',
+    title: 'Train Experts',
     desc: 'Build specialist skills through continuous team learning.',
   },
 ]
@@ -567,22 +567,22 @@ export const coteItems = [
   {
     
     title: 'Convenient',
-    desc: "We make pest management hassle-free with flexible scheduling, seamless service coordination, and customized solutions designed around your property's requirements and everyday convenience.",
+    desc: "We believe professional pest management should fit seamlessly into your routine. Our streamlined processes, accessible services, and tailored solutions ensure a hassle-free experience with minimal disruption to your everyday operations.",
   },
   {
     
     title: 'Punctual',
-    desc: 'We value your time and prioritize punctual service delivery, ensuring scheduled inspections and treatments are carried out efficiently, professionally, and with minimal disruption.',
+    desc: 'We understand that time is an invaluable business asset. Our commitment to punctuality is reflected in prompt communication, disciplined scheduling, and timely service execution, ensuring every commitment receives the attention it deserves.',
   },
   {
     
     title: 'Trustworthy',
-    desc: 'Built on years of experience and customer confidence, we deliver transparent recommendations, responsible practices, and dependable pest management services you can count on.',
+    desc: 'Trust forms the foundation of every lasting partnership. Through transparency, professional integrity, and consistent service standards, we build client relationships founded on accountability, confidence, and dependable expertise.',
   },
   {
    
     title: 'Effective',
-    desc: 'Our approach combines technical expertise, targeted treatments, and preventive strategies to address pest concerns at their source and support lasting protection.',
+    desc: 'Effective pest management requires more than temporary intervention. We combine technical expertise, innovative technologies, and carefully planned strategies to address specific challenges, deliver dependable outcomes, and support long-term protection.',
   },
 ]
 
