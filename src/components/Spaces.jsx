@@ -16,15 +16,15 @@ export default function Spaces() {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3">
           {industries.map((item, index) => (
-            <ScrollReveal key={item.name} delay={(index % 6) * 50}>
+            <ScrollReveal key={item.slug} delay={(index % 3) * 50}>
             <Link
               to={`/spaces/${item.slug}`}
               className="group block [perspective:1000px]"
             >
-              <div className="relative h-[132px] w-full rounded-2xl transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] sm:h-[148px]">
-                <div className="absolute inset-0 flex items-center justify-center rounded-2xl border border-black/8 bg-[#F3F1EC] px-3 py-4 text-center shadow-sm [backface-visibility:hidden]">
+              <div className="relative h-[148px] w-full rounded-2xl transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] sm:h-[160px]">
+                <div className="absolute inset-0 flex items-center justify-center rounded-2xl border border-black/8 bg-[#F3F1EC] px-4 py-4 text-center shadow-sm [backface-visibility:hidden]">
                   <div className="w-full">
                     <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-[#0B6B3A]/50" />
                     <h3 className="text-[13px] font-extrabold uppercase leading-snug tracking-wide text-[#303030] sm:text-sm">

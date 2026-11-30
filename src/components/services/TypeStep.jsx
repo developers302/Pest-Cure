@@ -24,15 +24,12 @@ export default function TypeStep({ space, onBack, onSelect }) {
         <span className="font-medium text-pc-forest-text">{spaceLabel}</span>
       </p>
 
-      <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 className="text-[26px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize text-pc-forest-text sm:text-[36px] lg:text-[44px]">
-            What Type Of {spaceLabel} Space?
-          </h2>
-          <p className="mt-2 text-sm text-pc-muted sm:text-base">
-            Pick your property type for {spaceLabel}.
-          </p>
-        </div>
+      <div className="mt-3">
+        <h2 className="text-[26px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize text-pc-forest-text sm:text-[36px] lg:text-[44px]">
+          {isResidential
+            ? 'Choose Your Residential Property Type'
+            : `Choose Your ${spaceLabel} Property Type`}
+        </h2>
       </div>
 
       <div

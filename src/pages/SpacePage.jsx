@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { Check, TriangleAlert } from 'lucide-react'
 import { getIndustry } from '../data/content'
 import { clientCategories } from '../data/clients'
 import ScrollReveal from '../components/ScrollReveal'
@@ -11,6 +11,7 @@ export default function SpacePage() {
 
   const category = clientCategories.find((c) => c.id === space.clientCategory)
   const heroImage = space.detailImage || space.image
+  const solutions = space.solutions || []
 
   return (
     <div className="bg-[#F7F6F2]">
@@ -31,8 +32,14 @@ export default function SpacePage() {
             <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               {space.name}
             </h1>
+            {space.subtitle ? (
+              <p className="mt-3 max-w-2xl text-sm font-medium text-pc-green sm:text-base">
+                {space.subtitle}
+              </p>
+            ) : null}
             <p className="mt-4 max-w-xl text-white/85">
-              The problem we see most often, the services we deliver here, and the clients we already serve in this category.
+              Common problems we see in this space, and the Pest Cure solutions
+              we deliver.
             </p>
           </ScrollReveal>
         </div>
@@ -40,9 +47,10 @@ export default function SpacePage() {
 
       <section className="mx-auto grid max-w-7xl gap-4 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-2 lg:px-8">
         <ScrollReveal direction="left">
-          <article className="h-full rounded-3xl border border-black/5 bg-white p-6 sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-wide text-pc-green">
-              The problem
+          <article className="h-full rounded-3xl border border-red-100 bg-white p-6 sm:p-8">
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-red-600">
+              <TriangleAlert className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+              Common problems
             </p>
             <p className="mt-3 text-lg leading-relaxed text-pc-forest-text">
               {space.problem}
@@ -52,11 +60,27 @@ export default function SpacePage() {
         <ScrollReveal direction="right" delay={80}>
           <article className="h-full rounded-3xl border border-black/5 bg-white p-6 sm:p-8">
             <p className="text-xs font-bold uppercase tracking-wide text-pc-green">
-              Our solution
+              Pest Cure solutions
             </p>
-            <p className="mt-3 text-lg leading-relaxed text-pc-forest-text">
-              {space.solution}
-            </p>
+            {solutions.length ? (
+              <ul className="mt-4 space-y-3">
+                {solutions.map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-2.5 text-base leading-relaxed text-pc-forest-text"
+                  >
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-pc-mint-soft text-pc-green">
+                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : space.solution ? (
+              <p className="mt-3 text-lg leading-relaxed text-pc-forest-text">
+                {space.solution}
+              </p>
+            ) : null}
             <Link
               to="/contact"
               className="mt-6 inline-flex rounded-full bg-pc-green px-6 py-3 text-sm font-semibold text-white hover:bg-pc-green-dark"
@@ -66,46 +90,6 @@ export default function SpacePage() {
           </article>
         </ScrollReveal>
       </section>
-
-      {space.services?.length ? (
-        <section className="bg-white py-6 sm:py-8">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <ScrollReveal>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-pc-green">
-                Services we deliver
-              </p>
-              <h2 className="mt-2 text-[28px] font-extrabold tracking-[-0.03em] text-pc-forest-text sm:text-[36px]">
-                What we can do in {space.name}
-              </h2>
-              <p className="mt-2 max-w-2xl text-pc-muted">
-                These are the treatments and programmes we commonly run for this kind of space.
-              </p>
-            </ScrollReveal>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {space.services.map((service, index) => (
-                <ScrollReveal key={service.title} delay={index * 70}>
-                  <Link
-                    to={service.href}
-                    className="group flex h-full flex-col rounded-2xl border border-black/5 bg-[#F7F9F7] p-5 transition hover:-translate-y-1 hover:border-pc-green/40 hover:bg-white hover:shadow-md"
-                  >
-                    <h3 className="text-lg font-bold text-pc-forest-text group-hover:text-pc-green">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2 flex-1 text-sm text-pc-muted">
-                      {service.desc}
-                    </p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-pc-green">
-                      View service
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </Link>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       {category ? (
         <section className="bg-[#F7F9F7] py-6 sm:py-8">

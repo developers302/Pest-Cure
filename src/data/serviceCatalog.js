@@ -36,7 +36,7 @@ function makeDetail(title, opts = {}) {
       opts.intro ||
       `${title} — planned carefully for your space, with clear next steps and lasting care.`,
     highlightTitle:
-      opts.highlightTitle || 'Look beneath the surface. Plan for the source.',
+      opts.highlightTitle || 'Look Beyond Visible Pests. Target the Source.',
     highlightText:
       opts.highlightText ||
       `We inspect how ${short.toLowerCase()} shows up in your property, then build a site-led plan that fits residential, commercial or industrial use.`,
@@ -51,7 +51,7 @@ function makeDetail(title, opts = {}) {
       opts.strategyTitle || 'Treat the affected areas with a site-led plan.',
     strategyText:
       opts.strategyText ||
-      'Inspection first, then targeted treatment, aftercare guidance and follow-up where needed.',
+      'Inspection first, then targeted treatment, aftercare guidance and routine follow-up.',
     visitTitle: opts.visitTitle || 'What happens during a visit.',
     visitSteps: opts.visitSteps || [
       'Inspect the visible evidence',
@@ -67,7 +67,9 @@ function makeDetail(title, opts = {}) {
       'Share photos ahead of the visit when possible',
     ],
     formTitle: opts.formTitle || `Let's discuss ${short.toLowerCase()}.`,
-    formMessageLabel: opts.formMessageLabel || 'What are you seeing?',
+    formMessageLabel:
+      opts.formMessageLabel ||
+      'What Signs of Pest Infestation Have You Observed?',
     formMessagePlaceholder:
       opts.formMessagePlaceholder ||
       'Tell us the property type, rooms affected and how long it has been going on',
@@ -121,28 +123,28 @@ export const serviceCategories = [
         'pre-construction',
         'Pre-Construction Termite Treatment',
         ['Residential', 'Commercial', 'Industrial'],
-        'Applied during foundation / pre-build stages for lasting protection.',
+        'A preventive treatment applied to the soil and foundation before construction to create a protective barrier against termites and minimise future infestation risks.',
         img.termite,
       ),
       sub(
         'post-construction',
         'Post-Construction Termite Treatment',
         ['Residential', 'Commercial', 'Industrial'],
-        'All listed property types after construction is complete.',
+        'A specialised treatment for existing buildings that targets termite activity through strategic drilling and chemical application to protect structural elements from damage.',
         img.termite,
       ),
       sub(
         'during-renovation',
         'Termite Treatment During Renovation',
         ['Residential', 'Commercial', 'Industrial'],
-        'Ideal when floors, walls or woodwork are opened during renovation.',
+        'An effective termite protection solution carried out during renovation, targeting exposed surfaces, wooden structures and vulnerable areas before new materials are installed.',
         img.termite,
       ),
       sub(
         'reticulation-system',
-        'Reticulation Termite Treatment / System',
+        'Termite Reticulation System',
         ['Residential', 'Commercial', 'Industrial'],
-        'Pipe-based system for ongoing termite management around the structure.',
+        'An integrated termite protection system featuring underground piping that allows termiticide to be distributed around the building foundation for ongoing preventive protection.',
         img.termite,
       ),
     ],
@@ -158,7 +160,7 @@ export const serviceCategories = [
     detail: makeDetail('Cockroach Gel Treatment', {
       intro:
         'Precise gel baiting for kitchens and wet areas — small placements that target where cockroaches hide.',
-      highlightTitle: 'Small placements. A focused approach.',
+      highlightTitle: 'Look Beyond Visible Pests. Target the Source.',
       highlightText:
         'Gel is applied in cracks, corners and harbourage points — so treatment reaches the colony, not only the cockroaches you see.',
       infoTitle: 'Hidden pests. Familiar places.',
@@ -170,7 +172,7 @@ export const serviceCategories = [
       ],
       strategyTitle: 'Treat the hiding places, not just the sightings.',
       strategyText:
-        'We map activity, place gel strategically and guide you on what to expect as the colony responds over the following days.',
+        'Inspection first, then targeted treatment, aftercare guidance and routine follow-up.',
       visitTitle: 'What happens during a visit',
       visitSteps: [
         'Inspect kitchens and wet-area harbourage',
@@ -179,7 +181,8 @@ export const serviceCategories = [
         'Review results and plan next steps if needed',
       ],
       formTitle: "Let's discuss cockroach signs.",
-      formMessageLabel: 'Where are you seeing cockroaches?',
+      formMessageLabel:
+        'What Signs of Pest Infestation Have You Observed?',
       formMessagePlaceholder:
         'e.g. kitchen, bathroom, how often, day or night sightings',
       formButton: 'Send enquiry',
@@ -189,13 +192,12 @@ export const serviceCategories = [
         'epc-cockroach',
         'EPC Cockroach Control',
         ['Residential', 'Commercial', 'Industrial', 'Offices'],
-        'Enhanced residual treatment for heavy cockroach problems.',
+        'A specialised cockroach control solution that targets hiding and breeding areas, helping reduce pest activity and maintain cleaner, more hygienic indoor environments.',
         img.cockroach,
         {
           intro:
-            'An enhanced approach for heavy cockroach activity — residual treatment with clear follow-through.',
-          highlightTitle:
-            'An enhanced, residual treatment for heavy cockroach problems.',
+            'A specialised cockroach control solution that targets hiding and breeding areas, helping reduce pest activity and maintain cleaner, more hygienic indoor environments.',
+          highlightTitle: 'Look Beyond Visible Pests. Target the Source.',
           highlightText:
             'When gel alone is not enough, EPC uses a stronger residual plan suited to kitchens, shared spaces and persistent colonies.',
           infoTitle: 'The problem',
@@ -207,7 +209,7 @@ export const serviceCategories = [
           ],
           strategyTitle: 'Our solution',
           strategyText:
-            'A site survey followed by residual spray and targeted placements — built for tougher infestations and lasting control.',
+            'Inspection first, then targeted treatment, aftercare guidance and routine follow-up.',
           visitTitle: 'What happens during a visit',
           visitSteps: [
             'Survey the property and risk zones',
@@ -229,12 +231,12 @@ export const serviceCategories = [
         'gpc-cockroach',
         'GPC Cockroach Control',
         ['Residential', 'Commercial', 'Industrial', 'Offices'],
-        'General treatment for routine cockroach control and upkeep.',
+        'A targeted cockroach management treatment designed to address infestation in residential and commercial spaces through strategic application and effective pest control measures.',
         img.cockroach,
         {
           intro:
-            'A general treatment for routine cockroach control — practical care for homes and workplaces.',
-          highlightTitle: 'A general treatment for routine cockroach control.',
+            'A targeted cockroach management treatment designed to address infestation in residential and commercial spaces through strategic application and effective pest control measures.',
+          highlightTitle: 'Look Beyond Visible Pests. Target the Source.',
           highlightText:
             'GPC suits regular maintenance and moderate activity — clear treatment, sensible products and simple aftercare.',
           infoTitle: 'The problem',
@@ -246,7 +248,7 @@ export const serviceCategories = [
           ],
           strategyTitle: 'Our solution',
           strategyText:
-            'Inspection, targeted general treatment and product choices matched to the level of activity in your space.',
+            'Inspection first, then targeted treatment, aftercare guidance and routine follow-up.',
           visitTitle: 'What happens during a visit',
           visitSteps: [
             'Inspect common cockroach harbourage',

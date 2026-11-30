@@ -53,10 +53,11 @@ export default function ServicesStep({ space, spaceType, onBack }) {
       </p>
 
       <h2 className="mt-3 text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize text-pc-forest-text sm:text-[40px] lg:text-[48px]">
-        Services For {typeTitle || spaceLabel}
+        What Signs of Pest Infestation Have You Observed?
       </h2>
       <p className="mt-2 text-sm text-pc-muted sm:text-base">
-        Tap a service to see details and enquire.
+        Inspection first, then targeted treatment, aftercare guidance and
+        routine follow-up.
       </p>
 
       <div className="relative mt-4 sm:mt-6">

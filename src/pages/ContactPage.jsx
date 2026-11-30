@@ -133,13 +133,12 @@ export default function ContactPage() {
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <ScrollReveal>
           <div className="max-w-3xl">
-            <p className="pc-eyebrow">We&apos;re Here To Help</p>
+            <p className="pc-eyebrow">Contact Us</p>
             <h1 className="pc-heading text-3xl sm:text-4xl">
-              Let&apos;s Start A Conversation.
+              Our Team of Experts is Here to Help
             </h1>
-            <p className="pc-sub max-w-none text-sm sm:text-base lg:whitespace-nowrap">
-              Need pest control, looking to join our team, or have a business idea?
-              Choose an enquiry type below and tell us how we can help.
+            <p className="pc-sub max-w-none text-sm sm:text-base">
+              Start a Conversation with Our Team
             </p>
           </div>
         </ScrollReveal>
@@ -148,11 +147,13 @@ export default function ContactPage() {
           <ScrollReveal direction="left">
           <div>
             <h2 className="text-xl font-bold text-pc-green sm:text-2xl">
-              A Little Help Starts Here.
+              Your First Step Towards a Safer Space Starts Here
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-pc-muted">
-              Use the form, or get in touch directly — our team is happy to guide
-              you.
+              Looking to join our team—{' '}
+              <span className="font-bold text-pc-forest-text">
+                Interested in Building Your Career with Us?
+              </span>
             </p>
 
             <div className="mt-8 space-y-5">

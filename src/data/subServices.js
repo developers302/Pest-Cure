@@ -21,7 +21,7 @@ function detail(title, extra) {
       extra.intro ||
       `${title} — planned carefully for your space, with clear next steps and lasting\u00A0care.`,
     highlightTitle:
-      extra.highlightTitle || 'Look Beneath The Surface. Plan For The Source.',
+      extra.highlightTitle || 'Look Beyond Visible Pests. Target the Source.',
     highlightText:
       extra.highlightText ||
       'We inspect the property, explain findings, and treat the areas that matter for lasting\u00A0results.',
@@ -35,7 +35,7 @@ function detail(title, extra) {
     strategyTitle: extra.strategyTitle || 'Our Solution',
     strategyText:
       extra.strategyText ||
-      'Inspection first, then targeted treatment, aftercare guidance and follow-up where\u00A0needed.',
+      'Inspection first, then targeted treatment, aftercare guidance and routine\u00A0follow-up.',
     visitTitle: extra.visitTitle || 'What Happens During A Visit',
     visitSteps: extra.visitSteps || [
       'Inspect the visible evidence',
@@ -51,7 +51,9 @@ function detail(title, extra) {
       'Share photos ahead of the visit when possible',
     ],
     formTitle: extra.formTitle || `Let's Discuss This Service.`,
-    formMessageLabel: extra.formMessageLabel || 'What are you seeing?',
+    formMessageLabel:
+      extra.formMessageLabel ||
+      'What Signs of Pest Infestation Have You Observed?',
     formMessagePlaceholder:
       extra.formMessagePlaceholder ||
       'Tell us the property type, rooms affected and how long it has been going on',
@@ -86,7 +88,7 @@ export const serviceGroups = [
         'pre-construction-termite',
         SPECIALIST,
         'Pre-Construction Termite Treatment',
-        'Soil / foundation treatment before the building goes up.',
+        'A preventive treatment applied to the soil and foundation before construction to create a protective barrier against termites and minimise future infestation risks.',
         null,
         null,
         asset('Termite Control', 'Pre-Construction Termite Treatment.png'),
@@ -95,7 +97,7 @@ export const serviceGroups = [
         'post-construction-termite',
         SPECIALIST,
         'Post-Construction Termite Treatment',
-        'For buildings already in use — drill-and-inject treatment around the structure.',
+        'A specialised treatment for existing buildings that targets termite activity through strategic drilling and chemical application to protect structural elements from damage.',
         null,
         null,
         asset('Termite Control', 'Post-Construction Termite Treatment.png'),
@@ -104,7 +106,7 @@ export const serviceGroups = [
         'termite-during-renovation',
         SPECIALIST,
         'Termite Treatment During Renovation',
-        'When floors or walls are open — treat while access is easy.',
+        'An effective termite protection solution carried out during renovation, targeting exposed surfaces, wooden structures and vulnerable areas before new materials are installed.',
         null,
         null,
         asset('Termite Control', 'Termite Treatment During Renovation.png'),
@@ -112,8 +114,8 @@ export const serviceGroups = [
       item(
         'reticulation-termite',
         SPECIALIST,
-        'Reticulation Termite Treatment / System',
-        'Pipe network for ongoing termite management — villas, houses, showrooms and sites.',
+        'Termite Reticulation System',
+        'An integrated termite protection system featuring underground piping that allows termiticide to be distributed around the building foundation for ongoing preventive protection.',
         null,
         null,
         asset(
@@ -132,10 +134,10 @@ export const serviceGroups = [
         'gpc-cockroach',
         'GPC',
         'GPC Cockroach Control',
-        'General treatment — residential, commercial offices and industrial.',
+        'A targeted cockroach management treatment designed to address infestation in residential and commercial spaces through strategic application and effective pest control measures.',
         ['Residential', 'Commercial', 'Industrial', 'Offices'],
         {
-          highlightTitle: 'A General Treatment For Routine Cockroach Control.',
+          highlightTitle: 'Look Beyond Visible Pests. Target the Source.',
           products: [
             'General residual spray',
             'Cockroach gel bait',
@@ -150,11 +152,10 @@ export const serviceGroups = [
         'epc-cockroach',
         'EPC',
         'EPC Cockroach Control',
-        'Enhanced treatment for homes, businesses and industrial units.',
+        'A specialised cockroach control solution that targets hiding and breeding areas, helping reduce pest activity and maintain cleaner, more hygienic indoor environments.',
         ['Residential', 'Commercial', 'Industrial', 'Offices'],
         {
-          highlightTitle:
-            'An Enhanced, Residual Treatment For Heavy Cockroach Problems.',
+          highlightTitle: 'Look Beyond Visible Pests. Target the Source.',
           products: [
             'Residual spray concentrate',
             'Crack & crevice gel',
