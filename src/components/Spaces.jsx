@@ -19,32 +19,28 @@ export default function Spaces() {
         <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3">
           {industries.map((item, index) => (
             <ScrollReveal key={item.slug} delay={(index % 3) * 50}>
-            <Link
-              to={`/spaces/${item.slug}`}
-              className="group block [perspective:1000px]"
-            >
-              <div className="relative h-[148px] w-full rounded-2xl transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] sm:h-[160px]">
-                <div className="absolute inset-0 flex items-center justify-center rounded-2xl border border-black/8 bg-[#F3F1EC] px-4 py-4 text-center shadow-sm [backface-visibility:hidden]">
-                  <div className="w-full">
-                    <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-[#0B6B3A]/50" />
-                    <h3 className="text-[13px] font-extrabold uppercase leading-snug tracking-wide text-[#303030] sm:text-sm">
-                      {item.name}
-                    </h3>
-                    <p className="mt-1.5 text-[11px] font-medium text-[#5c665e]">
-                      Explore Our Solutions
-                    </p>
-                  </div>
-                </div>
+              <Link
+                to={`/spaces/${item.slug}`}
+                className="group relative flex min-h-[168px] overflow-hidden rounded-2xl border border-black/8 bg-[#F3F1EC] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-transparent hover:shadow-lg sm:min-h-[180px]"
+              >
+                {/* Hover photo — faded under overlay so baked image text doesn't fight UI */}
+                <img
+                  src={item.detailImage || item.image}
+                  alt=""
+                  className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-center opacity-0 transition duration-500 group-hover:scale-100 group-hover:opacity-100"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-pc-forest-deep/0 transition duration-300 group-hover:bg-pc-forest-deep/70" />
 
-                <div className="absolute inset-0 overflow-hidden rounded-2xl shadow-lg [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                  <img
-                    src={item.image}
-                    alt=""
-                    className="h-full w-full object-cover object-center"
-                  />
+                <div className="relative z-10 flex w-full flex-col items-center justify-center px-5 py-6 text-center">
+                  <div className="mb-2.5 h-1 w-8 rounded-full bg-[#0B6B3A]/50 transition group-hover:bg-pc-green" />
+                  <h3 className="text-balance text-[13px] font-extrabold uppercase leading-snug tracking-wide text-[#303030] antialiased sm:text-sm group-hover:text-white">
+                    {item.name}
+                  </h3>
+                  <p className="mt-2 text-[11px] font-medium text-[#5c665e] transition group-hover:text-white/85">
+                    Explore Our Solutions
+                  </p>
                 </div>
-              </div>
-            </Link>
+              </Link>
             </ScrollReveal>
           ))}
         </div>
