@@ -23,27 +23,15 @@ export default function Founder() {
             <div className="mt-5 space-y-4 text-base leading-relaxed text-white/90 sm:text-lg">
               <p className="text-justify">
                 
-                Every great journey begins with a simple belief. For Pest Cure,
-                it was the belief that pest control deserved more than a quick
-                fix—it deserved professionalism, accountability, and a
-                commitment to protecting the spaces people call their own.
+              For Ranjan A. Sapra, founder of Pest Cure, leadership is an expression of vision, curiosity, and the courage to explore beyond convention. With over two decades of industry experience, he brings together business acumen, global exposure, and an enduring commitment to continuous evolution. 
               </p>
 
               <p className="text-justify">
-                Driven by the vision of our founder, Ranjan A Sapraa, we have
-                grown into a PAN-India operation supported by a team of over 80
-                dedicated professionals. With more than two decades of
-                industry experience, Ranjan has built Pest Cure on the values
-                of customer care, continuous innovation, and lasting
-                relationships.
+              Having travelled across more than 55 countries, Ranjan draws inspiration from diverse cultures and perspectives. A former theater artist with 27 stage performances, he has also represented three brands across OTT platforms and appeared in a Bollywood film. A discerning observer, active listener, and natural networker, he continues exploring AI and pursuing his passion for pistol shooting. 
               </p>
 
               <p className="text-justify">
-                Today, every home we protect and every business we serve
-                reflects our commitment to excellence. As we continue to grow,
-                our mission remains unchanged: to deliver dependable pest
-                control solutions that let people live and work with greater
-                confidence, comfort, and peace of mind.
+              His diverse experiences inform the vision with which he leads Pest Cure, a PAN-India organization of over 100 professionals. Under his leadership, the company has evolved across three specialized business units, serving residential, commercial, industrial, and government sectors, while exploring opportunities in international markets with an unwavering commitment to excellence. 
               </p>
             </div>
           </div>
