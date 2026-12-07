@@ -126,6 +126,7 @@ export const socialLinks = [
 ]
 
 export const navLinks = [
+  { label: 'Home', href: '/home' },
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Product', href: '/products' },
@@ -138,11 +139,10 @@ export const navLinks = [
 ]
 
 export const exploreLinks = [
+  { label: 'Home', href: '/home' },
   { label: 'About', href: '/about' },
- 
   { label: 'Product', href: '/products' },
   { label: 'Reviews', href: '/reviews' },
- 
   { label: 'FAQs', href: '/faqs' },
   { label: 'Contact', href: '/contact' },
 ]

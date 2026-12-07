@@ -21,6 +21,7 @@ import { email, navLinks, phones } from '../data/content'
 function isPageActive(link, isActive) {
   if (!isActive) return false
 
+  if (link.label === 'Home' && link.href === '/home') return true
   if (link.href === '/about') return true
   if (link.label === 'Services' && link.href === '/services') return true
   if (link.label === 'Product' && link.href === '/products') return true
