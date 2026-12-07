@@ -8,8 +8,15 @@ export default function SpacePage() {
   const { slug } = useParams()
   const space = getIndustry(slug)
   if (!space) return <Navigate to="/home" replace />
+  if (space.slug !== slug) return <Navigate to={`/spaces/${space.slug}`} replace />
 
-  const category = clientCategories.find((c) => c.id === space.clientCategory)
+  const category =
+    clientCategories.find((c) => c.id === space.clientCategory) ||
+    clientCategories.find((c) =>
+      c.label.toLowerCase().includes(
+        (space.clientCategory || '').split('-')[0] || '',
+      ),
+    )
   const heroImage = space.detailImage || space.image
   const solutions = space.solutions || []
 
@@ -22,7 +29,7 @@ export default function SpacePage() {
             alt=""
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-pc-forest-deep/72" />
+          <div className="absolute inset-0 bg-neutral-900/65" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <ScrollReveal>

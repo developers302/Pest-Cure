@@ -87,10 +87,64 @@ export const officeLocations = [
     title: 'Mumbai (Maharashtra)',
     address:
       'Pest-Cure Incorporation, Uthalsar Naka, Thane West, Mumbai, Maharashtra - 400601',
-    contact: 'Ms. Alka Ghai',
+    contact: 'Mrs. Alka Ghai',
     phone: formatPhone('9910075305'),
     email: 'crt@pest-cure.com',
   },
+]
+
+/** Google Play app listing — update when the live store URL is ready */
+export const playStoreUrl =
+  'https://play.google.com/store/apps/details?id=com.pestcure.app'
+export const playStoreQr = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(playStoreUrl)}`
+
+export const reviewPlatforms = [
+  {
+    id: 'gmb',
+    label: 'Google My Business',
+    href: 'https://www.google.com/search?q=Pest+Cure+Incorporation',
+    desc: 'Read and share reviews on Google',
+  },
+  {
+    id: 'justdial',
+    label: 'Justdial',
+    href: 'https://www.justdial.com',
+    desc: 'Find Pestcure ratings on Justdial',
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    href: 'https://www.facebook.com/pestcureinc',
+    desc: 'Customer feedback on Facebook',
+  },
+]
+
+export const reviewGallery = [
+  '/gallary/gallery1.jpeg',
+  '/gallary/gallery2.jpeg',
+  '/gallary/gallery3.jpeg',
+  '/gallary/gallery4.jpeg',
+  '/gallary/gallery5.jpeg',
+  '/gallary/gallery6.jpeg',
+]
+
+export const careerGallery = [
+  { src: '/gallary/gallery1.jpeg', label: 'Awards' },
+  { src: '/gallary/gallery2.jpeg', label: 'Achievements' },
+  { src: '/gallary/gallery3.jpeg', label: 'Team Events' },
+  { src: '/gallary/gallery4.jpeg', label: 'Celebrations' },
+  { src: '/gallary/gallery5.jpeg', label: 'Field Wins' },
+  { src: '/gallary/gallery6.jpeg', label: 'Culture' },
+]
+
+export const careerRoles = [
+  'Technician',
+  'Sales Executive',
+  'Operations',
+  'Customer Care',
+  'Supervisor',
+  'Manager',
+  'Other',
 ]
 
 export const footerServices = [
@@ -129,6 +183,7 @@ export const navLinks = [
   { label: 'Home', href: '/home' },
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
+  { label: 'All Services', href: '/all-services' },
   { label: 'Product', href: '/products' },
   { label: 'Reviews', href: '/reviews' },
   { label: 'FAQs', href: '/faqs' },
@@ -148,6 +203,7 @@ export const exploreLinks = [
 ]
 
 export const footerMoreLinks = [
+  { label: 'All Services', href: '/all-services' },
   { label: 'Careers', href: '/careers' },
   { label: 'Certifications', href: '/certificates' },
   { label: 'Clients', href: '/clients' },
@@ -385,8 +441,25 @@ export const industries = [
   },
 ]
 
+/** Old space slugs → current slugs (name/category sync after rename) */
+const industryAliases = {
+  'food-beverage-processing': 'food-processing-manufacturing',
+  'office-property': 'corporate-offices-commercial',
+  hospitality: 'hotels-resorts-hospitality',
+  'health-care': 'hospitals-healthcare',
+  logistics: 'warehouses-logistics',
+  education: 'schools-colleges-universities',
+  retail: 'shopping-malls-retail',
+  government: 'government-buildings-institutions',
+  'other-industries': 'construction-real-estate',
+  residential: 'construction-real-estate',
+  pharmaceutical: 'hospitals-healthcare',
+  'food-service': 'hotels-resorts-hospitality',
+}
+
 export function getIndustry(slug) {
-  return industries.find((item) => item.slug === slug) || null
+  const resolved = industryAliases[slug] || slug
+  return industries.find((item) => item.slug === resolved) || null
 }
 
 export const serviceCards = [

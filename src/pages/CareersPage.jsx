@@ -8,6 +8,10 @@ import {
   Upload,
 } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
+import {
+  careerGallery,
+  careerRoles,
+} from '../data/content'
 import { saveEnquiry } from '../lib/enquiry'
 import {
   digitsOnly,
@@ -20,22 +24,22 @@ const lifeCards = [
   {
     icon: Users,
     title: 'A Team That Backs You',
-    desc: 'Work with trained specialists who share knowledge, celebrate wins and grow together.',
+    desc: 'Work With Trained Specialists Who Share Knowledge, Celebrate Wins And Grow Together.',
   },
   {
     icon: ShieldCheck,
     title: 'Purpose-Led Work',
-    desc: 'Every visit protects a home, workplace or institution that people depend on.',
+    desc: 'Every Visit Protects A Home, Workplace Or Institution That People Depend On.',
   },
   {
     icon: HeartHandshake,
     title: 'Respect & Fairness',
-    desc: 'Clear roles, fair pay practices and a culture that values integrity over shortcuts.',
+    desc: 'Clear Roles, Fair Pay Practices And A Culture That Values Integrity Over Shortcuts.',
   },
   {
     icon: Sparkles,
     title: 'Room To Grow',
-    desc: 'From field expertise to leadership paths — we invest in people who take ownership.',
+    desc: 'From Field Expertise To Leadership Paths — We Invest In People Who Take Ownership.',
   },
 ]
 
@@ -76,11 +80,11 @@ export default function CareersPage() {
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     ]
     if (!allowed.includes(file.type) && !/\.(pdf|doc|docx)$/i.test(file.name)) {
-      setErrors((e) => ({ ...e, resume: 'Upload a PDF or Word resume' }))
+      setErrors((e) => ({ ...e, resume: 'Upload A PDF Or Word Resume' }))
       return
     }
     if (file.size > 2 * 1024 * 1024) {
-      setErrors((e) => ({ ...e, resume: 'Resume must be under 2 MB' }))
+      setErrors((e) => ({ ...e, resume: 'Resume Must Be Under 2 MB' }))
       return
     }
     const reader = new FileReader()
@@ -98,12 +102,12 @@ export default function CareersPage() {
   const onSubmit = async (e) => {
     e.preventDefault()
     const next = {}
-    if (!isValidName(form.name)) next.name = 'Enter a valid name'
-    if (!isValidEmail(form.email)) next.email = 'Enter a valid email'
-    if (!isValidPhone(form.phone)) next.phone = 'Enter a 10-digit phone number'
-    if (!form.role.trim()) next.role = 'Tell us the role you want'
-    if (!form.message.trim()) next.message = 'Share a short note about yourself'
-    if (!form.resumeData) next.resume = 'Please attach your resume'
+    if (!isValidName(form.name)) next.name = 'Enter A Valid Name'
+    if (!isValidEmail(form.email)) next.email = 'Enter A Valid Email'
+    if (!isValidPhone(form.phone)) next.phone = 'Enter A 10-Digit Phone Number'
+    if (!form.role.trim()) next.role = 'Select A Role'
+    if (!form.message.trim()) next.message = 'Share A Short Note About Yourself'
+    if (!form.resumeData) next.resume = 'Please Attach Your Resume'
     setErrors(next)
     if (Object.keys(next).length) return
 
@@ -125,7 +129,7 @@ export default function CareersPage() {
         },
       })
       setForm(empty)
-      setSuccess('Application received. Our team will review and get back to you.')
+      setSuccess('Application Received. Our Team Will Review And Get Back To You.')
     } catch (err) {
       setErrors({ form: err.message })
     } finally {
@@ -146,9 +150,41 @@ export default function CareersPage() {
             Build A Career That Protects What Matters.
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Join a team that has served homes, businesses and institutions across
-            India since 2001 — with care, skill and integrity.
+            Join A Team That Has Served Homes, Businesses And Institutions Across
+            India Since 2001 — With Care, Skill And Integrity.
           </p>
+        </div>
+      </section>
+
+      {/* Awards / achievements / party gallery first */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+          <ScrollReveal>
+            <p className="pc-eyebrow">Life At Pestcure</p>
+            <h2 className="pc-heading max-w-4xl text-balance">
+              Awards, Achievements &amp; Celebrations.
+            </h2>
+            <p className="mt-3 max-w-2xl text-pc-muted">
+              Moments That Show Our Culture — Recognition, Team Spirit And Shared Wins.
+            </p>
+          </ScrollReveal>
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:gap-4">
+            {careerGallery.map((item, index) => (
+              <ScrollReveal key={item.src} delay={(index % 6) * 45} direction="scale">
+                <figure className="group overflow-hidden rounded-2xl border border-black/5 bg-pc-mint shadow-sm">
+                  <img
+                    src={item.src}
+                    alt={item.label}
+                    className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <figcaption className="px-3 py-2 text-center text-xs font-bold uppercase tracking-wide text-pc-forest-text">
+                    {item.label}
+                  </figcaption>
+                </figure>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -159,34 +195,14 @@ export default function CareersPage() {
             <h2 className="pc-heading max-w-4xl text-balance">
               More Than A Job. A Shared Standard Of Care.
             </h2>
-            <div className="mt-6 max-w-3xl space-y-4 text-[15px] leading-relaxed text-pc-body">
-              <p>
-                Pestcure is built by people who take pride in clean, safe spaces.
-                From technicians and survey specialists to operations and customer
-                care, every role connects to real impact on the ground.
-              </p>
-              <p>
-                We look for people who are reliable, curious and service-first —
-                whether you are starting out or bringing years of field experience.
-              </p>
-            </div>
           </ScrollReveal>
-        </div>
-      </section>
-
-      <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-          <p className="pc-eyebrow">Life At Pestcure</p>
-          <h2 className="pc-heading max-w-4xl text-balance">
-            What Working With Us Feels Like.
-          </h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {lifeCards.map((card, index) => {
               const Icon = card.icon
               return (
                 <ScrollReveal key={card.title} delay={index * 50}>
-                  <article className="h-full rounded-2xl border border-black/5 bg-pc-mint p-5 shadow-sm">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-pc-green shadow-sm">
+                  <article className="h-full rounded-2xl border border-black/5 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-pc-mint-soft text-pc-green">
                       <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </div>
                     <h3 className="mt-4 text-lg font-bold text-pc-forest-text">
@@ -206,12 +222,10 @@ export default function CareersPage() {
       <section className="bg-pc-sage">
         <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <p className="pc-eyebrow">Apply Now</p>
-          <h2 className="pc-heading text-balance">
-            Tell Us About Yourself.
-          </h2>
+          <h2 className="pc-heading text-balance">Tell Us About Yourself.</h2>
           <p className="mt-3 text-sm text-pc-muted sm:text-base">
-            Share your details and resume. Applications are emailed to{' '}
-            hrhead@pest-cure.com, copied to admin, and saved in the admin panel.
+            Share Your Details And Resume. Applications Go To{' '}
+            hrhead@pest-cure.com, Copied To Admin, And Saved In The Admin Panel.
           </p>
 
           <form
@@ -222,7 +236,7 @@ export default function CareersPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-sm">
                 <span className="font-semibold text-pc-forest-text">
-                  Full name <span className="text-red-500">*</span>
+                  Full Name <span className="text-red-500">*</span>
                 </span>
                 <input
                   value={form.name}
@@ -233,7 +247,7 @@ export default function CareersPage() {
                     )
                   }
                   className={`${fieldClass} mt-1.5`}
-                  placeholder="Your name"
+                  placeholder="Your Name"
                 />
                 {errors.name ? (
                   <p className="mt-1 text-xs text-red-600">{errors.name}</p>
@@ -267,7 +281,7 @@ export default function CareersPage() {
                   value={form.phone}
                   onChange={(e) => setField('phone', digitsOnly(e.target.value, 10))}
                   className={`${fieldClass} mt-1.5`}
-                  placeholder="10-digit number"
+                  placeholder="10-Digit Number"
                 />
                 {errors.phone ? (
                   <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
@@ -278,12 +292,18 @@ export default function CareersPage() {
                 <span className="font-semibold text-pc-forest-text">
                   Role / Position <span className="text-red-500">*</span>
                 </span>
-                <input
+                <select
                   value={form.role}
                   onChange={(e) => setField('role', e.target.value)}
                   className={`${fieldClass} mt-1.5`}
-                  placeholder="Technician, Sales, Operations…"
-                />
+                >
+                  <option value="">Select Role</option>
+                  {careerRoles.map((role) => (
+                    <option key={role} value={role}>
+                      {role}
+                    </option>
+                  ))}
+                </select>
                 {errors.role ? (
                   <p className="mt-1 text-xs text-red-600">{errors.role}</p>
                 ) : null}
@@ -292,7 +312,7 @@ export default function CareersPage() {
 
             <label className="block text-sm">
               <span className="font-semibold text-pc-forest-text">
-                Preferred location
+                Preferred Location
               </span>
               <input
                 value={form.location}
@@ -304,14 +324,14 @@ export default function CareersPage() {
 
             <label className="block text-sm">
               <span className="font-semibold text-pc-forest-text">
-                About you <span className="text-red-500">*</span>
+                About You <span className="text-red-500">*</span>
               </span>
               <textarea
                 rows={4}
                 value={form.message}
                 onChange={(e) => setField('message', e.target.value)}
                 className={`${fieldClass} mt-1.5 resize-none`}
-                placeholder="Experience, strengths and why you want to join Pestcure"
+                placeholder="Experience, Strengths And Why You Want To Join Pestcure"
               />
               {errors.message ? (
                 <p className="mt-1 text-xs text-red-600">{errors.message}</p>
@@ -325,7 +345,7 @@ export default function CareersPage() {
               <label className="mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-black/15 bg-pc-mint px-4 py-8 text-center transition hover:border-pc-green">
                 <Upload className="h-6 w-6 text-pc-green" />
                 <span className="mt-2 text-sm font-semibold text-pc-forest-text">
-                  {form.resumeName || 'Upload PDF or Word (max 2 MB)'}
+                  {form.resumeName || 'Upload PDF Or Word (Max 2 MB)'}
                 </span>
                 <input
                   type="file"

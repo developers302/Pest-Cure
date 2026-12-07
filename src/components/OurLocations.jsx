@@ -1,6 +1,7 @@
 
 import { Mail, MapPin, Phone, UserRound, Globe2 } from 'lucide-react'
 import { officeLocations } from '../data/content'
+import PlayStoreBadge from './PlayStoreBadge'
 
 const markers = [
   { x: 27, y: 32 },
@@ -114,6 +115,10 @@ export default function OurLocations() {
             <div className="mt-2 flex items-center gap-2 text-xs font-semibold text-[#087D3C]">
               <MapPin className="h-4 w-4" />
               Connecting Our Locations
+            </div>
+
+            <div className="mt-5 w-full max-w-sm">
+              <PlayStoreBadge />
             </div>
           </div>
 

@@ -23,7 +23,7 @@ export default function Founder() {
             <div className="mt-5 space-y-4 text-base leading-relaxed text-white/90 sm:text-lg">
               <p className="text-justify">
                 
-              For Ranjan A. Sapra, founder of Pest Cure, leadership is an expression of vision, curiosity, and the courage to explore beyond convention. With over two decades of industry experience, he brings together business acumen, global exposure, and an enduring commitment to continuous evolution. 
+              For Ranjan A Sapra, founder of Pest Cure, leadership is an expression of vision, curiosity, and the courage to explore beyond convention. With over two decades of industry experience, he brings together business acumen, global exposure, and an enduring commitment to continuous evolution. 
               </p>
 
               <p className="text-justify">

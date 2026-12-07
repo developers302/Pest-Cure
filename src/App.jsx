@@ -24,6 +24,7 @@ import AccountPage from './pages/shop/AccountPage'
 import ReviewsPage from './pages/ReviewsPage'
 import FaqsPage from './pages/FaqsPage'
 import CareersPage from './pages/CareersPage'
+import AllServicesPage from './pages/AllServicesPage'
 import SpacePage from './pages/SpacePage'
 import AdminLayout from './pages/admin/AdminLayout'
 import AdminDashboard from './pages/admin/AdminDashboard'
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="/home" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
+          <Route path="/all-services" element={<AllServicesPage />} />
           <Route path="/services/detail/:id" element={<SubServiceDetailPage />} />
           <Route path="/services/:slug/:subSlug" element={<SubServiceDetailPage />} />
           <Route path="/services/:slug" element={<ServiceDetailPage />} />

@@ -16,6 +16,7 @@ import ServiceSearch from './ServiceSearch'
 import ServicesMegaMenu from './ServicesMegaMenu'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
+import PlayStoreBadge from './PlayStoreBadge'
 import { email, navLinks, phones } from '../data/content'
 
 function isPageActive(link, isActive) {
@@ -24,6 +25,7 @@ function isPageActive(link, isActive) {
   if (link.label === 'Home' && link.href === '/home') return true
   if (link.href === '/about') return true
   if (link.label === 'Services' && link.href === '/services') return true
+  if (link.label === 'All Services' && link.href === '/all-services') return true
   if (link.label === 'Product' && link.href === '/products') return true
   if (link.label === 'Contact' && link.href === '/contact') return true
   if (link.label === 'Reviews' && link.href === '/reviews') return true
@@ -108,11 +110,12 @@ export default function Header() {
 
           <div className="mx-auto flex h-[76px] max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
 
-            {/* LOGO */}
+            {/* LOGO → gateway */}
             <Link
-              to="/home"
+              to="/"
               onClick={closeSidebar}
               className="flex shrink-0 items-center"
+              aria-label="Pest Cure gateway"
             >
               <Logo />
             </Link>
@@ -214,7 +217,7 @@ export default function Header() {
         {/* SIDEBAR HEADER */}
         <div className="flex items-center justify-between border-b border-[#E9F0EA] px-5 py-5 sm:px-7">
 
-          <Link to="/home" onClick={closeSidebar}>
+          <Link to="/" onClick={closeSidebar} aria-label="Pest Cure gateway">
             <Logo />
           </Link>
 
@@ -367,6 +370,10 @@ export default function Header() {
               </div>
             )}
 
+          </div>
+
+          <div className="mt-7">
+            <PlayStoreBadge compact />
           </div>
 
           {/* CONTACT CARD */}

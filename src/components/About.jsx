@@ -1,4 +1,5 @@
-import { Check, ClipboardCheck, ShieldCheck, Users } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowUpRight, Check, ClipboardCheck, ShieldCheck, Users } from 'lucide-react'
 import { dummy, features } from '../data/content'
 
 const icons = {
@@ -56,6 +57,14 @@ export default function About() {
                 </span>
               ))}
             </div>
+
+            <Link
+              to="/about"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-pc-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark"
+            >
+              Explore More
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
 
           <div className="relative">

@@ -118,27 +118,32 @@ export default function GatewayPage() {
         `}
       </style>
 
-      {/* Background - No Overlay */}
+      {/* Background — gray overlay (no green cast) */}
       <div className="absolute inset-0">
         <img
           src="/home/ForkPage.png"
           alt=""
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover grayscale-[35%] contrast-[1.05]"
         />
+        <div className="absolute inset-0 bg-gradient-to-b from-neutral-900/55 via-neutral-800/50 to-neutral-950/70" />
       </div>
 
       {/* Main Content */}
       <div className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center text-white">
 
-        {/* Logo */}
+        {/* Logo → gateway home */}
         <div className="mb-5 flex w-full flex-col items-center sm:mb-6">
-          <div className="pestcure-logo-intro rounded-2xl bg-white/10 p-3 shadow-[0_15px_45px_rgba(0,0,0,0.18)] ring-1 ring-white/25 backdrop-blur-sm sm:p-4">
+          <Link
+            to="/"
+            className="pestcure-logo-intro rounded-2xl bg-white/10 p-3 shadow-[0_15px_45px_rgba(0,0,0,0.18)] ring-1 ring-white/25 backdrop-blur-sm sm:p-4"
+            aria-label="Pest Cure gateway"
+          >
             <img
               src="/home/Pestcure logo new.png"
               alt="Pest Cure"
               className="h-20 w-auto object-contain sm:h-24 lg:h-28"
             />
-          </div>
+          </Link>
         </div>
 
         {/* Main Heading */}

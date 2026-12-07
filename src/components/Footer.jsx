@@ -11,6 +11,7 @@ import {
 } from 'react-icons/fa'
 
 import Logo from './Logo'
+import PlayStoreBadge from './PlayStoreBadge'
 import {
   addresses,
   dummy,
@@ -50,7 +51,7 @@ export default function Footer() {
 
           {/* Brand Section */}
           <div>
-            <Link to="/home" className="inline-flex rounded-xl bg-white/95 px-3 py-2">
+            <Link to="/" className="inline-flex rounded-xl bg-white/95 px-3 py-2">
               <Logo className="[&_img]:h-14 [&_img]:sm:h-16 [&_img]:lg:h-16" />
             </Link>
 
@@ -177,11 +178,11 @@ export default function Footer() {
 
         </div>
 
-        {/* Copyright */}
-        <div className="mt-8 border-t border-white/25 pt-6">
+        <div className="mt-8 flex flex-col gap-5 border-t border-white/25 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-white/80">
             © Pestcure. All rights reserved.
           </p>
+          <PlayStoreBadge light compact />
         </div>
 
       </div>
