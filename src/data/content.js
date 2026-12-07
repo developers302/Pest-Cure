@@ -39,7 +39,7 @@ export const officeLocations = [
     title: 'Delhi (Corporate Office)',
     address:
       'F-5, Deewan House, Commercial Complex, Ajay Enclave, Subhash Nagar, New Delhi - 110018',
-    contact: 'Mrs. Aparna',
+    contact: 'Mis. Aparna',
     phone: formatPhone('8510095200'),
     email: 'info@pest-cure.com',
   },
@@ -54,7 +54,7 @@ export const officeLocations = [
   {
     title: 'Noida Office',
     address:
-      'Pest-Cure Incorporation Shop #1, Atta, Sunheri Market, Sec 27, Noida, Uttar Pradesh',
+      'Pest Cure Incorporation Shop #1, Atta, Sunheri Market, Sec 27, Noida, Uttar Pradesh',
     contact: 'Mr. Akshay Grover',
     phone: formatPhone('9212588589'),
     email: 'noida@pest-cure.com',
@@ -62,32 +62,32 @@ export const officeLocations = [
   {
     title: 'Faridabad Office',
     address:
-      'Pest-Cure Incorporation 1B/216, N.I.T., Faridabad, Near Fortis Hospital, Faridabad',
-    contact: 'Mrs. Sheenu Gupta',
+      'Pest Cure Incorporation 1B/216, N.I.T., Faridabad, Near Fortis Hospital, Faridabad',
+    contact: 'Mis. Sheenu Gupta',
     phone: formatPhone('9311011194'),
     email: 'sheenugupta@pest-cure.com',
   },
   {
     title: 'Ludhiana (Punjab)',
     address:
-      'Pest-Cure Incorporation, Indra Market, Gill Road, Ludhiana, Punjab - 141003',
-    contact: 'Mrs. Kajal Gaur',
+      'Pest Cure Incorporation, Indra Market, Gill Road, Ludhiana, Punjab - 141003',
+    contact: 'Mis. Kajal Gaur',
     phone: formatPhone('8860660698'),
     email: 'info@pest-cure.com',
   },
   {
     title: 'Jaipur (Rajasthan)',
     address:
-      'Pest-Cure Incorporation, Royal Plaza, Vidhyadhar Nagar, Jaipur, Rajasthan - 302023',
-    contact: 'Mrs. Payal Parvanda',
+      'Pest Cure Incorporation, Royal Plaza, Vidhyadhar Nagar, Jaipur, Rajasthan - 302023',
+    contact: 'Mis. Payal Parvanda',
     phone: formatPhone('9717188802'),
     email: 'info@pest-cure.com',
   },
   {
     title: 'Mumbai (Maharashtra)',
     address:
-      'Pest-Cure Incorporation, Uthalsar Naka, Thane West, Mumbai, Maharashtra - 400601',
-    contact: 'Mrs. Alka Ghai',
+      'Pest Cure Incorporation, Uthalsar Naka, Thane West, Mumbai, Maharashtra - 400601',
+    contact: 'Mis. Alka Ghai',
     phone: formatPhone('9910075305'),
     email: 'crt@pest-cure.com',
   },

@@ -51,7 +51,7 @@ const trust = [
 
 export default function GatewayPage() {
   return (
-    <div className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-hidden px-4 py-5 font-sans sm:px-6 sm:py-7 lg:px-8">
+    <div className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-hidden bg-[#F3F1EC] px-4 py-5 font-sans sm:px-6 sm:py-7 lg:px-8">
 
       <style>
         {`
@@ -118,24 +118,14 @@ export default function GatewayPage() {
         `}
       </style>
 
-      {/* Background — gray overlay (no green cast) */}
-      <div className="absolute inset-0">
-        <img
-          src="/home/ForkPage.png"
-          alt=""
-          className="h-full w-full object-cover grayscale-[35%] contrast-[1.05]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-neutral-900/55 via-neutral-800/50 to-neutral-950/70" />
-      </div>
-
       {/* Main Content */}
-      <div className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center text-white">
+      <div className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center text-[#1A1A1A]">
 
         {/* Logo → gateway home */}
         <div className="mb-5 flex w-full flex-col items-center sm:mb-6">
           <Link
             to="/"
-            className="pestcure-logo-intro rounded-2xl bg-white/10 p-3 shadow-[0_15px_45px_rgba(0,0,0,0.18)] ring-1 ring-white/25 backdrop-blur-sm sm:p-4"
+            className="pestcure-logo-intro rounded-2xl bg-white p-3 shadow-[0_12px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/10 sm:p-4"
             aria-label="Pest Cure gateway"
           >
             <img
@@ -147,11 +137,11 @@ export default function GatewayPage() {
         </div>
 
         {/* Main Heading */}
-        <h1 className="pestcure-reveal pestcure-reveal-2 w-full max-w-3xl text-xl font-extrabold capitalize leading-tight tracking-tight sm:text-3xl lg:text-4xl">
+        <h1 className="pestcure-reveal pestcure-reveal-2 w-full max-w-3xl text-xl font-extrabold capitalize leading-tight tracking-tight text-[#1A1A1A] sm:text-3xl lg:text-4xl">
           What Brings You Here Today?
         </h1>
 
-        <p className="pestcure-reveal pestcure-reveal-3 mt-2 max-w-2xl px-2 text-xs leading-relaxed text-white/85 sm:text-sm lg:text-base">
+        <p className="pestcure-reveal pestcure-reveal-3 mt-2 max-w-2xl px-2 text-xs leading-relaxed text-[#333333] sm:text-sm lg:text-base">
           Choose a path — we&apos;ll take you exactly where you need to go.
         </p>
 
@@ -167,7 +157,7 @@ export default function GatewayPage() {
                 style={{
                   animationDelay: `${2.45 + index * 0.16}s`,
                 }}
-                className="pestcure-reveal group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/25 bg-black/30 p-4 text-left shadow-[0_12px_30px_rgba(0,0,0,0.18)] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-white/50 hover:bg-black/40 hover:shadow-[0_20px_40px_rgba(0,0,0,0.25)] sm:p-5"
+                className="pestcure-reveal group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-white p-4 text-left shadow-[0_10px_28px_rgba(0,0,0,0.08)] transition duration-300 hover:-translate-y-1.5 hover:border-black/20 hover:shadow-[0_16px_36px_rgba(0,0,0,0.12)] sm:p-5"
               >
                 {/* Top Accent */}
                 <div
@@ -175,21 +165,21 @@ export default function GatewayPage() {
                 />
 
                 {/* Icon */}
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 transition group-hover:scale-110 group-hover:bg-pc-green">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F1EC] text-[#1A1A1A] ring-1 ring-black/10 transition group-hover:scale-110 group-hover:bg-pc-green group-hover:text-white">
                   <Icon className="h-5 w-5" strokeWidth={1.75} />
                 </div>
 
                 {/* Card Title */}
-                <h2 className="mt-3 text-base font-extrabold leading-snug text-white sm:text-lg">
+                <h2 className="mt-3 text-base font-extrabold leading-snug text-[#1A1A1A] sm:text-lg">
                   {card.title}
                 </h2>
 
                 {/* Description */}
-                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-white/85 sm:text-sm">
+                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#444444] sm:text-sm">
                   {card.desc}
                 </p>
 
-                <span className="mt-4 inline-flex w-fit rounded-full bg-white px-4 py-2 text-xs font-bold text-[#06361D] transition group-hover:bg-pc-green group-hover:text-white">
+                <span className="mt-4 inline-flex w-fit rounded-full bg-[#1A1A1A] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-pc-green">
                   Select
                 </span>
               </Link>
@@ -205,10 +195,10 @@ export default function GatewayPage() {
             return (
               <span
                 key={item.label}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/30 px-3.5 py-2 text-[11px] font-semibold text-white backdrop-blur-sm sm:px-4 sm:text-xs"
+                className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-2 text-[11px] font-semibold text-[#1A1A1A] shadow-sm sm:px-4 sm:text-xs"
               >
                 <Icon
-                  className="h-4 w-4 shrink-0 text-white"
+                  className="h-4 w-4 shrink-0 text-[#1A1A1A]"
                   strokeWidth={2.25}
                 />
                 {item.label}
@@ -219,13 +209,13 @@ export default function GatewayPage() {
 
         {/* Contact */}
         <p
-          className="pestcure-reveal mt-5 text-center text-xs text-white/80 sm:text-sm"
+          className="pestcure-reveal mt-5 text-center text-xs text-[#333333] sm:text-sm"
           style={{ animationDelay: '3.2s' }}
         >
           Need help now?{' '}
           <a
             href={`tel:${phones[0].replace(/\s|-/g, '')}`}
-            className="inline-block font-semibold text-white underline decoration-white underline-offset-4 transition hover:text-white/70"
+            className="inline-block font-semibold text-[#1A1A1A] underline decoration-[#1A1A1A] underline-offset-4 transition hover:text-black/70"
           >
             Call {phones[0]}
           </a>
