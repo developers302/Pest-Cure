@@ -23,6 +23,7 @@ import SignupPage from './pages/shop/SignupPage'
 import AccountPage from './pages/shop/AccountPage'
 import ReviewsPage from './pages/ReviewsPage'
 import FaqsPage from './pages/FaqsPage'
+import GalleryPage from './pages/GalleryPage'
 import CareersPage from './pages/CareersPage'
 import AllServicesPage from './pages/AllServicesPage'
 import SpacePage from './pages/SpacePage'
@@ -73,6 +74,7 @@ export default function App() {
           <Route path="/account" element={<AccountPage />} />
           <Route path="/reviews" element={<ReviewsPage />} />
           <Route path="/faqs" element={<FaqsPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
         </Route>
 
         <Route path="/admin" element={<AdminLayout />}>

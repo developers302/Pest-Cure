@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   Briefcase,
   HeartHandshake,
@@ -6,12 +7,10 @@ import {
   Sparkles,
   Users,
   Upload,
+  ArrowUpRight,
 } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
-import {
-  careerGallery,
-  careerRoles,
-} from '../data/content'
+import { careerGallery, careerRoles } from '../data/content'
 import { saveEnquiry } from '../lib/enquiry'
 import {
   digitsOnly,
@@ -24,22 +23,22 @@ const lifeCards = [
   {
     icon: Users,
     title: 'A Team That Backs You',
-    desc: 'Work With Trained Specialists Who Share Knowledge, Celebrate Wins And Grow Together.',
+    desc: 'Work with trained specialists who share knowledge, celebrate wins and grow together.',
   },
   {
     icon: ShieldCheck,
     title: 'Purpose-Led Work',
-    desc: 'Every Visit Protects A Home, Workplace Or Institution That People Depend On.',
+    desc: 'Every visit protects a home, workplace or institution that people depend on.',
   },
   {
     icon: HeartHandshake,
     title: 'Respect & Fairness',
-    desc: 'Clear Roles, Fair Pay Practices And A Culture That Values Integrity Over Shortcuts.',
+    desc: 'Clear roles, fair pay practices and a culture that values integrity over shortcuts.',
   },
   {
     icon: Sparkles,
     title: 'Room To Grow',
-    desc: 'From Field Expertise To Leadership Paths — We Invest In People Who Take Ownership.',
+    desc: 'From field expertise to leadership paths — we invest in people who take ownership.',
   },
 ]
 
@@ -80,11 +79,11 @@ export default function CareersPage() {
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     ]
     if (!allowed.includes(file.type) && !/\.(pdf|doc|docx)$/i.test(file.name)) {
-      setErrors((e) => ({ ...e, resume: 'Upload A PDF Or Word Resume' }))
+      setErrors((e) => ({ ...e, resume: 'Upload a PDF or Word resume' }))
       return
     }
     if (file.size > 2 * 1024 * 1024) {
-      setErrors((e) => ({ ...e, resume: 'Resume Must Be Under 2 MB' }))
+      setErrors((e) => ({ ...e, resume: 'Resume must be under 2 MB' }))
       return
     }
     const reader = new FileReader()
@@ -102,12 +101,12 @@ export default function CareersPage() {
   const onSubmit = async (e) => {
     e.preventDefault()
     const next = {}
-    if (!isValidName(form.name)) next.name = 'Enter A Valid Name'
-    if (!isValidEmail(form.email)) next.email = 'Enter A Valid Email'
-    if (!isValidPhone(form.phone)) next.phone = 'Enter A 10-Digit Phone Number'
-    if (!form.role.trim()) next.role = 'Select A Role'
-    if (!form.message.trim()) next.message = 'Share A Short Note About Yourself'
-    if (!form.resumeData) next.resume = 'Please Attach Your Resume'
+    if (!isValidName(form.name)) next.name = 'Enter a valid name'
+    if (!isValidEmail(form.email)) next.email = 'Enter a valid email'
+    if (!isValidPhone(form.phone)) next.phone = 'Enter a 10-digit phone number'
+    if (!form.role.trim()) next.role = 'Select a role'
+    if (!form.message.trim()) next.message = 'Share a short note about yourself'
+    if (!form.resumeData) next.resume = 'Please attach your resume'
     setErrors(next)
     if (Object.keys(next).length) return
 
@@ -129,7 +128,7 @@ export default function CareersPage() {
         },
       })
       setForm(empty)
-      setSuccess('Application Received. Our Team Will Review And Get Back To You.')
+      setSuccess('Application received. Our team will review and get back to you.')
     } catch (err) {
       setErrors({ form: err.message })
     } finally {
@@ -144,28 +143,27 @@ export default function CareersPage() {
         <div className="relative mx-auto max-w-5xl px-4 py-14 text-center sm:px-6 sm:py-20 lg:px-8">
           <p className="pc-eyebrow-light inline-flex items-center gap-2">
             <Briefcase className="h-4 w-4" />
-            Careers At Pestcure
+            Careers at Pestcure
           </p>
-          <h1 className="mt-4 text-balance text-[32px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
-            Build A Career That Protects What Matters.
+          <h1 className="pc-heading-light mt-4">
+            Build a Career That Protects What Matters.
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Join A Team That Has Served Homes, Businesses And Institutions Across
-            India Since 2001 — With Care, Skill And Integrity.
+            Join a team that has served homes, businesses and institutions across
+            India since 2001 — with care, skill and integrity.
           </p>
         </div>
       </section>
 
-      {/* Awards / achievements / party gallery first */}
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <ScrollReveal>
-            <p className="pc-eyebrow">Life At Pestcure</p>
-            <h2 className="pc-heading max-w-4xl text-balance">
+            <p className="pc-eyebrow">Life at Pestcure</p>
+            <h2 className="pc-heading">
               Awards, Achievements &amp; Celebrations.
             </h2>
             <p className="mt-3 max-w-2xl text-pc-muted">
-              Moments That Show Our Culture — Recognition, Team Spirit And Shared Wins.
+              Moments that show our culture — recognition, team spirit and shared wins.
             </p>
           </ScrollReveal>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:gap-4">
@@ -185,6 +183,15 @@ export default function CareersPage() {
               </ScrollReveal>
             ))}
           </div>
+          <div className="mt-8 flex justify-center">
+            <Link
+              to="/gallery"
+              className="inline-flex items-center gap-1.5 rounded-full bg-pc-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-pc-green-dark"
+            >
+              View All Images
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -192,8 +199,8 @@ export default function CareersPage() {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <ScrollReveal>
             <p className="pc-eyebrow">Why Pestcure</p>
-            <h2 className="pc-heading max-w-4xl text-balance">
-              More Than A Job. A Shared Standard Of Care.
+            <h2 className="pc-heading">
+              More Than a Job. A Shared Standard of Care.
             </h2>
           </ScrollReveal>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -222,10 +229,10 @@ export default function CareersPage() {
       <section className="bg-pc-sage">
         <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <p className="pc-eyebrow">Apply Now</p>
-          <h2 className="pc-heading text-balance">Tell Us About Yourself.</h2>
+          <h2 className="pc-heading">Tell Us About Yourself.</h2>
           <p className="mt-3 text-sm text-pc-muted sm:text-base">
-            Share Your Details And Resume. Applications Go To{' '}
-            hrhead@pest-cure.com, Copied To Admin, And Saved In The Admin Panel.
+            Share your details and resume. Applications go to{' '}
+            hrhead@pest-cure.com, with a copy to admin, and are saved in the admin panel.
           </p>
 
           <form
@@ -247,7 +254,7 @@ export default function CareersPage() {
                     )
                   }
                   className={`${fieldClass} mt-1.5`}
-                  placeholder="Your Name"
+                  placeholder="Your name"
                 />
                 {errors.name ? (
                   <p className="mt-1 text-xs text-red-600">{errors.name}</p>
@@ -281,7 +288,7 @@ export default function CareersPage() {
                   value={form.phone}
                   onChange={(e) => setField('phone', digitsOnly(e.target.value, 10))}
                   className={`${fieldClass} mt-1.5`}
-                  placeholder="10-Digit Number"
+                  placeholder="10-digit number"
                 />
                 {errors.phone ? (
                   <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
@@ -297,7 +304,7 @@ export default function CareersPage() {
                   onChange={(e) => setField('role', e.target.value)}
                   className={`${fieldClass} mt-1.5`}
                 >
-                  <option value="">Select Role</option>
+                  <option value="">Select role</option>
                   {careerRoles.map((role) => (
                     <option key={role} value={role}>
                       {role}
@@ -331,7 +338,7 @@ export default function CareersPage() {
                 value={form.message}
                 onChange={(e) => setField('message', e.target.value)}
                 className={`${fieldClass} mt-1.5 resize-none`}
-                placeholder="Experience, Strengths And Why You Want To Join Pestcure"
+                placeholder="Experience, strengths and why you want to join Pestcure"
               />
               {errors.message ? (
                 <p className="mt-1 text-xs text-red-600">{errors.message}</p>
@@ -345,7 +352,7 @@ export default function CareersPage() {
               <label className="mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-black/15 bg-pc-mint px-4 py-8 text-center transition hover:border-pc-green">
                 <Upload className="h-6 w-6 text-pc-green" />
                 <span className="mt-2 text-sm font-semibold text-pc-forest-text">
-                  {form.resumeName || 'Upload PDF Or Word (Max 2 MB)'}
+                  {form.resumeName || 'Upload PDF or Word (max 2 MB)'}
                 </span>
                 <input
                   type="file"

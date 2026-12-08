@@ -33,7 +33,7 @@ export default function CertificatesPage() {
             Certifications
           </p>
 
-          <h1 className="mt-3 text-balance text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[40px] lg:text-[48px]">
+          <h1 className="mt-3 whitespace-nowrap text-[22px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[34px] lg:text-[44px]">
             Accreditations That Reflect Our Professional Standards.
           </h1>
 

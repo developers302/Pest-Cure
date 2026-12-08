@@ -8,7 +8,7 @@ export default function Cote() {
           {/* <p className="pc-eyebrow">
             Our Code Of Excellence • COTE
           </p> */}
-          <h2 className="pc-heading max-w-5xl text-balance">
+          <h2 className="pc-heading">
             The Principles That Shape Every Service We Deliver.
           </h2>
         </div>

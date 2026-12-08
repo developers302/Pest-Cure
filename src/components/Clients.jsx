@@ -12,7 +12,7 @@ export default function Clients() {
         <div className="text-left">
           <p className="pc-eyebrow">Our Clients</p>
 
-          <h2 className="pc-heading max-w-5xl text-balance">
+          <h2 className="pc-heading">
             We Safeguard the Spaces Our Partners Count On.
           </h2>
 

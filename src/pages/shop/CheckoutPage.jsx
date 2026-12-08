@@ -4,7 +4,6 @@ import { useAuth } from '../../context/AuthContext'
 import { useCart } from '../../context/CartContext'
 import { api } from '../../lib/api'
 import { email, phones } from '../../data/content'
-import { notifyOrderEmail } from '../../lib/enquiry'
 import {
   digitsOnly,
   isValidEmail,
@@ -139,20 +138,6 @@ export default function CheckoutPage() {
         localStorage.setItem('pc_token', data.token)
         setUser(data.user)
       }
-      await notifyOrderEmail({
-        name: form.fullName || user?.name || 'Customer',
-        email: form.email || user?.email || '',
-        phone: form.phone || user?.phone || '',
-        source: 'Checkout / Order',
-        message: `New order ${data.order._id} · Total ₹${data.order.total}`,
-        meta: {
-          orderId: data.order._id,
-          total: data.order.total,
-          pincode: form.pincode,
-          city: form.city,
-          address: form.addressLine1,
-        },
-      })
       clearCart()
       setPlaced({
         id: data.order._id,

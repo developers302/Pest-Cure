@@ -11,7 +11,7 @@ export default function Process() {
             Our Process
           </p>
 
-          <h2 className="mt-3 max-w-5xl text-balance text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] text-[#2B8F43] sm:text-[40px] lg:text-[48px]">
+          <h2 className="mt-3 whitespace-nowrap text-[22px] font-extrabold leading-[120%] tracking-[-0.03em] text-[#2B8F43] sm:text-[34px] lg:text-[44px]">
             A Structured Process From First Contact to Final Follow-Up
           </h2>
 

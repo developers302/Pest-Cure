@@ -10,7 +10,7 @@ export default function Certifications() {
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <div className="text-left">
           <p className="pc-eyebrow">Certifications</p>
-          <h2 className="pc-heading max-w-5xl text-balance">
+          <h2 className="pc-heading">
             Accreditations That Reflect Our Professional Standards.
           </h2>
           <p className="mt-3 max-w-3xl text-pc-muted">
