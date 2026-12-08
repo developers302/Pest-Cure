@@ -21,7 +21,11 @@ function detailLines(payload) {
   return lines.filter((line) => !line.endsWith(': ')).join('\n')
 }
 
-/** Sends the same enquiry through Web3Forms (admin inbox + career CC). */
+/**
+ * Sends email via Web3Forms to Pestcure inboxes.
+ * Career → hrhead@ + CC info@
+ * Everything else → info@pest-cure.com
+ */
 export async function sendToWeb3Forms(payload) {
   if (!ACCESS_KEY) {
     throw new Error(
@@ -60,13 +64,17 @@ export async function sendToWeb3Forms(payload) {
       form_type: payload.type || 'enquiry',
       page: payload.source || '',
       ...meta,
+      // Route every form email to Pestcure inboxes
       ...(isCareer
         ? {
             to: CAREER_EMAIL,
             cc: NOTIFY_EMAIL,
             ccemail: NOTIFY_EMAIL,
           }
-        : {}),
+        : {
+            to: NOTIFY_EMAIL,
+            email_to: NOTIFY_EMAIL,
+          }),
       botcheck: '',
     }),
   })
@@ -79,9 +87,8 @@ export async function sendToWeb3Forms(payload) {
 }
 
 /**
- * Saves the enquiry in the admin panel and emails the right inbox.
- * Career applications go to hrhead@pest-cure.com (admin CC).
- * The admin record is kept even if the email step fails.
+ * Saves in admin + emails Pestcure.
+ * Admin record is kept even if email fails.
  */
 export async function saveEnquiry(payload) {
   const saved = await api('/submissions', {
@@ -96,4 +103,21 @@ export async function saveEnquiry(payload) {
   }
 
   return saved
+}
+
+/** Notify Pestcure inbox for orders / shop events (Web3Forms). */
+export async function notifyOrderEmail(payload) {
+  try {
+    await sendToWeb3Forms({
+      type: 'order',
+      source: payload.source || 'Checkout',
+      name: payload.name || 'Customer',
+      email: payload.email || NOTIFY_EMAIL,
+      phone: payload.phone || '',
+      message: payload.message || 'New order placed',
+      meta: payload.meta || {},
+    })
+  } catch (err) {
+    console.error('Order email failed:', err.message)
+  }
 }

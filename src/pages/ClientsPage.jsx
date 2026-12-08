@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import ClientLogo from '../components/ClientLogo'
 import ScrollReveal from '../components/ScrollReveal'
 import { clientCategories } from '../data/clients'
 
@@ -78,17 +79,7 @@ export default function ClientsPage() {
           <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {category.logos.map((item, index) => (
               <ScrollReveal key={`${item.src}-${index}`} delay={(index % 5) * 40} direction="scale">
-                <div
-                  className="flex aspect-[5/3] items-center justify-center rounded-2xl border border-black/5 bg-white p-4 shadow-sm"
-                  title={item.name}
-                >
-                  <img
-                    src={item.src}
-                    alt={item.name}
-                    className="max-h-full max-w-full object-contain"
-                    loading="lazy"
-                  />
-                </div>
+                <ClientLogo src={item.src} name={item.name} />
               </ScrollReveal>
             ))}
           </div>

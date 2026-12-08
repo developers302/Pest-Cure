@@ -1,8 +1,9 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Check, TriangleAlert } from 'lucide-react'
+import ClientLogo from '../components/ClientLogo'
+import ScrollReveal from '../components/ScrollReveal'
 import { getIndustry } from '../data/content'
 import { clientCategories } from '../data/clients'
-import ScrollReveal from '../components/ScrollReveal'
 
 export default function SpacePage() {
   const { slug } = useParams()
@@ -11,12 +12,9 @@ export default function SpacePage() {
   if (space.slug !== slug) return <Navigate to={`/spaces/${space.slug}`} replace />
 
   const category =
-    clientCategories.find((c) => c.id === space.clientCategory) ||
-    clientCategories.find((c) =>
-      c.label.toLowerCase().includes(
-        (space.clientCategory || '').split('-')[0] || '',
-      ),
-    )
+    clientCategories.find((c) => c.id === space.clientCategory) || null
+  const clientTitle = space.clientLabel || category?.label || 'Our Clients'
+  const logos = category?.logos || []
   const heroImage = space.detailImage || space.image
   const solutions = space.solutions || []
 
@@ -98,34 +96,24 @@ export default function SpacePage() {
         </ScrollReveal>
       </section>
 
-      {category ? (
+      {logos.length ? (
         <section className="bg-[#F7F9F7] py-6 sm:py-8">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <ScrollReveal>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-pc-green">
-                Client category
+                Related Clients
               </p>
               <h2 className="mt-2 text-[28px] font-extrabold tracking-[-0.03em] text-pc-forest-text sm:text-[36px]">
-                {category.label}
+                {clientTitle}
               </h2>
               <p className="mt-2 text-pc-muted">
-                Trusted partners in {category.label}.
+                Trusted partners we serve in this space.
               </p>
             </ScrollReveal>
             <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-              {category.logos.map((item, index) => (
+              {logos.map((item, index) => (
                 <ScrollReveal key={item.src} delay={(index % 5) * 40} direction="scale">
-                  <div
-                    className="flex aspect-[5/3] items-center justify-center rounded-2xl border border-black/5 bg-white p-4 shadow-sm"
-                    title={item.name}
-                  >
-                    <img
-                      src={item.src}
-                      alt={item.name}
-                      className="max-h-full max-w-full object-contain"
-                      loading="lazy"
-                    />
-                  </div>
+                  <ClientLogo src={item.src} name={item.name} />
                 </ScrollReveal>
               ))}
             </div>

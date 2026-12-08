@@ -32,11 +32,12 @@ router.post('/', async (req, res) => {
     const resumeName = metaSafe.resumeName
     delete metaSafe.resumeData
 
+    // Always email Pestcure — career → HR (+ admin CC), others → info@
     sendNotification({
       subject: isCareer
         ? `Pestcure career application: ${metaSafe.role || name || 'Applicant'}`
         : `Pestcure form: ${type || 'enquiry'}`,
-      to: isCareer ? CAREER_EMAIL : undefined,
+      to: isCareer ? CAREER_EMAIL : adminEmail,
       cc: isCareer ? adminEmail : undefined,
       text: [
         `Type: ${type || 'other'}`,

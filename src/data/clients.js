@@ -152,6 +152,16 @@ export const clientCategories = [
     ],
   },
   {
+    id: 'food-processing',
+    label: 'Food Processing & Manufacturing',
+    logos: [
+      logo('industrial-and-warehouses', 'sleepy-owl-coffee.jpg', 'Sleepy Owl Coffee'),
+      logo('retail', 'natures-basket.jpg', "Nature's Basket"),
+      logo('industrial-and-warehouses', 'walmart-india.jpg', 'Walmart India'),
+      logo('industrial-and-warehouses', 'amazon.jpg', 'Amazon'),
+    ],
+  },
+  {
     id: 'industrial-and-warehouses',
     label: 'Industrial & Warehouses',
     logos: [

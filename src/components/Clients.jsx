@@ -1,7 +1,7 @@
-
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { clientCategories } from '../data/clients'
+import ClientLogo from './ClientLogo'
 
 const allLogos = clientCategories.flatMap((category) => category.logos)
 
@@ -9,7 +9,6 @@ export default function Clients() {
   return (
     <section id="clients" className="overflow-hidden bg-pc-mint">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
-        {/* Heading */}
         <div className="text-left">
           <p className="pc-eyebrow">Our Clients</p>
 
@@ -23,50 +22,35 @@ export default function Clients() {
           </p>
         </div>
 
-        {/* Continuously scrolling client logos */}
         <div className="relative mt-10 overflow-hidden">
           <div className="clients-marquee flex w-max">
-            {/* First set */}
             <div className="flex shrink-0 gap-4 pr-4 sm:gap-5 sm:pr-5">
               {allLogos.map((item, index) => (
-                <div
+                <ClientLogo
                   key={`first-${item.src}-${index}`}
-                  title={item.name}
-                  className="flex h-28 w-36 shrink-0 items-center justify-center rounded-2xl border border-black/5 bg-white p-4 shadow-sm sm:h-32 sm:w-44"
-                >
-                  <img
-                    src={item.src}
-                    alt={item.name}
-                    className="max-h-full max-w-full object-contain"
-                    loading="lazy"
-                  />
-                </div>
+                  src={item.src}
+                  name={item.name}
+                  className="h-28 w-36 shrink-0 sm:h-32 sm:w-44"
+                />
               ))}
             </div>
 
-            {/* Duplicate set for seamless looping */}
             <div
               className="flex shrink-0 gap-4 pr-4 sm:gap-5 sm:pr-5"
               aria-hidden="true"
             >
               {allLogos.map((item, index) => (
-                <div
+                <ClientLogo
                   key={`second-${item.src}-${index}`}
-                  className="flex h-28 w-36 shrink-0 items-center justify-center rounded-2xl border border-black/5 bg-white p-4 shadow-sm sm:h-32 sm:w-44"
-                >
-                  <img
-                    src={item.src}
-                    alt=""
-                    className="max-h-full max-w-full object-contain"
-                    loading="lazy"
-                  />
-                </div>
+                  src={item.src}
+                  name=""
+                  className="h-28 w-36 shrink-0 sm:h-32 sm:w-44"
+                />
               ))}
             </div>
           </div>
         </div>
 
-        {/* View all clients */}
         <div className="mt-8 text-center">
           <Link
             to="/clients"
@@ -78,7 +62,6 @@ export default function Clients() {
         </div>
       </div>
 
-      {/* Marquee animation */}
       <style>{`
         .clients-marquee {
           animation: clients-scroll 150s linear infinite;

@@ -269,8 +269,8 @@ export default function History() {
                 Our Journey
               </div>
 
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-                26 years of growth
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-pc-green sm:text-4xl lg:text-5xl">
+                26 Years Of Growth
               </h2>
 
               <p className="mt-2 text-base text-white/65">
@@ -505,8 +505,8 @@ export default function History() {
               Our Journey
             </div>
 
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              26 years of growth
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-pc-green sm:text-4xl">
+              26 Years Of Growth
             </h2>
 
             <p className="mt-3 text-base leading-relaxed text-white/75">

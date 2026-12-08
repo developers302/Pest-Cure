@@ -247,11 +247,73 @@ export const futureGoals = [
   },
 ]
 
+const teamPhoto = (file) =>
+  file ? `/p%20team/${encodeURIComponent(file)}` : null
+
+/** Full team — ordered by designation (highest first); photos from /public/p team */
 export const teamRoles = [
-  { name: '[Name]', role: 'Leadership' },
-  { name: '[Name]', role: 'Technical specialists' },
-  { name: '[Name]', role: 'Customer care' },
-  { name: '[Name]', role: 'Field technicians' },
+  { name: 'Anu Awasthi', role: '', photo: teamPhoto('Anu.jpeg') },
+  { name: 'Sheenu Gupta', role: 'Project Head', photo: teamPhoto('Sheenu.png') },
+  { name: 'Alka Ghai', role: 'Business Development Manager', photo: null },
+  { name: 'Praveen Kumar', role: 'Sales Manager', photo: teamPhoto('Praveen.png') },
+  { name: 'Barkha Monga', role: 'Accounts Manager', photo: null },
+  { name: 'Deepika Gulia', role: 'Customer Care Manager', photo: teamPhoto('Deepika.jpeg') },
+  {
+    name: 'Dharam Mathur',
+    role: 'Customer Relationship Manager',
+    photo: teamPhoto('Dharam.png'),
+  },
+  {
+    name: 'Rinku Panday',
+    role: 'Customer Relationship Manager',
+    photo: teamPhoto('Rinku.png'),
+  },
+  {
+    name: 'Vijay Dhingra',
+    role: 'Customer Relationship Manager',
+    photo: teamPhoto('Vijay.png'),
+  },
+  { name: 'Dharmender Kumar', role: 'Senior Supervisor', photo: null },
+  {
+    name: 'Ravinder Kaur',
+    role: 'Senior Executive Finance & Collection',
+    photo: teamPhoto('Ravinder.png'),
+  },
+  {
+    name: 'Aparna Ghai',
+    role: 'Business Development Executive',
+    photo: teamPhoto('Aparna.png'),
+  },
+  {
+    name: 'Payal Parvanda',
+    role: 'Business Development Executive',
+    photo: teamPhoto('Payal.png'),
+  },
+  { name: 'Kajal Gaur', role: 'Tender Executive', photo: teamPhoto('Kajal.png') },
+  {
+    name: 'Sahil Gera',
+    role: 'Admin & Accounts Executive',
+    photo: teamPhoto('Sahil.png'),
+  },
+  { name: 'Shiv Mahender', role: 'Branch & Accounts Executive', photo: null },
+  { name: 'Sunny Mehta', role: 'Branch Executive', photo: null },
+  { name: 'Upender Kumar', role: 'Branch Executive', photo: null },
+  {
+    name: 'Ajeet Kumar',
+    role: 'Customer Care Executive',
+    photo: teamPhoto('Ajeet.png'),
+  },
+  { name: 'Divya Kapoor', role: 'Customer Care Executive', photo: null },
+  { name: 'Garima', role: 'Customer Care Executive', photo: teamPhoto('Garima.png') },
+  { name: 'Komal Kaur', role: 'Customer Care Executive', photo: teamPhoto('Komal.png') },
+  {
+    name: 'Sufiyan Saifi',
+    role: 'Customer Care Executive',
+    photo: teamPhoto('Sufiyan.png'),
+  },
+  { name: 'Anand Mandal', role: 'Supervisor', photo: null },
+  { name: 'Gautam Kumar', role: 'Supervisor', photo: teamPhoto('Gautam.png') },
+  { name: 'Ravi Kushwaha', role: 'Supervisor', photo: teamPhoto('Ravi.png') },
 ]
 
 export const services = [
@@ -289,7 +351,8 @@ export const industries = [
     name: 'Food Processing & Food Manufacturing',
     image: '/home/food-beverage-processing.png',
     detailImage: spaceDetail('Food & Beverage Processing.png'),
-    clientCategory: 'industrial-and-warehouses',
+    clientCategory: 'food-processing',
+    clientLabel: 'Food Processing & Food Manufacturing',
     problem:
       'Crawling insects, stored-product pests, rodents, flies and pest activity around raw materials, packaging and waste areas.',
     solutions: [
@@ -471,7 +534,7 @@ export const serviceCards = [
   },
   {
     title: 'Eco-Friendly Pest Cure',
-    desc: 'Our eco-friendly pest control solutions combine effective pest management practices with environmentally responsible methods to create cleaner, healthier, and more comfortable living spaces.',
+    desc: 'Eco-friendly pest control that combines effective treatment with responsible methods for cleaner, healthier living spaces.',
     image: '/home/eco-friendly-pest-control.png',
     href: '/services/detail/efpc-crawling-rat-lizard-mosquito',
   },

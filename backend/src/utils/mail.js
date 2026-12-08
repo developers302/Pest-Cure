@@ -33,11 +33,13 @@ export async function sendNotification({
   cc,
   attachments,
 }) {
-  const adminTo = process.env.NOTIFY_EMAIL || process.env.SMTP_USER
+  // Always fall back to info@ so forms/orders still target Pestcure mail
+  const adminTo =
+    process.env.NOTIFY_EMAIL || process.env.SMTP_USER || 'info@pest-cure.com'
   const to = toOverride || adminTo
   const mailer = transport()
-  if (!mailer || !to) {
-    console.log('Mail skipped (SMTP not configured):', subject)
+  if (!mailer) {
+    console.log('Mail skipped (SMTP not configured):', subject, '→', to)
     return
   }
   try {
