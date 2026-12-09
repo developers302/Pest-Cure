@@ -227,19 +227,74 @@ export default function CareersPage() {
       </section>
 
       <section className="bg-pc-sage">
-        <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-          <p className="pc-eyebrow">Apply Now</p>
-          <h2 className="pc-heading">Tell Us About Yourself.</h2>
-          <p className="mt-3 text-sm text-pc-muted sm:text-base">
-            Share your details and resume. Applications go to{' '}
-            hrhead@pest-cure.com, with a copy to admin, and are saved in the admin panel.
-          </p>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left Info Panel */}
+            <div className="space-y-6 lg:col-span-5">
+              <div>
+                <p className="pc-eyebrow">Apply Now</p>
+                <h2 className="pc-heading">Tell Us About Yourself.</h2>
+                <p className="mt-3 text-sm leading-relaxed text-pc-muted sm:text-base">
+                  Share your details and resume. Every application goes directly to{' '}
+                  <span className="font-semibold text-pc-forest-text">
+                    hrhead@pest-cure.com
+                  </span>{' '}
+                  with a copy to admin.
+                </p>
+              </div>
 
-          <form
-            onSubmit={onSubmit}
-            className="mt-8 space-y-4 rounded-3xl border border-black/5 bg-white p-5 shadow-sm sm:p-8"
-            noValidate
-          >
+              <div className="rounded-3xl bg-pc-forest-deep p-6 text-white shadow-lg sm:p-7">
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-pc-green">
+                  Hiring Process
+                </p>
+                <h3 className="mt-2 text-xl font-extrabold">
+                  Simple, Fast &amp; Transparent.
+                </h3>
+                <ol className="mt-5 space-y-4 text-sm text-white/85">
+                  <li className="flex items-start gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-pc-green/20 text-xs font-bold text-pc-green">
+                      1
+                    </span>
+                    <span>
+                      <strong className="text-white">Submit your profile</strong> — choose your role and attach your latest resume.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-pc-green/20 text-xs font-bold text-pc-green">
+                      2
+                    </span>
+                    <span>
+                      <strong className="text-white">HR review</strong> — our HR team reviews applications for PAN-India openings.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-pc-green/20 text-xs font-bold text-pc-green">
+                      3
+                    </span>
+                    <span>
+                      <strong className="text-white">Interview &amp; onboarding</strong> — shortlisted candidates are contacted directly.
+                    </span>
+                  </li>
+                </ol>
+
+                <div className="mt-6 border-t border-white/15 pt-4 text-xs text-white/75">
+                  Direct HR Desk:{' '}
+                  <a
+                    href="mailto:hrhead@pest-cure.com"
+                    className="font-semibold text-white underline underline-offset-4"
+                  >
+                    hrhead@pest-cure.com
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Application Form */}
+            <form
+              onSubmit={onSubmit}
+              className="space-y-4 rounded-3xl border border-black/5 bg-white p-6 shadow-md sm:p-8 lg:col-span-7"
+              noValidate
+            >
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-sm">
                 <span className="font-semibold text-pc-forest-text">
@@ -383,6 +438,7 @@ export default function CareersPage() {
               {busy ? 'Submitting…' : 'Submit Application'}
             </button>
           </form>
+          </div>
         </div>
       </section>
     </>

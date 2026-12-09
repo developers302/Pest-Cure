@@ -118,24 +118,24 @@ export default function GatewayPage() {
         `}
       </style>
 
-      {/* Background image with lighter off-white overlay */}
+      {/* Crisp background image with subtle dark scrim for contrast */}
       <div className="absolute inset-0">
         <img
-          src="/home/ForkPage.png"
+          src="/gatewayimage2.jpg"
           alt=""
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-[center_35%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-white/20 to-white/35" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/35 to-black/55" />
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center text-[#1A1A1A]">
+      <div className="relative z-10 flex w-full max-w-7xl flex-col items-center text-center text-white">
 
         {/* Logo → gateway home */}
         <div className="mb-5 flex w-full flex-col items-center sm:mb-6">
           <Link
             to="/"
-            className="pestcure-logo-intro rounded-2xl bg-white p-3 shadow-[0_12px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/10 sm:p-4"
+            className="pestcure-logo-intro rounded-2xl bg-white/95 p-3 shadow-[0_14px_36px_rgba(0,0,0,0.28)] ring-1 ring-white/40 sm:p-4"
             aria-label="Pest Cure gateway"
           >
             <img
@@ -147,11 +147,11 @@ export default function GatewayPage() {
         </div>
 
         {/* Main Heading */}
-        <h1 className="pestcure-reveal pestcure-reveal-2 w-full max-w-3xl text-xl font-extrabold capitalize leading-tight tracking-tight text-[#1A1A1A] sm:text-3xl lg:text-4xl">
+        <h1 className="pestcure-reveal pestcure-reveal-2 w-full max-w-3xl text-xl font-extrabold capitalize leading-tight tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-3xl lg:text-4xl">
           What Brings You Here Today?
         </h1>
 
-        <p className="pestcure-reveal pestcure-reveal-3 mt-2 max-w-2xl px-2 text-xs leading-relaxed text-[#333333] sm:text-sm lg:text-base">
+        <p className="pestcure-reveal pestcure-reveal-3 mt-2 max-w-2xl px-2 text-xs font-medium leading-relaxed text-white/95 drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] sm:text-sm lg:text-base">
           Choose a path — we&apos;ll take you exactly where you need to go.
         </p>
 
@@ -167,7 +167,7 @@ export default function GatewayPage() {
                 style={{
                   animationDelay: `${2.45 + index * 0.16}s`,
                 }}
-                className="pestcure-reveal group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#0B6B3A]/20 bg-gradient-to-br from-[#EAF7EE]/95 via-[#D9F0E1]/95 to-[#C7E8D2]/95 p-4 text-left shadow-[0_10px_28px_rgba(0,0,0,0.08)] backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 hover:border-[#0B6B3A] hover:from-[#0B6B3A] hover:via-[#08552E] hover:to-[#06361D] hover:shadow-[0_18px_38px_rgba(11,107,58,0.28)] sm:p-5"
+                className="pestcure-reveal group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-br from-[#FBF5DF]/95 via-[#E7F4EA]/95 to-[#CBE8D5]/95 p-4 text-left shadow-[0_14px_34px_rgba(0,0,0,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-[#0B6B3A] hover:from-[#0B6B3A] hover:via-[#08552E] hover:to-[#06361D] hover:shadow-[0_20px_42px_rgba(11,107,58,0.4)] sm:p-5"
               >
                 {/* Top Accent */}
                 <div
@@ -180,7 +180,7 @@ export default function GatewayPage() {
                 </div>
 
                 {/* Card Title */}
-                <h2 className="mt-3 text-base font-extrabold leading-snug text-[#1A1A1A] transition group-hover:text-white sm:text-lg">
+                <h2 className="mt-3 whitespace-nowrap text-[15px] font-extrabold leading-snug text-[#1A1A1A] transition group-hover:text-white lg:text-[14.5px] xl:text-[16px]">
                   {card.title}
                 </h2>
 
@@ -219,7 +219,7 @@ export default function GatewayPage() {
 
         {/* Contact */}
         <p
-          className="pestcure-reveal mt-5 text-center text-xs text-[#333333] sm:text-sm"
+          className="pestcure-reveal mt-5 inline-flex items-center gap-1 rounded-full bg-white/85 px-4 py-1.5 text-center text-xs font-medium text-[#1A1A1A] shadow-sm backdrop-blur-sm sm:text-sm"
           style={{ animationDelay: '3.2s' }}
         >
           Need help now?{' '}
