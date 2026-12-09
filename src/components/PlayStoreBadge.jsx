@@ -20,7 +20,7 @@ export default function PlayStoreBadge({
       <img
         src={playStoreQr}
         alt="Play Store QR code"
-        className={`rounded-lg bg-white ${compact ? 'h-14 w-14' : 'h-16 w-16'}`}
+        className={`rounded-lg bg-white object-contain ${compact ? 'h-14 w-14' : 'h-16 w-16'}`}
         loading="lazy"
       />
       <div className="min-w-0 text-left">
