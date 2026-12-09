@@ -10,7 +10,7 @@ export default function Services() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 flex-1">
             <p className="pc-eyebrow">Our Services</p>
-            <h2 className="mt-3 whitespace-nowrap text-[22px] font-extrabold leading-[120%] tracking-[-0.03em] text-pc-forest-text sm:text-[34px] lg:text-[44px]">
+            <h2 className="mt-3 text-[22px] font-extrabold leading-[120%] tracking-[-0.03em] text-pc-forest-text sm:text-[28px] lg:whitespace-nowrap lg:text-[32px] xl:text-[36px]">
               Protecting Your Space. <span className="text-pc-green">Preserving Your Peace.</span>
             </h2>
             <p className="mt-3 max-w-xl text-pc-muted">
@@ -19,7 +19,7 @@ export default function Services() {
             </p>
           </div>
 
-          <div className="w-full max-w-md lg:text-right">
+          <div className="w-full max-w-md shrink-0 lg:max-w-[340px] lg:text-right">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-pc-forest-text">
               Why Choose{' '}
               <span className="font-bold text-pc-green">&quot;PESTCURE&quot;</span>

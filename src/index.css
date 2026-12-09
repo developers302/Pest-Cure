@@ -106,7 +106,7 @@ img {
   }
 
   .pc-heading {
-    @apply mt-2 whitespace-nowrap text-[22px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] sm:mt-3 sm:text-[34px] lg:text-[44px];
+    @apply mt-2 text-[22px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] sm:mt-3 sm:text-[32px] lg:whitespace-nowrap lg:text-[42px];
     background-image: var(--pc-gold-gradient);
     -webkit-background-clip: text;
     background-clip: text;
@@ -114,11 +114,11 @@ img {
   }
 
   .pc-heading-dark {
-    @apply mt-2 whitespace-nowrap text-[22px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-pc-forest-text sm:mt-3 sm:text-[34px] lg:text-[44px];
+    @apply mt-2 text-[22px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-pc-forest-text sm:mt-3 sm:text-[32px] lg:whitespace-nowrap lg:text-[42px];
   }
 
   .pc-heading-light {
-    @apply mt-2 whitespace-nowrap text-[22px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-white sm:mt-3 sm:text-[34px] lg:text-[44px];
+    @apply mt-2 text-[22px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-white sm:mt-3 sm:text-[32px] lg:whitespace-nowrap lg:text-[42px];
   }
 
   .pc-sub {
