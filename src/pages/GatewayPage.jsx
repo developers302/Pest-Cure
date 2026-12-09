@@ -125,7 +125,7 @@ export default function GatewayPage() {
           alt=""
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#F3F1EC]/55 via-[#F3F1EC]/50 to-[#F3F1EC]/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-white/20 to-white/35" />
       </div>
 
       {/* Main Content */}
@@ -167,7 +167,7 @@ export default function GatewayPage() {
                 style={{
                   animationDelay: `${2.45 + index * 0.16}s`,
                 }}
-                className="pestcure-reveal group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-white/95 p-4 text-left shadow-[0_10px_28px_rgba(0,0,0,0.08)] backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 hover:border-[#0B6B3A] hover:bg-[#0B6B3A] hover:shadow-[0_18px_38px_rgba(11,107,58,0.28)] sm:p-5"
+                className="pestcure-reveal group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#0B6B3A]/20 bg-gradient-to-br from-[#EAF7EE]/95 via-[#D9F0E1]/95 to-[#C7E8D2]/95 p-4 text-left shadow-[0_10px_28px_rgba(0,0,0,0.08)] backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 hover:border-[#0B6B3A] hover:from-[#0B6B3A] hover:via-[#08552E] hover:to-[#06361D] hover:shadow-[0_18px_38px_rgba(11,107,58,0.28)] sm:p-5"
               >
                 {/* Top Accent */}
                 <div
