@@ -118,6 +118,16 @@ export default function GatewayPage() {
         `}
       </style>
 
+      {/* Background image with lighter off-white overlay */}
+      <div className="absolute inset-0">
+        <img
+          src="/home/ForkPage.png"
+          alt=""
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#F3F1EC]/55 via-[#F3F1EC]/50 to-[#F3F1EC]/65" />
+      </div>
+
       {/* Main Content */}
       <div className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center text-[#1A1A1A]">
 
@@ -157,29 +167,29 @@ export default function GatewayPage() {
                 style={{
                   animationDelay: `${2.45 + index * 0.16}s`,
                 }}
-                className="pestcure-reveal group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-white p-4 text-left shadow-[0_10px_28px_rgba(0,0,0,0.08)] transition duration-300 hover:-translate-y-1.5 hover:border-black/20 hover:shadow-[0_16px_36px_rgba(0,0,0,0.12)] sm:p-5"
+                className="pestcure-reveal group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-white/95 p-4 text-left shadow-[0_10px_28px_rgba(0,0,0,0.08)] backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 hover:border-[#0B6B3A] hover:bg-[#0B6B3A] hover:shadow-[0_18px_38px_rgba(11,107,58,0.28)] sm:p-5"
               >
                 {/* Top Accent */}
                 <div
-                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.accent} opacity-90`}
+                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.accent} opacity-90 transition group-hover:opacity-0`}
                 />
 
                 {/* Icon */}
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F1EC] text-[#1A1A1A] ring-1 ring-black/10 transition group-hover:scale-110 group-hover:bg-pc-green group-hover:text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F1EC] text-[#1A1A1A] ring-1 ring-black/10 transition group-hover:scale-110 group-hover:bg-white/15 group-hover:text-white group-hover:ring-white/25">
                   <Icon className="h-5 w-5" strokeWidth={1.75} />
                 </div>
 
                 {/* Card Title */}
-                <h2 className="mt-3 text-base font-extrabold leading-snug text-[#1A1A1A] sm:text-lg">
+                <h2 className="mt-3 text-base font-extrabold leading-snug text-[#1A1A1A] transition group-hover:text-white sm:text-lg">
                   {card.title}
                 </h2>
 
                 {/* Description */}
-                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#444444] sm:text-sm">
+                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#444444] transition group-hover:text-white/90 sm:text-sm">
                   {card.desc}
                 </p>
 
-                <span className="mt-4 inline-flex w-fit rounded-full bg-[#1A1A1A] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-pc-green">
+                <span className="mt-4 inline-flex w-fit rounded-full bg-[#1A1A1A] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-white group-hover:text-[#06361D]">
                   Select
                 </span>
               </Link>
