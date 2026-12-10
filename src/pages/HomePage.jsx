@@ -6,6 +6,7 @@ import Process from '../components/Process'
 import Cote from '../components/Cote'
 import Certifications from '../components/Certifications'
 import Clients from '../components/Clients'
+import HomeTestimonials from '../components/HomeTestimonials'
 import Gallery from '../components/Gallery'
 import Hero from '../components/Hero'
 import ScrollReveal from '../components/ScrollReveal'
@@ -37,6 +38,9 @@ export default function HomePage() {
       </ScrollReveal>
       <ScrollReveal delay={40}>
         <Clients />
+      </ScrollReveal>
+      <ScrollReveal delay={40}>
+        <HomeTestimonials />
       </ScrollReveal>
       <ScrollReveal delay={40}>
         <Gallery />

@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ExternalLink, Search, Star } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ExternalLink, Search, Star, X } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
-import { reviewGallery, reviewPlatforms } from '../data/content'
+import { reviewPlatforms } from '../data/content'
+import { testimonialCategories, testimonialLetters } from '../data/testimonials'
 import { api } from '../lib/api'
 
-const filters = [
+const ratingFilters = [
   { id: 'all', label: 'All' },
   { id: '5', label: '5 Stars' },
   { id: '4', label: '4 Stars' },
@@ -18,12 +19,19 @@ export default function ReviewsPage() {
   const [q, setQ] = useState('')
   const [filter, setFilter] = useState('all')
   const [showReviews, setShowReviews] = useState(false)
+  const [cat, setCat] = useState('all')
+  const [activeIndex, setActiveIndex] = useState(null)
 
   useEffect(() => {
     api('/reviews')
       .then((data) => setReviews(data.reviews || []))
       .catch((err) => setError(err.message))
   }, [])
+
+  const filteredLetters = useMemo(() => {
+    if (cat === 'all') return testimonialLetters
+    return testimonialLetters.filter((item) => item.category === cat)
+  }, [cat])
 
   const list = useMemo(() => {
     const query = q.trim().toLowerCase()
@@ -39,17 +47,18 @@ export default function ReviewsPage() {
     })
   }, [reviews, q, filter])
 
+  const activeLetter =
+    activeIndex !== null ? filteredLetters[activeIndex] || null : null
+
   return (
     <div className="bg-[#F7F9F7]">
       <section className="bg-pc-forest-deep text-white">
         <div className="mx-auto max-w-7xl px-4 py-8 text-center sm:px-6 sm:py-10 lg:px-8">
           <p className="pc-eyebrow-light">Testimonials</p>
-          <h1 className="pc-heading-light mt-2 text-[28px] sm:text-[40px] lg:text-[52px]">
-            Customer Reviews
-          </h1>
+          <h1 className="pc-heading-light mt-2">Customer Reviews</h1>
           <p className="mx-auto mt-3 max-w-2xl text-white/85">
-            Start With Our Public Profiles, Browse Review Moments, Then Read
-            Customer Feedback.
+            Explore verified client appreciation letters by category, visit our
+            public profiles, or read customer feedback.
           </p>
         </div>
       </section>
@@ -62,8 +71,8 @@ export default function ReviewsPage() {
             Find Us On Trusted Platforms
           </h2>
           <p className="mt-2 max-w-2xl text-pc-muted">
-            Visit Google My Business, Justdial And More Before Exploring On-Site
-            Reviews.
+            Visit Google My Business, Justdial and more before exploring on-site
+            reviews.
           </p>
         </ScrollReveal>
 
@@ -92,31 +101,75 @@ export default function ReviewsPage() {
         </div>
       </section>
 
-      {/* 2. Review images */}
-      <section className="bg-white py-8">
+      {/* 2. Category-wise Testimonial Letters */}
+      <section className="bg-white py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
-            <p className="pc-eyebrow">Review Moments</p>
-            <h2 className="mt-2 text-[28px] font-extrabold tracking-[-0.03em] text-pc-forest-text sm:text-[36px]">
-              Snapshots From Happy Customers
+            <p className="pc-eyebrow">Client Appreciation</p>
+            <h2 className="pc-heading-dark mt-2">
+              Verified Testimonial Letters
             </h2>
+            <p className="mt-2 max-w-2xl text-sm text-pc-muted sm:text-base">
+              Filter by category and tap any letter to read it full screen.
+            </p>
           </ScrollReveal>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {reviewGallery.map((src, index) => (
-              <ScrollReveal key={src} delay={(index % 6) * 40} direction="scale">
-                <div className="overflow-hidden rounded-2xl border border-black/5 bg-pc-mint shadow-sm">
-                  <img
-                    src={src}
-                    alt={`Review moment ${index + 1}`}
-                    className="aspect-square w-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {testimonialCategories.map((c) => {
+              const count =
+                c.id === 'all'
+                  ? testimonialLetters.length
+                  : testimonialLetters.filter((t) => t.category === c.id).length
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    setCat(c.id)
+                    setActiveIndex(null)
+                  }}
+                  className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                    cat === c.id
+                      ? 'bg-pc-green text-white shadow-sm'
+                      : 'border border-black/10 bg-[#F7F9F7] text-pc-forest-text hover:border-pc-green/40'
+                  }`}
+                >
+                  {c.label} ({count})
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {filteredLetters.map((item, index) => (
+              <ScrollReveal key={item.id} delay={(index % 8) * 35} direction="scale">
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-[#F7F9F7] text-left shadow-sm transition hover:-translate-y-1 hover:border-pc-green/50 hover:shadow-lg"
+                >
+                  <div className="aspect-[3/4] w-full overflow-hidden bg-white p-2">
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="border-t border-black/5 bg-white px-3.5 py-3">
+                    <p className="line-clamp-1 text-sm font-bold text-pc-forest-text">
+                      {item.title}
+                    </p>
+                    <p className="mt-0.5 text-xs font-semibold text-pc-green">
+                      View letter
+                    </p>
+                  </div>
+                </button>
               </ScrollReveal>
             ))}
           </div>
 
-          <div className="mt-8 text-center">
+          <div className="mt-10 text-center">
             <button
               type="button"
               onClick={() => setShowReviews(true)}
@@ -128,7 +181,7 @@ export default function ReviewsPage() {
         </div>
       </section>
 
-      {/* 3. Reviews list — after links + images */}
+      {/* 3. Reviews list */}
       {showReviews ? (
         <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -150,7 +203,7 @@ export default function ReviewsPage() {
           </div>
 
           <div className="mb-6 flex flex-wrap gap-2">
-            {filters.map((item) => (
+            {ratingFilters.map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -203,6 +256,66 @@ export default function ReviewsPage() {
             <p className="text-center text-pc-muted">No Reviews Match This Search.</p>
           ) : null}
         </section>
+      ) : null}
+
+      {/* Lightbox modal */}
+      {activeLetter ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          onClick={() => setActiveIndex(null)}
+        >
+          <div
+            className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-black/10 px-4 py-3">
+              <p className="text-sm font-bold text-pc-forest-text">
+                {activeLetter.title} ({activeIndex + 1} / {filteredLetters.length})
+              </p>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveIndex((i) =>
+                      i > 0 ? i - 1 : filteredLetters.length - 1,
+                    )
+                  }
+                  className="rounded-full p-1.5 text-pc-forest-text transition hover:bg-black/5"
+                  aria-label="Previous letter"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveIndex((i) =>
+                      i < filteredLetters.length - 1 ? i + 1 : 0,
+                    )
+                  }
+                  className="rounded-full p-1.5 text-pc-forest-text transition hover:bg-black/5"
+                  aria-label="Next letter"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(null)}
+                  className="rounded-full p-1.5 text-pc-muted transition hover:bg-black/5 hover:text-pc-forest-text"
+                  aria-label="Close"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 overflow-auto bg-[#F7F9F7] p-3">
+              <img
+                src={activeLetter.src}
+                alt={activeLetter.title}
+                className="mx-auto max-h-[78vh] w-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
       ) : null}
     </div>
   )
