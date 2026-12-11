@@ -14,7 +14,7 @@ export default function OurBrand() {
 
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-pc-body">
               <p>
-                At Pest Cure, we see protection as a responsibility that goes
+                At PestCure®, we see protection as a responsibility that goes
                 beyond pest management. Every home and workplace deserves
                 thoughtful care, dependable solutions, and an environment where
                 people feel secure.
@@ -38,7 +38,7 @@ export default function OurBrand() {
           <div className="overflow-hidden rounded-3xl">
             <img
               src={dummy.aboutTeam}
-              alt="Pest Cure team"
+              alt="PestCure® team"
               className="aspect-[4/3] w-full object-cover"
             />
           </div>

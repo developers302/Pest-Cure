@@ -39,55 +39,55 @@ export const officeLocations = [
     title: 'Delhi (Corporate Office)',
     address:
       'F-5, Deewan House, Commercial Complex, Ajay Enclave, Subhash Nagar, New Delhi - 110018',
-    contact: 'Mis. Aparna',
+    contact: 'Aparna',
     phone: formatPhone('8510095200'),
     email: 'info@pest-cure.com',
   },
   {
-    title: 'Gurgaon Office',
+    title: 'Gurgaon (Haryana)',
     address:
-      'E-206, Sushant Shopping Arcade, Sushant Lok-1, Nr Huda City Centre, Gurgaon - 122009',
-    contact: 'Mr. Shiv Mahender',
+      'E-206, Sushant Shopping Arcade, Sushant Lok-1, Nr Huda City Centre, Gurgaon, Haryana - 122009',
+    contact: 'Shiv Mahender',
     phone: formatPhone('7711999119'),
     email: 'gurgaon@pest-cure.com',
   },
   {
-    title: 'Noida Office',
+    title: 'Noida (Uttar Pradesh)',
     address:
-      'Pest Cure Incorporation Shop #1, Atta, Sunheri Market, Sec 27, Noida, Uttar Pradesh',
-    contact: 'Mr. Akshay Grover',
+      'PestCure® Incorporation Shop #1, Atta, Sunheri Market, Sec 27, Noida, Uttar Pradesh',
+    contact: 'Akshay Grover',
     phone: formatPhone('9212588589'),
     email: 'noida@pest-cure.com',
   },
   {
-    title: 'Faridabad Office',
+    title: 'Faridabad (Haryana)',
     address:
-      'Pest Cure Incorporation 1B/216, N.I.T., Faridabad, Near Fortis Hospital, Faridabad',
-    contact: 'Mis. Sheenu Gupta',
+      'PestCure® Incorporation 1B/216, N.I.T., Faridabad, Near Fortis Hospital, Faridabad, Haryana',
+    contact: 'Sheenu Gupta',
     phone: formatPhone('9311011194'),
-    email: 'sheenugupta@pest-cure.com',
+    email: 'info@pest-cure.com',
   },
   {
     title: 'Ludhiana (Punjab)',
     address:
-      'Pest Cure Incorporation, Indra Market, Gill Road, Ludhiana, Punjab - 141003',
-    contact: 'Mis. Kajal Gaur',
+      'PestCure® Incorporation, Indra Market, Gill Road, Ludhiana, Punjab - 141003',
+    contact: 'Kajal Gaur',
     phone: formatPhone('8860660698'),
     email: 'info@pest-cure.com',
   },
   {
     title: 'Jaipur (Rajasthan)',
     address:
-      'Pest Cure Incorporation, Royal Plaza, Vidhyadhar Nagar, Jaipur, Rajasthan - 302023',
-    contact: 'Mis. Payal Parvanda',
+      'PestCure® Incorporation, Royal Plaza, Vidhyadhar Nagar, Jaipur, Rajasthan - 302023',
+    contact: 'Payal Parvanda',
     phone: formatPhone('9717188802'),
     email: 'info@pest-cure.com',
   },
   {
     title: 'Mumbai (Maharashtra)',
     address:
-      'Pest Cure Incorporation, Uthalsar Naka, Thane West, Mumbai, Maharashtra - 400601',
-    contact: 'Mis. Alka Ghai',
+      'PestCure® Incorporation, Uthalsar Naka, Thane West, Mumbai, Maharashtra - 400601',
+    contact: 'Alka Ghai',
     phone: formatPhone('9910075305'),
     email: 'crt@pest-cure.com',
   },
@@ -109,7 +109,7 @@ export const reviewPlatforms = [
     id: 'justdial',
     label: 'Justdial',
     href: 'https://www.justdial.com',
-    desc: 'Find Pestcure ratings on Justdial',
+    desc: 'Find PestCure® ratings on Justdial',
   },
   {
     id: 'facebook',
@@ -218,8 +218,8 @@ export const aboutStats = [
 ]
 
 export const historyMilestones = [
-  { year: '2001', text: 'Pest Cure founded in Delhi NCR', filled: true },
-  { year: '2010', text: "Years that built PestCure's foundation", filled: true },
+  { year: '2001', text: 'PestCure® founded in Delhi NCR', filled: true },
+  { year: '2010', text: "Years that built PestCure®'s foundation", filled: true },
   { year: '2026', text: '26 years, Pan India', filled: true },
   { year: 'Add year', text: 'Milestone placeholder', filled: false },
 ]
@@ -343,7 +343,7 @@ export const features = [
 ]
 
 const spaceDetail = (file) =>
-  `/pestcure-homepage-different-space--image/${encodeURIComponent(file)}`
+  `/pestcure-homepage-different-space--image/${file.replace(/ /g, '%20')}`
 
 export const industries = [
   {
@@ -486,7 +486,7 @@ export const industries = [
   },
   {
     slug: 'construction-real-estate',
-    name: 'Construction & Real Estate',
+    name: 'Construction & Renovation',
     image: '/home/other-industries.png',
     detailImage: spaceDetail('Other Industries.png'),
     clientCategory: 'construction',
@@ -527,13 +527,13 @@ export function getIndustry(slug) {
 
 export const serviceCards = [
   {
-    title: 'Invisible Grill',
+    title: 'Invisible Grills',
     desc: 'Experience safety that blends seamlessly with your space. Our invisible grills offer dependable protection, a modern finish, and clear, uninterrupted outdoor views.',
     image: '/home/invisible-grill.png',
     href: '/services/detail/invisible-grill',
   },
   {
-    title: 'Eco-Friendly Pest Cure',
+    title: 'Eco-Friendly PestCure®',
     desc: 'Eco-friendly pest control that combines effective treatment with responsible methods for cleaner, healthier living spaces.',
     image: '/home/eco-friendly-pest-control.png',
     href: '/services/detail/efpc-crawling-rat-lizard-mosquito',
@@ -560,7 +560,7 @@ export const whyChoose = [
     logo: '/why-choose-logo/Group%201000001772.jpeg',
     title: '26 Years Of Trusted Pest Care',
     intro:
-      'Since 2001, Pestcure has protected homes and businesses across Delhi NCR and Pan India — with care that puts people and spaces\u00A0first.',
+      'Since 2001, PestCure® has protected homes and businesses across Delhi NCR and Pan India — with care that puts people and spaces\u00A0first.',
     points: [
       'Two decades of hands-on field experience',
       'Solutions shaped by real customer needs',

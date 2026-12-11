@@ -23,7 +23,7 @@ export default function Founder() {
             <div className="mt-5 space-y-4 text-base leading-relaxed text-white/90 sm:text-lg">
               <p className="text-justify">
                 
-              For Ranjan A Sapra, founder of Pest Cure, leadership is an expression of vision, curiosity, and the courage to explore beyond convention. With over two decades of industry experience, he brings together business acumen, global exposure, and an enduring commitment to continuous evolution. 
+              For Ranjan A Sapra, founder of PestCure®, leadership is an expression of vision, curiosity, and the courage to explore beyond convention. With over two decades of industry experience, he brings together business acumen, global exposure, and an enduring commitment to continuous evolution. 
               </p>
 
               <p className="text-justify">
@@ -31,7 +31,7 @@ export default function Founder() {
               </p>
 
               <p className="text-justify">
-              His diverse experiences inform the vision with which he leads Pest Cure, a PAN-India organization of over 100 professionals. Under his leadership, the company has evolved across three specialized business units, serving residential, commercial, industrial, and government sectors, while exploring opportunities in international markets with an unwavering commitment to excellence. 
+              His diverse experiences inform the vision with which he leads PestCure®, a PAN-India organization of over 100 professionals. Under his leadership, the company has evolved across three specialized business units, serving residential, commercial, industrial, and government sectors, while exploring opportunities in international markets with an unwavering commitment to excellence. 
               </p>
             </div>
           </div>

@@ -162,7 +162,7 @@ export default function Hero() {
 
         <img
           src={dummy.hero}
-          alt="Pest Cure technician at work"
+          alt="PestCure® technician at work"
           className="
             absolute
             inset-0

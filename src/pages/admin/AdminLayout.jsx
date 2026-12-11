@@ -145,7 +145,7 @@ export default function AdminLayout() {
 
             <div>
               <h2 className="text-xl font-extrabold tracking-wide">
-                PESTCURE
+                PestCure®
               </h2>
               <p className="mt-0.5 text-[10px] font-bold tracking-[0.22em] text-[#7CE5A0]">
                 ADMIN PANEL
@@ -259,7 +259,7 @@ export default function AdminLayout() {
           </button>
 
           <p className="mt-4 text-center text-[10px] font-medium tracking-wide text-white/25">
-            PESTCURE ADMIN © 2026
+            PestCure® ADMIN © 2026
           </p>
         </div>
       </aside>

@@ -143,7 +143,7 @@ export default function CareersPage() {
         <div className="relative mx-auto max-w-5xl px-4 py-14 text-center sm:px-6 sm:py-20 lg:px-8">
           <p className="pc-eyebrow-light inline-flex items-center gap-2">
             <Briefcase className="h-4 w-4" />
-            Careers at Pestcure
+            Careers at PestCure®
           </p>
           <h1 className="pc-heading-light mt-4">
             Build a Career That Protects What Matters.
@@ -158,7 +158,7 @@ export default function CareersPage() {
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <ScrollReveal>
-            <p className="pc-eyebrow">Life at Pestcure</p>
+            <p className="pc-eyebrow">Life at PestCure®</p>
             <h2 className="pc-heading">
               Awards, Achievements &amp; Celebrations.
             </h2>
@@ -198,7 +198,7 @@ export default function CareersPage() {
       <section className="bg-pc-mint">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <ScrollReveal>
-            <p className="pc-eyebrow">Why Pestcure</p>
+            <p className="pc-eyebrow">Why PestCure®</p>
             <h2 className="pc-heading">
               More Than a Job. A Shared Standard of Care.
             </h2>
@@ -393,7 +393,7 @@ export default function CareersPage() {
                 value={form.message}
                 onChange={(e) => setField('message', e.target.value)}
                 className={`${fieldClass} mt-1.5 resize-none`}
-                placeholder="Experience, strengths and why you want to join Pestcure"
+                placeholder="Experience, strengths and why you want to join PestCure®"
               />
               {errors.message ? (
                 <p className="mt-1 text-xs text-red-600">{errors.message}</p>

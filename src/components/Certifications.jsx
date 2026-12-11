@@ -2,36 +2,48 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Check } from 'lucide-react'
 import { certificates } from '../data/certificates'
 
+const badges = [
+  'ISO Certified',
+  'FSSAI',
+  'Govt. of NCT',
+  'APMA',
+  'FIPP',
+]
+
 export default function Certifications() {
   const preview = certificates.slice(0, 4)
 
   return (
     <section id="certifications" className="bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
-        <div className="text-left">
-          <p className="pc-eyebrow">Certifications</p>
-          <h2 className="pc-heading">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+        <div className="text-center">
+          <div className="flex items-center justify-center gap-4">
+            <span className="hidden h-px flex-1 max-w-[140px] bg-[#0B6B3A]/20 sm:block" />
+            <span className="inline-flex rounded-full bg-[#06361D] px-6 py-2 text-xs font-extrabold uppercase tracking-[0.22em] text-white shadow-sm sm:text-sm">
+              Certifications
+            </span>
+            <span className="hidden h-px flex-1 max-w-[140px] bg-[#0B6B3A]/20 sm:block" />
+          </div>
+
+          <h2 className="pc-heading mt-4">
             Accreditations That Reflect Our Professional Standards.
           </h2>
-          <p className="mt-3 max-w-3xl text-pc-muted">
+          <p className="mx-auto mt-2.5 max-w-3xl text-sm text-pc-muted sm:text-base">
             Professional Accreditations and Quality Certifications That Reflect
             Our Commitment to Excellence.
           </p>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          {[
-            'ISO Certified',
-            'FSSAI',
-            'Govt. of NCT',
-            'APMA',
-            'FIPP',
-          ].map((badge) => (
+        {/* Golden pill badges with dark-green checkmark circles */}
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          {badges.map((badge) => (
             <span
               key={badge}
-              className="inline-flex items-center gap-2 rounded-full bg-pc-green px-4 py-2 text-sm font-semibold text-white"
+              className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#F6D778] to-[#E7BE4C] px-5 py-2.5 text-sm font-extrabold text-[#1A1A1A] shadow-sm ring-1 ring-[#D4AF37]/40"
             >
-              <Check className="h-4 w-4" strokeWidth={3} />
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#06361D] text-white">
+                <Check className="h-3.5 w-3.5" strokeWidth={3} />
+              </span>
               {badge}
             </span>
           ))}

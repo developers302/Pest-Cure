@@ -477,19 +477,19 @@ export const serviceCategories = [
     id: 'safety-protective-installation',
     title: 'Safety / Protective Installation',
     group: 'Home safety',
-    desc: 'Invisible grill installation for residential balconies and openings.',
+    desc: 'Invisible grills installation for residential balconies and openings.',
     icon: 'shield',
     sectors: ['Residential'],
     image: img.grill,
-    detail: makeDetail('Invisible Grill', {
+    detail: makeDetail('Invisible Grills', {
       intro:
-        'Invisible grill for residential balconies and openings — protection without blocking the view.',
-      formTitle: "Let's discuss invisible grill.",
+        'Invisible grills for residential balconies and openings — protection without blocking the view.',
+      formTitle: "Let's discuss invisible grills.",
     }),
     subServices: [
       sub(
         'invisible-grill',
-        'Invisible Grill',
+        'Invisible Grills',
         ['Residential'],
         'Residential: villas, independent houses, builder floors, duplexes, penthouses, bungalows.',
         img.grill,

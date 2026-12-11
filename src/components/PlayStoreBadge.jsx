@@ -15,7 +15,7 @@ export default function PlayStoreBadge({
           ? 'border-white/25 bg-white/10 hover:bg-white/15'
           : 'border-black/10 bg-white hover:border-pc-green/40 hover:shadow-md'
       } ${className}`}
-      aria-label="Download Pestcure app on Google Play"
+      aria-label="Download PestCure® app on Google Play"
     >
       <img
         src={playStoreQr}

@@ -11,7 +11,7 @@ export default function Process() {
             Our Process
           </p>
 
-          <h2 className="mt-3 whitespace-nowrap text-[22px] font-extrabold leading-[120%] tracking-[-0.03em] text-[#2B8F43] sm:text-[34px] lg:text-[44px]">
+          <h2 className="pc-heading">
             A Structured Process From First Contact to Final Follow-Up
           </h2>
 
@@ -36,7 +36,7 @@ export default function Process() {
               </div>
 
               <p className="font-bold">
-                Professional care. Personal attention.
+              Personal Care + Personal Attention = Happy You
               </p>
 
               <p className="mt-1 text-sm text-white/75">

@@ -15,7 +15,7 @@ const password = process.env.ADMIN_PASSWORD || 'pestcure@123'
 let admin = await User.findOne({ email })
 if (!admin) {
   admin = await User.create({
-    name: 'Pestcure Admin',
+    name: 'PestCure® Admin',
     email,
     password,
     role: 'admin',
@@ -80,7 +80,7 @@ const productCatalog = [
     ],
   },
   {
-    name: 'Invisible Grill Starter Pack',
+    name: 'Invisible Grills Starter Pack',
     slug: 'invisible-grill-starter-pack',
     shortDescription:
       'Balcony safety kit with open views, light and ventilation.',
@@ -116,7 +116,7 @@ if ((await Review.countDocuments()) === 0) {
       rating: 5,
       location: 'Subhash Nagar, Delhi',
       comment:
-        'Pestcure handled our termite issue carefully and explained every step. The team was on time and professional.',
+        'PestCure® handled our termite issue carefully and explained every step. The team was on time and professional.',
       isPublished: true,
     },
     {

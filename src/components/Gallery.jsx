@@ -23,7 +23,7 @@ export default function Gallery() {
               <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-pc-forest/10 bg-pc-mint shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                 <img
                   src={src}
-                  alt={`Pestcure field work ${index + 1}`}
+                  alt={`PestCure® field work ${index + 1}`}
                   className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
                   loading="lazy"
                 />

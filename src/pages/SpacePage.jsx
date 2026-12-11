@@ -43,7 +43,7 @@ export default function SpacePage() {
               </p>
             ) : null}
             <p className="mt-4 max-w-xl text-white/85">
-              Common problems we see in this space, and the Pest Cure solutions
+              Common problems we see in this space, and the PestCure® solutions
               we deliver.
             </p>
           </ScrollReveal>
@@ -65,7 +65,7 @@ export default function SpacePage() {
         <ScrollReveal direction="right" delay={80}>
           <article className="h-full rounded-3xl border border-black/5 bg-white p-6 sm:p-8">
             <p className="text-xs font-bold uppercase tracking-wide text-pc-green">
-              Pest Cure solutions
+              PestCure® solutions
             </p>
             {solutions.length ? (
               <ul className="mt-4 space-y-3">

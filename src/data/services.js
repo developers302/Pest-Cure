@@ -25,7 +25,7 @@ export const spaceOptions = [
     title: 'Government',
     desc: 'Public buildings and institutions.',
     icon: 'landmark',
-    image: '/Services%20type%20images/Government.png',
+    image: '/pestcure-homepage-different-space--image/Government.png',
   },
 ]
 

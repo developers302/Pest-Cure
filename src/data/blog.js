@@ -18,7 +18,7 @@ export const blogPosts = [
     categoryLabel: 'Cockroaches',
     date: 'July 04, 2023',
     readTime: '6 min read',
-    author: 'Pest Cure Technical Team',
+    author: 'PestCure® Technical Team',
     image:
       'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80',
     heroImage:
@@ -52,7 +52,7 @@ export const blogPosts = [
         heading: 'What actually works',
         paragraphs: [
           'Effective cockroach control starts with inspection: finding harbourage points, moisture sources and food access. Then a tailored plan — often gel baiting, monitoring and follow-ups — targets the colony, not just the sightings.',
-          'At Pestcure, we focus on safer, eco-conscious methods that fit your home or business, with check-ups so results last.',
+          'At PestCure®, we focus on safer, eco-conscious methods that fit your home or business, with check-ups so results last.',
         ],
       },
       {
@@ -73,7 +73,7 @@ export const blogPosts = [
     categoryLabel: 'Termite Control',
     date: 'August 12, 2023',
     readTime: '5 min read',
-    author: 'Pest Cure Technical Team',
+    author: 'PestCure® Technical Team',
     image:
       'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80',
     heroImage:
@@ -105,7 +105,7 @@ export const blogPosts = [
         id: 'protection',
         heading: 'Protection that lasts',
         paragraphs: [
-          'Barrier treatments, monitoring and scheduled check-ups help keep structures protected. Pestcure teams tailor anti-termite care for homes and commercial sites across India.',
+          'Barrier treatments, monitoring and scheduled check-ups help keep structures protected. PestCure® teams tailor anti-termite care for homes and commercial sites across India.',
         ],
       },
     ],
@@ -119,7 +119,7 @@ export const blogPosts = [
     categoryLabel: 'Rat Control',
     date: 'September 02, 2023',
     readTime: '4 min read',
-    author: 'Pest Cure Technical Team',
+    author: 'PestCure® Technical Team',
     image:
       'https://images.unsplash.com/photo-1556911220-bff31c87540b?w=1200&q=80',
     heroImage:
@@ -165,7 +165,7 @@ export const blogPosts = [
     categoryLabel: 'Bed Bugs',
     date: 'October 18, 2023',
     readTime: '5 min read',
-    author: 'Pest Cure Technical Team',
+    author: 'PestCure® Technical Team',
     image:
       'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80',
     heroImage:
@@ -192,7 +192,7 @@ export const blogPosts = [
         id: 'treatment',
         heading: 'Treatment that reaches hiding spots',
         paragraphs: [
-          'Effective bed bug care targets seams, frames, headboards and nearby furniture — often with follow-up visits. Pestcure plans treatments around your space and schedule.',
+          'Effective bed bug care targets seams, frames, headboards and nearby furniture — often with follow-up visits. PestCure® plans treatments around your space and schedule.',
         ],
       },
     ],

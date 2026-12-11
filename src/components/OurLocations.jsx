@@ -4,12 +4,12 @@ import { officeLocations } from '../data/content'
 import PlayStoreBadge from './PlayStoreBadge'
 
 const markers = [
-  { x: 27, y: 32 },
-  { x: 65, y: 25 },
-  { x: 73, y: 51 },
-  { x: 43, y: 66 },
-  { x: 30, y: 76 },
-  { x: 57, y: 44 },
+  { x: 43, y: 27, label: 'Ludhiana' },
+  { x: 47, y: 36, label: 'Delhi NCR' },
+  { x: 49, y: 38, label: 'Noida / Faridabad' },
+  { x: 45, y: 39, label: 'Gurgaon' },
+  { x: 41, y: 44, label: 'Jaipur' },
+  { x: 35, y: 63, label: 'Mumbai' },
 ]
 
 function AnimatedGlobe() {
@@ -19,18 +19,18 @@ function AnimatedGlobe() {
       <div className="absolute inset-[4%] animate-[spin_35s_linear_infinite] rounded-full border border-pc-green/20" />
       <div className="absolute inset-[9%] animate-[spin_45s_linear_infinite_reverse] rounded-full border border-dashed border-pc-green/30" />
 
-      <div className="relative aspect-square w-[92%] overflow-hidden rounded-full border border-pc-green/30 bg-gradient-to-br from-[#06361D] via-[#087D3C] to-pc-green shadow-[0_0_65px_rgba(0,173,58,0.25)]">
-        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_25%,rgba(255,255,255,0.25),transparent_48%)]" />
+      <div className="relative aspect-square w-[92%] overflow-hidden rounded-full border border-pc-green/30 bg-gradient-to-br from-[#06361D] via-[#087D3C] to-[#0B6B3A] shadow-[0_0_65px_rgba(0,173,58,0.25)]">
+        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_25%,rgba(255,255,255,0.22),transparent_48%)]" />
 
-        <div className="absolute inset-0 animate-[spin_60s_linear_infinite]">
+        {/* Subtle spinning meridian grid */}
+        <div className="absolute inset-0 animate-[spin_80s_linear_infinite] opacity-40">
           <svg viewBox="0 0 400 400" className="h-full w-full" fill="none">
             <defs>
               <clipPath id="globeClip">
                 <circle cx="200" cy="200" r="198" />
               </clipPath>
             </defs>
-
-            <g clipPath="url(#globeClip)" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5">
+            <g clipPath="url(#globeClip)" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2">
               <ellipse cx="200" cy="200" rx="198" ry="65" />
               <ellipse cx="200" cy="200" rx="198" ry="125" />
               <ellipse cx="200" cy="200" rx="198" ry="175" />
@@ -40,28 +40,37 @@ function AnimatedGlobe() {
               <path d="M2 200 H398" />
               <path d="M200 2 V398" />
             </g>
-
-            <g fill="rgba(210,255,210,0.18)" stroke="rgba(255,255,255,0.25)" strokeWidth="1">
-              <path d="M75 95 L105 70 L145 78 L158 100 L145 124 L120 130 L108 160 L80 150 L65 120 Z" />
-              <path d="M145 175 L170 165 L190 185 L185 220 L165 245 L155 285 L135 265 L125 220 Z" />
-              <path d="M235 85 L270 70 L315 88 L335 115 L320 145 L290 150 L270 130 L245 140 L220 115 Z" />
-              <path d="M245 170 L280 160 L305 185 L300 225 L280 260 L260 290 L240 260 L225 220 Z" />
-              <path d="M315 270 L345 265 L360 290 L345 310 L320 305 Z" />
-            </g>
           </svg>
         </div>
 
+        {/* India Map centered inside the globe */}
+        <svg
+          viewBox="0 0 400 400"
+          className="relative z-[2] h-full w-full drop-shadow-[0_4px_14px_rgba(0,0,0,0.35)]"
+          fill="none"
+        >
+          <path
+            d="M174 58 L194 56 L212 72 L222 86 L214 102 L228 118 L244 128 L266 138 L286 134 L302 146 L296 164 L276 172 L262 164 L250 182 L248 206 L228 228 L208 260 L196 296 L184 328 L172 344 L160 326 L150 292 L138 258 L128 226 L112 210 L102 194 L118 184 L110 166 L124 148 L144 134 L152 114 L162 96 L158 76 Z"
+            fill="rgba(220,255,228,0.28)"
+            stroke="rgba(255,255,255,0.75)"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+        </svg>
+
+        {/* Office location dots on India map */}
         {markers.map((marker, index) => (
           <div
-            key={index}
-            className="absolute z-10"
+            key={marker.label}
+            title={marker.label}
+            className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
             style={{ left: `${marker.x}%`, top: `${marker.y}%` }}
           >
             <span
-              className="absolute -inset-2 animate-ping rounded-full bg-[#B9FFCB]/50"
-              style={{ animationDelay: `${index * 0.3}s` }}
+              className="absolute -inset-2 animate-ping rounded-full bg-[#FFE082]/60"
+              style={{ animationDelay: `${index * 0.35}s` }}
             />
-            <span className="relative flex h-3 w-3 items-center justify-center rounded-full border-2 border-white bg-pc-green shadow-[0_0_15px_#B9FFCB]">
+            <span className="relative flex h-3 w-3 items-center justify-center rounded-full border-2 border-white bg-[#D4AF37] shadow-[0_0_12px_#FFE082]">
               <span className="h-1 w-1 rounded-full bg-white" />
             </span>
           </div>
@@ -134,73 +143,126 @@ export default function OurLocations() {
               </p>
             </div>
 
+            {/* Delhi Corporate Office — full width */}
+            {officeLocations.slice(0, 1).map((loc) => (
+              <article
+                key={loc.title}
+                className="group mb-7 flex min-w-0 flex-col rounded-2xl border border-[#0B6B3A]/20 bg-white p-6 text-[#202820] shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-pc-green hover:bg-gradient-to-br hover:from-pc-green hover:to-[#06361D] hover:text-white hover:shadow-xl"
+              >
+                <h3 className="text-base font-extrabold uppercase tracking-wide text-[#06361D] transition-colors duration-500 group-hover:text-white">
+                  {loc.title}
+                </h3>
+
+                <div className="mt-2 h-0.5 w-12 rounded-full bg-pc-green transition-all duration-300 group-hover:w-16 group-hover:bg-white/80" />
+
+                <ul className="mt-5 grid grid-cols-1 gap-4 text-[13px] text-gray-600 transition-colors duration-500 group-hover:text-white/90 sm:grid-cols-2 xl:grid-cols-4">
+                  <li className="flex items-start gap-2.5 sm:col-span-2 xl:col-span-2">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-pc-green transition-colors duration-500 group-hover:text-white" />
+                    <span className="break-words leading-relaxed">
+                      {loc.address}
+                    </span>
+                  </li>
+
+                  {loc.contact && (
+                    <li className="flex items-start gap-2.5">
+                      <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-pc-green transition-colors duration-500 group-hover:text-white" />
+                      <span className="break-words leading-relaxed">
+                        {loc.contact}
+                      </span>
+                    </li>
+                  )}
+
+                  <li className="flex flex-col gap-2">
+                    {loc.phone && (
+                      <span className="flex items-start gap-2.5">
+                        <Phone className="mt-0.5 h-4 w-4 shrink-0 text-pc-green transition-colors duration-500 group-hover:text-white" />
+                        <a
+                          href={`tel:${loc.phone.replace(/\s|-/g, '')}`}
+                          className="break-words leading-relaxed transition hover:underline"
+                        >
+                          {loc.phone}
+                        </a>
+                      </span>
+                    )}
+                    {loc.email && (
+                      <span className="flex items-start gap-2.5">
+                        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-pc-green transition-colors duration-500 group-hover:text-white" />
+                        <a
+                          href={`mailto:${loc.email}`}
+                          className="break-all leading-relaxed transition hover:underline"
+                        >
+                          {loc.email}
+                        </a>
+                      </span>
+                    )}
+                  </li>
+                </ul>
+              </article>
+            ))}
+
+            {/* Service Offices */}
+            <div className="mb-4">
+              <h3 className="text-lg font-extrabold uppercase tracking-wide text-[#06361D] sm:text-xl">
+                Service Office
+              </h3>
+              <div className="mt-2 h-0.5 w-12 rounded-full bg-pc-green" />
+            </div>
+
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {officeLocations.map((loc, index) => {
-                const isLastCard =
-                  index === officeLocations.length - 1 &&
-                  officeLocations.length % 3 === 1
+              {officeLocations.slice(1).map((loc) => (
+                <article
+                  key={loc.title}
+                  className="group flex min-w-0 flex-col rounded-2xl border border-gray-200 bg-white p-5 text-[#202820] shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-pc-green hover:bg-gradient-to-br hover:from-pc-green hover:to-[#06361D] hover:text-white hover:shadow-xl"
+                >
+                  <h4 className="text-sm font-extrabold uppercase tracking-wide text-[#06361D] transition-colors duration-500 group-hover:text-white">
+                    {loc.title}
+                  </h4>
 
-                return (
-                  <article
-                    key={loc.title}
-                    className={`group flex min-w-0 flex-col rounded-2xl border border-gray-200 bg-white p-5 text-[#202820] shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-pc-green hover:bg-gradient-to-br hover:from-pc-green hover:to-[#06361D] hover:text-white hover:shadow-xl ${
-                      isLastCard ? 'xl:col-span-3' : ''
-                    }`}
-                  >
-                    <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#06361D] transition-colors duration-500 group-hover:text-white">
-                      {loc.title}
-                    </h3>
+                  <div className="mt-2 h-0.5 w-9 rounded-full bg-pc-green transition-all duration-300 group-hover:w-14 group-hover:bg-white/80" />
 
-                    <div className="mt-2 h-0.5 w-9 rounded-full bg-pc-green transition-all duration-300 group-hover:w-14 group-hover:bg-white/80" />
+                  <ul className="mt-5 grid grid-cols-1 gap-3.5 text-[13px] text-gray-600 transition-colors duration-500 group-hover:text-white/90">
+                    <li className="flex items-start gap-2.5">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-pc-green transition-colors duration-500 group-hover:text-white" />
+                      <span className="break-words leading-relaxed">
+                        {loc.address}
+                      </span>
+                    </li>
 
-                    <ul
-                      className={`mt-5 grid gap-4 text-[13px] text-gray-600 transition-colors duration-500 group-hover:text-white/90 ${
-                        isLastCard ? 'xl:grid-cols-3' : 'grid-cols-1'
-                      }`}
-                    >
+                    {loc.contact && (
                       <li className="flex items-start gap-2.5">
-                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-pc-green transition-colors duration-500 group-hover:text-white" />
+                        <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-pc-green transition-colors duration-500 group-hover:text-white" />
                         <span className="break-words leading-relaxed">
-                          {loc.address}
+                          {loc.contact}
                         </span>
                       </li>
+                    )}
 
-                      {loc.contact && (
-                        <li className="flex items-start gap-2.5">
-                          <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-pc-green transition-colors duration-500 group-hover:text-white" />
-                          <span className="break-words leading-relaxed">
-                            {loc.contact}
-                          </span>
-                        </li>
-                      )}
+                    {loc.phone && (
+                      <li className="flex items-start gap-2.5">
+                        <Phone className="mt-0.5 h-4 w-4 shrink-0 text-pc-green transition-colors duration-500 group-hover:text-white" />
+                        <a
+                          href={`tel:${loc.phone.replace(/\s|-/g, '')}`}
+                          className="break-words leading-relaxed transition hover:underline"
+                        >
+                          {loc.phone}
+                        </a>
+                      </li>
+                    )}
 
-                      {loc.phone && (
-                        <li className="flex items-start gap-2.5">
-                          <Phone className="mt-0.5 h-4 w-4 shrink-0 text-pc-green transition-colors duration-500 group-hover:text-white" />
-                          <a
-                            href={`tel:${loc.phone.replace(/\s|-/g, '')}`}
-                            className="break-words leading-relaxed transition hover:underline"
-                          >
-                            {loc.phone}
-                          </a>
-                        </li>
-                      )}
-
-                      {loc.email && (
-                        <li className="flex items-start gap-2.5">
-                          <Mail className="mt-0.5 h-4 w-4 shrink-0 text-pc-green transition-colors duration-500 group-hover:text-white" />
-                          <a
-                            href={`mailto:${loc.email}`}
-                            className="break-all leading-relaxed transition hover:underline"
-                          >
-                            {loc.email}
-                          </a>
-                        </li>
-                      )}
-                    </ul>
-                  </article>
-                )
-              })}
+                    {loc.email && (
+                      <li className="flex items-start gap-2.5">
+                        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-pc-green transition-colors duration-500 group-hover:text-white" />
+                        <a
+                          href={`mailto:${loc.email}`}
+                          className="break-all leading-relaxed transition hover:underline"
+                        >
+                          {loc.email}
+                        </a>
+                      </li>
+                    )}
+                  </ul>
+                </article>
+              ))}
             </div>
           </div>
         </div>

@@ -60,7 +60,7 @@ export default function BlogPage() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-none whitespace-normal text-[15px] leading-relaxed text-white/85 lg:whitespace-nowrap">
-            Field Notes, Prevention Tips And Honest Answers From The Pestcure Team — So You Know What&apos;s Going On Before It Grows.
+            Field Notes, Prevention Tips And Honest Answers From The PestCure® Team — So You Know What&apos;s Going On Before It Grows.
           </p>
         </div>
       </section>

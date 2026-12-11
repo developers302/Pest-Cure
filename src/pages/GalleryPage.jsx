@@ -10,7 +10,7 @@ export default function GalleryPage() {
           <p className="pc-eyebrow-light">Our Gallery</p>
           <h1 className="pc-heading-light mt-2">All Images</h1>
           <p className="mx-auto mt-3 max-w-2xl text-white/85">
-            A closer look at Pestcure in action — field work, team moments and shared wins.
+            A closer look at PestCure® in action — field work, team moments and shared wins.
           </p>
         </div>
       </section>
@@ -39,7 +39,7 @@ export default function GalleryPage() {
               <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-pc-forest/10 bg-pc-mint shadow-sm">
                 <img
                   src={src}
-                  alt={`Pestcure gallery ${index + 1}`}
+                  alt={`PestCure® gallery ${index + 1}`}
                   className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                   loading="lazy"
                 />

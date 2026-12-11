@@ -110,7 +110,7 @@ export default function SignupPage() {
               </h1>
 
               <p className="mt-1.5 text-sm text-gray-500">
-                Join Pestcure and start shopping with ease.
+                Join PestCure® and start shopping with ease.
               </p>
             </div>
 
@@ -276,7 +276,7 @@ export default function SignupPage() {
               <h2 className="max-w-sm text-3xl font-extrabold leading-tight lg:text-4xl">
                 Shop smarter with
                 <span className="block text-[#b9edc7]">
-                  Pestcure
+                  PestCure®
                 </span>
               </h2>
 

@@ -15,21 +15,21 @@ const cards = [
   {
     to: '/home',
     icon: Shield,
-    title: 'Discover The World of Pest Cure',
+    title: 'Discover The World of PestCure®',
     desc: 'Our Vision, Values & Approach',
     accent: 'from-[#0B6B3A] to-pc-green',
   },
   {
     to: '/services',
     icon: Search,
-    title: 'PestCure Services',
+    title: 'Service @ PestCure®',
     desc: 'I am experiencing a pest infestation',
     accent: 'from-[#06361D] to-[#0B6B3A]',
   },
   {
     to: '/products',
     icon: LayoutGrid,
-    title: 'Products @ PestCure',
+    title: 'Products @ PestCure®',
     desc: 'Explore Our Solutions Portfolio',
     accent: 'from-[#0B6B3A] to-[#2B8F43]',
   },
@@ -136,11 +136,11 @@ export default function GatewayPage() {
           <Link
             to="/"
             className="pestcure-logo-intro rounded-2xl bg-white/95 p-3 shadow-[0_14px_36px_rgba(0,0,0,0.28)] ring-1 ring-white/40 sm:p-4"
-            aria-label="Pest Cure gateway"
+            aria-label="PestCure® gateway"
           >
             <img
               src="/home/Pestcure logo new.png"
-              alt="Pest Cure"
+              alt="PestCure®"
               className="h-20 w-auto object-contain sm:h-24 lg:h-28"
             />
           </Link>
@@ -155,7 +155,7 @@ export default function GatewayPage() {
           Choose a path — we&apos;ll take you exactly where you need to go.
         </p>
 
-        {/* Navigation Cards */}
+        {/* Navigation Cards — 3D flip on hover */}
         <div className="mt-6 grid w-full grid-cols-1 gap-3 sm:mt-7 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {cards.map((card, index) => {
             const Icon = card.icon
@@ -167,31 +167,46 @@ export default function GatewayPage() {
                 style={{
                   animationDelay: `${2.45 + index * 0.16}s`,
                 }}
-                className="pestcure-reveal group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-br from-[#FBF5DF]/95 via-[#E7F4EA]/95 to-[#CBE8D5]/95 p-4 text-left shadow-[0_14px_34px_rgba(0,0,0,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-[#0B6B3A] hover:from-[#0B6B3A] hover:via-[#08552E] hover:to-[#06361D] hover:shadow-[0_20px_42px_rgba(11,107,58,0.4)] sm:p-5"
+                className="pestcure-reveal group block [perspective:1000px]"
               >
-                {/* Top Accent */}
-                <div
-                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.accent} opacity-90 transition group-hover:opacity-0`}
-                />
+                <div className="relative h-[205px] w-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] sm:h-[215px]">
+                  {/* Front */}
+                  <div className="absolute inset-0 flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-br from-[#FBF5DF]/95 via-[#E7F4EA]/95 to-[#CBE8D5]/95 p-4 text-left shadow-[0_14px_34px_rgba(0,0,0,0.22)] backdrop-blur-md [backface-visibility:hidden] sm:p-5">
+                    <div
+                      className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.accent} opacity-90`}
+                    />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F1EC] text-[#1A1A1A] ring-1 ring-black/10">
+                      <Icon className="h-5 w-5" strokeWidth={1.75} />
+                    </div>
+                    <h2 className="mt-3 whitespace-nowrap text-[15px] font-extrabold leading-snug text-[#1A1A1A] lg:text-[14.5px] xl:text-[16px]">
+                      {card.title}
+                    </h2>
+                    <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#444444] sm:text-sm">
+                      {card.desc}
+                    </p>
+                    <span className="mt-3 inline-flex w-fit rounded-full bg-[#1A1A1A] px-4 py-1.5 text-xs font-bold text-white">
+                      Select
+                    </span>
+                  </div>
 
-                {/* Icon */}
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F1EC] text-[#1A1A1A] ring-1 ring-black/10 transition group-hover:scale-110 group-hover:bg-white/15 group-hover:text-white group-hover:ring-white/25">
-                  <Icon className="h-5 w-5" strokeWidth={1.75} />
+                  {/* Back — flipped green face */}
+                  <div className="absolute inset-0 flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#0B6B3A] bg-gradient-to-br from-[#0B6B3A] via-[#08552E] to-[#06361D] p-4 text-left text-white shadow-[0_20px_42px_rgba(11,107,58,0.4)] [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-5">
+                    <div>
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25">
+                        <Icon className="h-5 w-5" strokeWidth={1.75} />
+                      </div>
+                      <h2 className="mt-3 whitespace-nowrap text-[15px] font-extrabold leading-snug text-white lg:text-[14.5px] xl:text-[16px]">
+                        {card.title}
+                      </h2>
+                      <p className="mt-1.5 text-xs leading-relaxed text-white/90 sm:text-sm">
+                        {card.desc}
+                      </p>
+                    </div>
+                    <span className="mt-3 inline-flex w-fit rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#06361D]">
+                      Select →
+                    </span>
+                  </div>
                 </div>
-
-                {/* Card Title */}
-                <h2 className="mt-3 whitespace-nowrap text-[15px] font-extrabold leading-snug text-[#1A1A1A] transition group-hover:text-white lg:text-[14.5px] xl:text-[16px]">
-                  {card.title}
-                </h2>
-
-                {/* Description */}
-                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#444444] transition group-hover:text-white/90 sm:text-sm">
-                  {card.desc}
-                </p>
-
-                <span className="mt-4 inline-flex w-fit rounded-full bg-[#1A1A1A] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-white group-hover:text-[#06361D]">
-                  Select
-                </span>
               </Link>
             )
           })}

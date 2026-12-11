@@ -88,14 +88,16 @@ export default function Footer() {
 
           {/* Explore Section */}
           <div>
-            <p className="text-sm font-bold">Explore</p>
+            <p className="text-base font-extrabold tracking-wide text-white sm:text-lg">
+              Explore
+            </p>
 
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 space-y-2.5">
               {exploreLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.href}
-                    className="text-sm text-white/85 transition-colors duration-300 hover:text-white"
+                    className="text-base font-medium text-white/90 transition-colors duration-300 hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -104,11 +106,13 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Services & Help Section */}
+          {/* Services Section */}
           <div>
-            <p className="text-sm font-bold">Services</p>
+            <p className="text-base font-extrabold tracking-wide text-white sm:text-lg">
+              Services
+            </p>
 
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 space-y-2.5">
               {footerServices
                 .filter(
                   (link) =>
@@ -121,24 +125,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       to={link.href}
-                      className="text-sm text-white/85 transition-colors duration-300 hover:text-white"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-            </ul>
-
-            <p className="mt-6 text-sm font-bold">Important Links</p>
-
-            <ul className="mt-4 space-y-2">
-              {footerMoreLinks
-                .filter((link) => link.label !== 'FAQs')
-                .map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      to={link.href}
-                      className="text-sm text-white/85 transition-colors duration-300 hover:text-white"
+                      className="text-base font-medium text-white/90 transition-colors duration-300 hover:text-white"
                     >
                       {link.label}
                     </Link>
@@ -147,33 +134,26 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Quick Locations */}
+          {/* Quick Links (shifted from Quick Locations) */}
           <div>
-            <p className="text-sm font-bold">Quick Locations</p>
+            <p className="text-base font-extrabold tracking-wide text-white sm:text-lg">
+              Quick Links
+            </p>
 
-            <div className="mt-4 space-y-5">
-              {addresses.map((loc) => (
-                <div key={loc.title}>
-
-                  <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-white">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-pc-green" />
-                    {loc.title}
-                  </p>
-
-                  <ul className="mt-1.5 space-y-0.5 pl-5">
-                    {loc.lines.map((line) => (
-                      <li
-                        key={line}
-                        className="text-sm leading-relaxed text-white/80"
-                      >
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
-
-                </div>
-              ))}
-            </div>
+            <ul className="mt-4 space-y-2.5">
+              {footerMoreLinks
+                .filter((link) => link.label !== 'FAQs')
+                .map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.href}
+                      className="text-base font-medium text-white/90 transition-colors duration-300 hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
           </div>
 
         </div>

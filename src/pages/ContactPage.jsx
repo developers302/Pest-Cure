@@ -187,7 +187,7 @@ export default function ContactPage() {
             <div className="mt-8 overflow-hidden rounded-2xl">
               <img
                 src={dummy.aboutTeam}
-                alt="Pestcure Team"
+                alt="PestCure® Team"
                 className="aspect-[16/10] w-full object-cover"
               />
             </div>
@@ -415,7 +415,7 @@ export default function ContactPage() {
                   className="mt-1 h-4 w-4 shrink-0 rounded border-black/20 text-pc-green accent-pc-green"
                 />
                 <span>
-                  I Agree To Pestcure Using My Details To Contact Me About This
+                  I Agree To PestCure® Using My Details To Contact Me About This
                   Enquiry. Please Do Not Include Sensitive Personal Information.
                 </span>
               </label>

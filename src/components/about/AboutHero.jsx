@@ -73,19 +73,19 @@ export default function AboutHero() {
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 backdrop-blur-sm sm:mb-5 sm:px-4 sm:py-2">
               <span className="h-2 w-2 rounded-full bg-pc-green shadow-[0_0_10px_var(--color-pc-green)]" />
               <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:text-sm">
-                Trusted Pest Control Since 2001
+              Trusted Since 2001
               </span>
             </div>
 
             <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Protecting Your Spaces.
+              Protecting Your Spaces
               <span className="mt-1 block text-[#36D66C] sm:mt-2">
-                Preserving Your Peace.
+                Preserving Your Peace
               </span>
             </h1>
 
             <p className="mt-3 max-w-xl text-sm leading-6 text-white/90 sm:mt-5 sm:text-base sm:leading-8 lg:text-lg">
-              For over two decades, Pestcure has been delivering reliable,
+              For over two decades, PestCure® has been delivering reliable,
               professional, and eco-friendly pest management solutions, creating
               healthier and safer spaces for homes and businesses.
             </p>

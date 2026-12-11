@@ -243,7 +243,7 @@ export default function ReviewsPage() {
                   {r.rating <= 2 && r.reply ? (
                     <div className="mt-4 rounded-xl bg-[#F3F1EC] px-4 py-3">
                       <p className="text-xs font-bold uppercase tracking-wide text-pc-green">
-                        Pestcure Reply
+                        PestCure® Reply
                       </p>
                       <p className="mt-1 text-sm text-pc-body">{r.reply}</p>
                     </div>

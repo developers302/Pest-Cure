@@ -57,7 +57,7 @@ export default function PaymentPage() {
             {done ? 'Payment Successful' : 'Secure Payment'}
           </h1>
           <p className="mt-2 text-sm text-pc-muted">
-            Pestcure payment gateway — same brand experience for every order.
+            PestCure® payment gateway — same brand experience for every order.
           </p>
 
           {order ? (

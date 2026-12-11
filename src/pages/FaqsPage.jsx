@@ -46,7 +46,7 @@ export default function FaqsPage() {
           <p className="pc-eyebrow-light">Help</p>
           <h1 className="pc-heading-light mt-2">FAQs</h1>
           <p className="mx-auto mt-3 max-w-2xl text-white/85">
-            Answers about products, services and how Pestcure works.
+            Answers about products, services and how PestCure® works.
           </p>
         </div>
       </section>

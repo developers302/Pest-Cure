@@ -26,7 +26,7 @@ export default function WhatsAppFab() {
           {/* Call Button */}
           <a
             href={`tel:${phones[0].replace(/\s/g, '')}`}
-            aria-label="Call Pestcure"
+            aria-label="Call PestCure®"
             className="flex h-12 w-12 items-center justify-center rounded-full bg-pc-forest-deep text-white shadow-lg transition duration-200 hover:scale-110 hover:bg-pc-green-mid"
           >
             <Phone className="h-5 w-5" strokeWidth={2.25} />

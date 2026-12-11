@@ -481,11 +481,11 @@ export const serviceGroups = [
       item(
         'invisible-grill',
         SPECIALIST,
-        'Invisible Grill',
+        'Invisible Grills',
         'Near-invisible protective grills for windows and balconies.',
         ['Residential'],
         null,
-        asset('Other services', 'Invisible Grill.png'),
+        asset('Other services', 'Invisible Grills.png'),
       ),
     ],
   },

@@ -40,7 +40,7 @@ export default function WhyChoosePage() {
           </svg>
         </div>
         <div className="relative mx-auto max-w-4xl px-4 py-8 text-center sm:px-6 sm:py-9 lg:px-8">
-          <p className="pc-eyebrow">Why Choose Pestcure</p>
+          <p className="pc-eyebrow">Why Choose PestCure®</p>
           <div className="mx-auto mt-6 flex h-24 w-24 items-center justify-center rounded-2xl border border-white/20 bg-white p-3 shadow-lg sm:h-28 sm:w-28">
             {item.logo ? (
               <img

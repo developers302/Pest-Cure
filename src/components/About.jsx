@@ -24,7 +24,7 @@ export default function About() {
             </h2>
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-pc-body">
               <p>
-                Established in 2001, Pest Cure is a trusted name in professional
+                Established in 2001, PestCure® is a trusted name in professional
                 pest management, delivering safe, eco-friendly, and effective
                 solutions across Delhi NCR, with a pan-India presence.
               </p>
@@ -71,7 +71,7 @@ export default function About() {
             <div className="overflow-hidden rounded-[1.75rem]">
               <img
                 src={dummy.aboutTeam}
-                alt="Pest Cure team"
+                alt="PestCure® team"
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>

@@ -39,7 +39,7 @@ export default function BlogDetailPage() {
   useEffect(() => {
     if (!post) return
     const previous = document.title
-    document.title = post.metaTitle || `${post.title} | Pestcure`
+    document.title = post.metaTitle || `${post.title} | PestCure®`
     let tag = document.querySelector('meta[name="description"]')
     if (!tag) {
       tag = document.createElement('meta')

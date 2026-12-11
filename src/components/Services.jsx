@@ -10,8 +10,8 @@ export default function Services() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 flex-1">
             <p className="pc-eyebrow">Our Services</p>
-            <h2 className="mt-3 text-[22px] font-extrabold leading-[120%] tracking-[-0.03em] text-pc-forest-text sm:text-[28px] lg:whitespace-nowrap lg:text-[32px] xl:text-[36px]">
-              Protecting Your Space. <span className="text-pc-green">Preserving Your Peace.</span>
+            <h2 className="pc-heading lg:text-[32px] xl:text-[36px]">
+              Protecting Your Space. Preserving Your Peace.
             </h2>
             <p className="mt-3 max-w-xl text-pc-muted">
               From everyday prevention to a specific pest problem, find the
@@ -19,24 +19,40 @@ export default function Services() {
             </p>
           </div>
 
-          <div className="w-full max-w-md shrink-0 lg:max-w-[340px] lg:text-right">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-pc-forest-text">
-              Why Choose{' '}
-              <span className="font-bold text-pc-green">&quot;PESTCURE&quot;</span>
-            </p>
-            <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-3">
+          <div className="w-full max-w-lg shrink-0 lg:max-w-[440px] lg:text-right">
+            <div className="flex flex-wrap items-center justify-between gap-2 lg:justify-end">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-pc-forest-text">
+                Why Choose{' '}
+                <span className="font-bold text-pc-green">&quot;PestCure®&quot;</span>
+              </p>
+              <span className="rounded-full bg-pc-mint px-2.5 py-0.5 text-[11px] font-semibold text-pc-forest-text">
+                Click any badge to know more
+              </span>
+            </div>
+            <div className="mt-4 grid grid-cols-2 items-stretch gap-3 sm:grid-cols-4">
               {whyChoose.map((item, index) => (
-                <ScrollReveal key={item.slug} delay={index * 50} direction="scale">
+                <ScrollReveal
+                  key={item.slug}
+                  delay={index * 50}
+                  direction="scale"
+                  className="flex h-full"
+                >
                   <Link
                     to={`/why-choose/${item.slug}`}
-                    className="group flex aspect-square items-center justify-center rounded-xl border border-black/5 bg-white p-1.5 shadow-sm transition hover:-translate-y-0.5 hover:border-pc-green/40 hover:shadow-md sm:p-2"
+                    className="group flex h-full w-full flex-col items-center justify-between rounded-2xl border border-pc-green/25 bg-white p-2.5 shadow-sm transition hover:-translate-y-1 hover:border-pc-green hover:shadow-md"
                     aria-label={item.label}
                   >
-                    <img
-                      src={item.logo}
-                      alt={item.label}
-                      className="h-full w-full object-contain transition group-hover:scale-105"
-                    />
+                    <div className="flex h-16 w-16 items-center justify-center p-1">
+                      <img
+                        src={item.logo}
+                        alt={item.label}
+                        className="max-h-full max-w-full object-contain transition group-hover:scale-105"
+                      />
+                    </div>
+                    <span className="mt-2 inline-flex items-center gap-0.5 rounded-full bg-pc-mint px-2.5 py-0.5 text-[10px] font-bold text-pc-forest-text transition group-hover:bg-pc-green group-hover:text-white">
+                      View
+                      <ArrowUpRight className="h-3 w-3" />
+                    </span>
                   </Link>
                 </ScrollReveal>
               ))}

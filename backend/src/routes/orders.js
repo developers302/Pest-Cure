@@ -137,7 +137,7 @@ router.post('/', optionalAuth, async (req, res) => {
     })
 
     sendNotification({
-      subject: `New Pestcure order ₹${total}`,
+      subject: `New PestCure® order ₹${total}`,
       text: [
         `Order ${order._id}`,
         `Customer: ${user.name} · ${user.email} · ${user.phone || ''}`,

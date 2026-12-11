@@ -12,7 +12,7 @@ export default function AllServicesPage() {
             All Services
           </p>
           <h1 className="mt-3 text-[32px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[44px] lg:text-[52px]">
-            Every Pestcure Service In One Place
+            Every PestCure® Service In One Place
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-white/85">
             Browse the full catalogue — tap any service for details and enquiry.

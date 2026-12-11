@@ -115,7 +115,7 @@ export default function Header() {
               to="/"
               onClick={closeSidebar}
               className="flex shrink-0 items-center"
-              aria-label="Pest Cure gateway"
+              aria-label="PestCure® gateway"
             >
               <Logo />
             </Link>
@@ -217,7 +217,7 @@ export default function Header() {
         {/* SIDEBAR HEADER */}
         <div className="flex items-center justify-between border-b border-[#E9F0EA] px-5 py-5 sm:px-7">
 
-          <Link to="/" onClick={closeSidebar} aria-label="Pest Cure gateway">
+          <Link to="/" onClick={closeSidebar} aria-label="PestCure® gateway">
             <Logo />
           </Link>
 
@@ -238,7 +238,7 @@ export default function Header() {
           {/* INTRO */}
           <div className="mb-6">
             <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0B9B4A]">
-              Explore Pestcure
+              Explore PestCure®
             </span>
 
             <h2 className="mt-2 text-3xl font-black tracking-tight text-[#123B25]">
@@ -417,7 +417,7 @@ export default function Header() {
 
           <div className="mt-2 flex items-center justify-between">
             <span className="text-[10px] font-semibold tracking-wide text-gray-400">
-              PESTCURE · SINCE 2001
+              PestCure® · SINCE 2001
             </span>
 
             <span className="text-[10px] font-bold text-[#0B6B3A]">

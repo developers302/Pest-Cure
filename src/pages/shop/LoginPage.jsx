@@ -76,7 +76,7 @@ export default function LoginPage() {
               <h2 className="max-w-sm text-4xl font-extrabold leading-tight">
                 Welcome back to
                 <span className="block text-[#b9edc7]">
-                  Pestcure Shop
+                  PestCure® Shop
                 </span>
               </h2>
 

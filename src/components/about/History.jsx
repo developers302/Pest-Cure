@@ -31,7 +31,7 @@ const milestones = [
   {
     year: '2016',
     title: 'North India Expansion',
-    text: 'From Delhi NCR, Pestcure is now available in 5 more states in North India.',
+    text: 'From Delhi NCR, PestCure® is now available in 5 more states in North India.',
   },
   {
     year: '2019–21',
@@ -274,7 +274,7 @@ export default function History() {
               </h2>
 
               <p className="mt-2 text-base text-white/65">
-                Every milestone has shaped the Pestcure we are today.
+                Every milestone has shaped the PestCure® we are today.
               </p>
             </div>
 
@@ -335,7 +335,7 @@ export default function History() {
               >
                 <img
   src="/home/Pestcure-white-logo.png"
-  alt="Pestcure"
+  alt="PestCure®"
   className="h-[54px] w-full object-contain drop-shadow-[0_0_16px_rgba(0,173,58,0.85)]"
 />
               </div>
@@ -510,7 +510,7 @@ export default function History() {
             </h2>
 
             <p className="mt-3 text-base leading-relaxed text-white/75">
-              Every milestone has shaped the Pestcure we are today.
+              Every milestone has shaped the PestCure® we are today.
             </p>
           </div>
 
