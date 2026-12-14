@@ -43,6 +43,9 @@ const orderSchema = new mongoose.Schema(
       default: 'placed',
     },
     paymentRef: { type: String, default: '' },
+    razorpayOrderId: { type: String, default: '' },
+    razorpayPaymentId: { type: String, default: '' },
+    razorpaySignature: { type: String, default: '' },
   },
   { timestamps: true },
 )

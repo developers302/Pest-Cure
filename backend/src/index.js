@@ -19,19 +19,26 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
 const PORT = process.env.PORT || 5000
 
-// Allowed frontend origins
+// Allowed frontend origins (no trailing slash)
 const allowedOrigins = [
+  'https://pestcure.in',
+  'https://www.pestcure.in',
+  'https://amiable-orchid-pelican-69.hostingersite.com',
   'https://pest-cure.onrender.com',
   'http://localhost:5173',
 ]
 
-// Normalize CLIENT_URL and add it to allowed origins
-if (process.env.CLIENT_URL) {
-  const clientUrl = process.env.CLIENT_URL.trim().replace(/\/+$/, '')
+// CLIENT_URL and optional CLIENT_URLS (comma-separated) for extra frontends
+function pushOrigin(raw) {
+  const url = String(raw || '').trim().replace(/\/+$/, '')
+  if (url && !allowedOrigins.includes(url)) allowedOrigins.push(url)
+}
 
-  if (!allowedOrigins.includes(clientUrl)) {
-    allowedOrigins.push(clientUrl)
-  }
+pushOrigin(process.env.CLIENT_URL)
+if (process.env.CLIENT_URLS) {
+  String(process.env.CLIENT_URLS)
+    .split(',')
+    .forEach(pushOrigin)
 }
 
 function isAllowedOrigin(origin) {
