@@ -167,3 +167,23 @@ img {
     transition: none;
   }
 }
+
+/* India map soft blink on globe */
+@keyframes pc-map-blink {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1) drop-shadow(0 0 6px rgba(255, 224, 130, 0.35));
+  }
+  50% {
+    opacity: 0.45;
+    filter: brightness(1.25) drop-shadow(0 0 14px rgba(255, 224, 130, 0.7));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[pc-map-blink_2\.2s_ease-in-out_infinite\] {
+    animation: none !important;
+    opacity: 1;
+  }
+}

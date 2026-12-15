@@ -344,9 +344,11 @@ export default function Hero() {
             className="
               mt-3
               text-center
-              text-xs
+              text-sm
+              font-medium
               leading-relaxed
-              text-white/90
+              text-white
+              drop-shadow
             "
           >
             Tell us what you need. Our team will help you
@@ -406,8 +408,10 @@ export default function Hero() {
             className="
               mt-3
               text-center
-              text-sm
-              text-white/85
+              text-base
+              font-medium
+              text-white
+              drop-shadow
             "
           >
             Tell us what you need. Our team will help you

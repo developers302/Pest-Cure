@@ -112,10 +112,7 @@ export const serviceGroups = [
         'An integrated termite protection system featuring underground piping that allows termiticide to be distributed around the building foundation for ongoing preventive protection.',
         null,
         null,
-        asset(
-          'Termite Control/Reticulation Termite Treatment',
-          'System.png',
-        ),
+        asset('termite-control', 'reticulation-termite-system.png'),
       ),
     ],
   },
@@ -192,8 +189,8 @@ export const serviceGroups = [
         null,
         null,
         asset(
-          'Crawling pests',
-          'EFPC Crawling Pests + Rat + Lizard Control.png',
+          'crawling-pests',
+          'efpc-crawling-pests-rat-lizard-control.png',
         ),
       ),
       item(
@@ -204,8 +201,8 @@ export const serviceGroups = [
         null,
         null,
         asset(
-          'Crawling pests',
-          'EFPC Crawling Pests + Rat + Lizard + Mosquito Control.png',
+          'crawling-pests',
+          'efpc-crawling-pests-rat-lizard-mosquito-control.png',
         ),
       ),
       item(
@@ -216,8 +213,8 @@ export const serviceGroups = [
         null,
         null,
         asset(
-          'Crawling pests',
-          'GPC Crawling Pests + Rat + Lizards + Centipedes + Earthworms.png',
+          'crawling-pests',
+          'gpc-crawling-pests-rat-lizards-centipedes-earthworms.png',
         ),
       ),
       item(
@@ -407,8 +404,8 @@ export const serviceGroups = [
         null,
         null,
         asset(
-          'Bird control',
-          'Bird-Away Framework System — New Installation.png',
+          'bird-control',
+          'bird-away-framework-system-new-installation.png',
         ),
       ),
       item(
@@ -419,8 +416,8 @@ export const serviceGroups = [
         null,
         null,
         asset(
-          'Bird control',
-          'Bird-Away System Without Framework — New Installation.png',
+          'bird-control',
+          'bird-away-system-without-framework-new-installation.png',
         ),
       ),
       item(
@@ -431,8 +428,8 @@ export const serviceGroups = [
         null,
         null,
         asset(
-          'Bird control',
-          'Bird-Away System Without Framework — Repair.png',
+          'bird-control',
+          'bird-away-system-without-framework-repair.png',
         ),
       ),
     ],
@@ -449,10 +446,7 @@ export const serviceGroups = [
         'Treatment for fungal growth.',
         ['Residential'],
         null,
-        asset(
-          'Other services',
-          'Treat fungal growth on walls, ceilings and wood..png',
-        ),
+        asset('other-services', 'treat-fungal-growth.png'),
       ),
       item(
         'gpc-weed',

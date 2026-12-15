@@ -96,7 +96,7 @@ export const officeLocations = [
 /** Google Play app listing — update when the live store URL is ready */
 export const playStoreUrl =
   'https://play.google.com/store/apps/details?id=com.pestcure.app'
-export const playStoreQr = '/play-store-img.jpeg'
+export const playStoreQr = '/googleplaystoreimage.png'
 
 export const reviewPlatforms = [
   {

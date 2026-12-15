@@ -134,7 +134,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Quick Links (shifted from Quick Locations) */}
+          {/* Quick Links + App download */}
           <div>
             <p className="text-base font-extrabold tracking-wide text-white sm:text-lg">
               Quick Links
@@ -154,15 +154,35 @@ export default function Footer() {
                   </li>
                 ))}
             </ul>
+
+            <div className="mt-8">
+              <p className="text-base font-extrabold tracking-wide text-white sm:text-lg">
+                Download Our App
+              </p>
+              <p className="mt-2 text-sm text-white/75">
+                Book services and shop products on the go.
+              </p>
+              <div className="mt-4">
+                <PlayStoreBadge light large showCopy={false} />
+              </div>
+            </div>
           </div>
 
         </div>
 
-        <div className="mt-8 flex flex-col gap-5 border-t border-white/25 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-white/80">
-            © Pestcure. All rights reserved.
+        <div className="mt-8 border-t border-white/25 pt-6">
+          <p className="text-sm text-white/80 sm:text-[15px]">
+            © Pestcure. All rights reserved.{' '}
+            <span className="text-white/50">·</span> Design and developed by{' '}
+            <a
+              href="https://theinsynccircle.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white underline decoration-white/40 underline-offset-2 transition hover:decoration-white"
+            >
+              TIC
+            </a>
           </p>
-          <PlayStoreBadge light compact />
         </div>
 
       </div>

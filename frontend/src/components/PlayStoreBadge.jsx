@@ -4,48 +4,52 @@ export default function PlayStoreBadge({
   className = '',
   compact = false,
   light = false,
+  large = false,
+  showCopy = true,
+  stacked = false,
 }) {
+  const imgH = large
+    ? 'h-14 sm:h-16'
+    : compact
+      ? 'h-10 sm:h-11'
+      : 'h-12 sm:h-14'
+
   return (
     <a
       href={playStoreUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-3 rounded-2xl border p-3 transition ${
-        light
-          ? 'border-white/25 bg-white/10 hover:bg-white/15'
-          : 'border-black/10 bg-white hover:border-pc-green/40 hover:shadow-md'
-      } ${className}`}
+      className={`group inline-flex ${
+        stacked ? 'flex-col items-start gap-2' : 'items-center gap-3'
+      } transition hover:opacity-95 ${className}`}
       aria-label="Download PestCure® app on Google Play"
     >
+      {showCopy ? (
+        <div className={`min-w-0 ${stacked ? 'text-left' : ''}`}>
+          <p
+            className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${
+              light ? 'text-white/70' : 'text-pc-muted'
+            }`}
+          >
+            Get the app
+          </p>
+          <p
+            className={`text-sm font-extrabold sm:text-base ${
+              light ? 'text-white' : 'text-pc-forest-text'
+            }`}
+          >
+            Download our app
+          </p>
+        </div>
+      ) : null}
       <img
         src={playStoreQr}
-        alt="Play Store QR code"
-        className={`rounded-lg bg-white object-contain ${compact ? 'h-14 w-14' : 'h-16 w-16'}`}
+        alt="Get it on Google Play"
+        className={`w-auto object-contain drop-shadow-sm transition group-hover:scale-[1.02] ${imgH} ${
+          light ? 'brightness-110' : ''
+        }`}
         loading="lazy"
       />
-      <div className="min-w-0 text-left">
-        <p
-          className={`text-[11px] font-semibold uppercase tracking-wide ${
-            light ? 'text-white/70' : 'text-pc-muted'
-          }`}
-        >
-          Get The App
-        </p>
-        <p
-          className={`text-sm font-extrabold ${
-            light ? 'text-white' : 'text-pc-forest-text'
-          }`}
-        >
-          Google Play Store
-        </p>
-        <p
-          className={`mt-0.5 text-xs ${
-            light ? 'text-white/75' : 'text-pc-muted'
-          }`}
-        >
-          Scan Or Tap To Download
-        </p>
-      </div>
     </a>
   )
 }

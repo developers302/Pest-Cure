@@ -81,9 +81,6 @@ export default function CartPage() {
               <p className="mt-1 text-3xl font-extrabold text-pc-green">
                 ₹{subtotal}
               </p>
-              <p className="mt-3 text-xs text-pc-muted">
-                Delhi NCR only, within 70 km. Up to ₹2000 the delivery is ₹200, above that it is ₹100.
-              </p>
               <Link
                 to="/checkout"
                 className="mt-6 flex justify-center rounded-full bg-pc-green px-5 py-3 text-sm font-semibold text-white hover:bg-pc-green-dark"

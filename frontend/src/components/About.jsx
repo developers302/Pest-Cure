@@ -15,14 +15,14 @@ export default function About() {
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
           <div>
-            <p className="pc-eyebrow inline-block">
+            <p className="pc-eyebrow inline-block text-base sm:text-lg">
               About Us
               <span className="mt-1 block h-0.5 w-full bg-pc-green" />
             </p>
-            <h2 className="mt-4 max-w-[732px] text-[40px] font-extrabold leading-[120%] tracking-[-0.03em] text-pc-forest-text">
+            <h2 className="mt-4 max-w-[732px] text-[42px] font-extrabold leading-[120%] tracking-[-0.03em] text-pc-forest-text sm:text-[46px]">
               Protecting Homes &amp; Businesses Since 2001
             </h2>
-            <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-pc-body">
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-pc-body sm:text-[17px]">
               <p>
                 Established in 2001, PestCure® is a trusted name in professional
                 pest management, delivering safe, eco-friendly, and effective

@@ -373,7 +373,7 @@ export default function Header() {
           </div>
 
           <div className="mt-7">
-            <PlayStoreBadge compact />
+            <PlayStoreBadge compact stacked />
           </div>
 
           {/* CONTACT CARD */}

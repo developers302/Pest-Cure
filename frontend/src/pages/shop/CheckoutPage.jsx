@@ -312,19 +312,19 @@ export default function CheckoutPage() {
               Order placed
             </p>
             <h2 className="mt-2 text-2xl font-extrabold text-pc-forest-text">
-              Your order is confirmed
+              Complete your payment
             </h2>
             <p className="mt-3 text-sm text-pc-muted">
               {placed.email
-                ? `Sign in later with ${placed.email} and the password you just entered to see this order in My Account.`
-                : 'You can see this order in My Account.'}
+                ? `Pay securely with Razorpay. You can sign in later with ${placed.email} to track this order.`
+                : 'Pay securely with Razorpay (UPI, cards, netbanking).'}
             </p>
             <button
               type="button"
               onClick={() => navigate(`/pay/${placed.id}`)}
               className="mt-6 w-full rounded-full bg-pc-green py-3 text-sm font-semibold text-white hover:bg-pc-green-dark"
             >
-              Continue to payment
+              Pay now
             </button>
           </div>
         </div>

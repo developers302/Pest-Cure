@@ -43,20 +43,14 @@ function AnimatedGlobe() {
           </svg>
         </div>
 
-        {/* India Map centered inside the globe */}
-        <svg
-          viewBox="0 0 400 400"
-          className="relative z-[2] h-full w-full drop-shadow-[0_4px_14px_rgba(0,0,0,0.35)]"
-          fill="none"
-        >
-          <path
-            d="M174 58 L194 56 L212 72 L222 86 L214 102 L228 118 L244 128 L266 138 L286 134 L302 146 L296 164 L276 172 L262 164 L250 182 L248 206 L228 228 L208 260 L196 296 L184 328 L172 344 L160 326 L150 292 L138 258 L128 226 L112 210 L102 194 L118 184 L110 166 L124 148 L144 134 L152 114 L162 96 L158 76 Z"
-            fill="rgba(220,255,228,0.28)"
-            stroke="rgba(255,255,255,0.75)"
-            strokeWidth="2.2"
-            strokeLinejoin="round"
+        {/* India map photo on globe — soft blink */}
+        <div className="absolute inset-[12%] z-[2] flex items-center justify-center">
+          <img
+            src="/greenindiamap.png"
+            alt="India map — PestCure® pan India presence"
+            className="h-full w-full object-contain drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] animate-[pc-map-blink_2.2s_ease-in-out_infinite]"
           />
-        </svg>
+        </div>
 
         {/* Office location dots on India map */}
         {markers.map((marker, index) => (
@@ -121,13 +115,8 @@ export default function OurLocations() {
               <AnimatedGlobe />
             </div>
 
-            <div className="mt-2 flex items-center gap-2 text-xs font-semibold text-[#087D3C]">
-              <MapPin className="h-4 w-4" />
-              Connecting Our Locations
-            </div>
-
             <div className="mt-5 w-full max-w-sm">
-              <PlayStoreBadge />
+              <PlayStoreBadge large stacked />
             </div>
           </div>
 

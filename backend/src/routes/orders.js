@@ -178,6 +178,22 @@ router.post('/', optionalAuth, async (req, res) => {
         `Subtotal ₹${subtotal} · Delivery ₹${delivery.charge} · Total ₹${total}`,
       ].join('\n'),
     })
+    if (user.email) {
+      sendNotification({
+        to: user.email,
+        subject: `Order placed — PestCure® #${String(order._id).slice(-8)}`,
+        text: [
+          `Hi ${user.name || 'Customer'},`,
+          '',
+          `Your order has been placed. Complete payment to confirm.`,
+          `Order ID: ${order._id}`,
+          `Total: ₹${total}`,
+          `Items: ${orderItems.map((i) => `${i.name} x ${i.quantity}`).join(', ')}`,
+          '',
+          '— PestCure®',
+        ].join('\n'),
+      })
+    }
 
     res.status(201).json({
       order,
@@ -262,7 +278,10 @@ router.post('/:id/verify-payment', protect, async (req, res) => {
       return res.status(400).json({ message: 'Missing Razorpay payment fields' })
     }
 
-    const order = await Order.findById(req.params.id)
+    const order = await Order.findById(req.params.id).populate(
+      'user',
+      'name email phone',
+    )
     const denied = await assertOrderOwner(req, order)
     if (denied) return res.status(denied.status).json({ message: denied.message })
 
@@ -295,14 +314,31 @@ router.post('/:id/verify-payment', protect, async (req, res) => {
       razorpaySignature: razorpay_signature,
     })
 
+    const paidUser = order.user
     sendNotification({
       subject: `PestCure® payment received ₹${order.total}`,
       text: [
         `Order ${order._id} paid via Razorpay`,
         `Payment ID: ${razorpay_payment_id}`,
+        `Customer: ${paidUser?.name || ''} · ${paidUser?.email || ''} · ${paidUser?.phone || ''}`,
         `Amount: ₹${order.total}`,
       ].join('\n'),
     })
+    if (paidUser?.email) {
+      sendNotification({
+        to: paidUser.email,
+        subject: `Payment received — PestCure® order ${String(order._id).slice(-8)}`,
+        text: [
+          `Hi ${paidUser.name || 'Customer'},`,
+          '',
+          `We received your payment of ₹${order.total}.`,
+          `Order ID: ${order._id}`,
+          `Payment ID: ${razorpay_payment_id}`,
+          '',
+          'Thank you for shopping with PestCure®.',
+        ].join('\n'),
+      })
+    }
 
     res.json({ order, message: 'Payment successful' })
   } catch (err) {
@@ -374,8 +410,53 @@ router.patch('/:id/status', protect, adminOnly, async (req, res) => {
       paymentStatus: req.body.paymentStatus,
     },
     { new: true },
-  )
+  ).populate('user', 'name email phone')
   if (!order) return res.status(404).json({ message: 'Order not found' })
+
+  const status = String(req.body.orderStatus || '').toLowerCase()
+  const customerEmail = order.user?.email
+  const customerName = order.user?.name || 'Customer'
+  const notifyAdmin = ['cancelled', 'rejected', 'confirmed', 'shipped', 'delivered'].includes(
+    status,
+  )
+
+  if (notifyAdmin) {
+    sendNotification({
+      subject: `PestCure® order ${status}: ${order._id}`,
+      text: [
+        `Order ${order._id} is now "${status}".`,
+        `Customer: ${customerName} · ${customerEmail || ''} · ${order.user?.phone || ''}`,
+        `Payment: ${order.paymentStatus} · Total ₹${order.total}`,
+        `Items: ${(order.items || []).map((i) => `${i.name} x ${i.quantity}`).join(', ')}`,
+      ].join('\n'),
+    })
+  }
+
+  // Customer mail on reject/cancel or confirmation
+  if (customerEmail && ['cancelled', 'rejected', 'confirmed', 'delivered'].includes(status)) {
+    const subjectMap = {
+      cancelled: 'Your PestCure® order was cancelled',
+      rejected: 'Your PestCure® order was rejected',
+      confirmed: 'Your PestCure® order is confirmed',
+      delivered: 'Your PestCure® order was delivered',
+    }
+    sendNotification({
+      to: customerEmail,
+      subject: subjectMap[status] || `PestCure® order update: ${status}`,
+      text: [
+        `Hi ${customerName},`,
+        '',
+        `Your order ${order._id} status is now: ${status}.`,
+        `Payment status: ${order.paymentStatus}`,
+        `Total: ₹${order.total}`,
+        '',
+        'If you have questions, reply to this email or call +91 85100-95200.',
+        '',
+        '— PestCure®',
+      ].join('\n'),
+    })
+  }
+
   res.json({ order })
 })
 
