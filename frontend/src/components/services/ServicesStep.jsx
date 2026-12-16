@@ -60,14 +60,14 @@ export default function ServicesStep({ space, spaceType, onBack }) {
         routine follow-up.
       </p>
 
-      <div className="relative mt-4 sm:mt-6">
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-pc-muted" />
+      <div className="pc-search-shell relative mt-4 flex items-center gap-2 rounded-full border-[1.5px] border-pc-green-mid bg-white px-4 py-3 transition focus-within:border-pc-green focus-within:shadow-[0_0_0_2px_rgba(201,168,75,0.28)] sm:mt-6">
+        <Search className="h-5 w-5 shrink-0 text-pc-muted" />
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search services..."
-          className="w-full rounded-2xl border border-black/10 bg-white py-3.5 pl-12 pr-4 text-sm text-pc-forest-text outline-none transition placeholder:text-pc-muted focus:border-pc-green"
+          className="min-w-0 flex-1 border-0 bg-transparent text-sm text-pc-forest-text outline-none shadow-none placeholder:text-pc-muted focus:border-0 focus:shadow-none"
         />
       </div>
 

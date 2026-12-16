@@ -14,18 +14,22 @@ export default function PlayStoreBadge({
       ? 'h-10 sm:h-11'
       : 'h-12 sm:h-14'
 
+  const centered = className.includes('items-center')
+
   return (
     <a
       href={playStoreUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex ${
-        stacked ? 'flex-col items-start gap-2' : 'items-center gap-3'
-      } transition hover:opacity-95 ${className}`}
+      className={`group inline-flex transition hover:opacity-95 ${
+        stacked
+          ? `flex-col gap-2 ${centered ? 'items-center' : 'items-start'}`
+          : 'items-center gap-3'
+      } ${className}`}
       aria-label="Download PestCure® app on Google Play"
     >
       {showCopy ? (
-        <div className={`min-w-0 ${stacked ? 'text-left' : ''}`}>
+        <div className={`min-w-0 ${centered || !stacked ? 'text-center' : 'text-left'}`}>
           <p
             className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${
               light ? 'text-white/70' : 'text-pc-muted'
@@ -45,7 +49,7 @@ export default function PlayStoreBadge({
       <img
         src={playStoreQr}
         alt="Get it on Google Play"
-        className={`w-auto object-contain drop-shadow-sm transition group-hover:scale-[1.02] ${imgH} ${
+        className={`mx-auto w-auto object-contain drop-shadow-sm transition group-hover:scale-[1.02] ${imgH} ${
           light ? 'brightness-110' : ''
         }`}
         loading="lazy"

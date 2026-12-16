@@ -115,8 +115,8 @@ export default function OurLocations() {
               <AnimatedGlobe />
             </div>
 
-            <div className="mt-5 w-full max-w-sm">
-              <PlayStoreBadge large stacked />
+            <div className="mt-5 flex w-full max-w-sm flex-col items-center justify-center self-center">
+              <PlayStoreBadge large stacked className="items-center text-center" />
             </div>
           </div>
 

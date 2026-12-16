@@ -39,10 +39,10 @@ export default function Footer() {
         <div className="absolute inset-0 bg-pc-forest/80" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+      <div className="relative mx-auto max-w-7xl px-3 py-10 sm:px-4 lg:px-6 lg:py-8">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6 xl:gap-8">
           {/* Brand */}
-          <div>
+          <div className="min-w-0">
             <Link to="/" className="inline-flex rounded-xl bg-white/95 px-3 py-2">
               <Logo className="[&_img]:h-14 [&_img]:sm:h-16 [&_img]:lg:h-16" />
             </Link>
@@ -52,7 +52,7 @@ export default function Footer() {
               Since 2001
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-nowrap items-center gap-2 sm:gap-2.5">
               {socialLinks.map((item) => {
                 const Icon = iconMap[item.label]
                 return (
@@ -63,10 +63,10 @@ export default function Footer() {
                     title={item.label}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-pc-forest"
+                    className="group flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-pc-forest sm:h-10 sm:w-10"
                   >
                     {Icon ? (
-                      <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                      <Icon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110 sm:h-5 sm:w-5" />
                     ) : (
                       '↗'
                     )}
@@ -102,12 +102,7 @@ export default function Footer() {
             </p>
             <ul className="mt-4 space-y-2.5">
               {footerServices
-                .filter(
-                  (link) =>
-                    !['Anti-Termite Treatment', 'Rat Management'].includes(
-                      link.label,
-                    ),
-                )
+                .filter((link) => link.label !== 'Rat Management')
                 .map((link) => (
                   <li key={link.label}>
                     <Link
@@ -143,14 +138,14 @@ export default function Footer() {
           </div>
 
           {/* Download App — same row, beside Quick Links */}
-          <div>
+          <div className="min-w-0 text-center lg:text-left">
             <p className="text-base font-extrabold tracking-wide text-white sm:text-lg">
               Download Our App
             </p>
             <p className="mt-2 text-sm text-white/75">
               Book services and shop products on the go.
             </p>
-            <div className="mt-4">
+            <div className="mt-4 flex justify-center lg:justify-start">
               <PlayStoreBadge light large showCopy={false} />
             </div>
           </div>
