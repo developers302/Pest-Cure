@@ -1,5 +1,5 @@
 
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Check } from 'lucide-react'
 import StepIndicator from './StepIndicator'
 import ServiceEnquiryForm from './ServiceEnquiryForm'
@@ -14,11 +14,36 @@ export default function ServiceDetailLayout({
   backLabel = 'Back',
   highlightTags = [],
   notes,
+  wizard = null,
   children,
 }) {
+  const navigate = useNavigate()
   const tags = highlightTags.length
     ? highlightTags
     : sectors.slice(0, 4)
+
+  const onStepClick = (id) => {
+    if (id === 3) return // already on a service detail
+    if (id === 1) {
+      navigate('/services', {
+        state: { restore: true, step: 1, space: null, spaceType: null },
+      })
+      return
+    }
+    // Type — return to the same space's property types (Flat / Villa / …)
+    if (wizard?.space) {
+      navigate('/services', {
+        state: {
+          restore: true,
+          step: 2,
+          space: wizard.space,
+          spaceType: null,
+        },
+      })
+      return
+    }
+    navigate('/services', { state: { restore: true, step: 1 } })
+  }
 
   return (
     <>
@@ -61,7 +86,7 @@ export default function ServiceDetailLayout({
       {/* Sits on the green / light section line — never clipped */}
       <div className="relative z-30 -mt-6 flex justify-center px-4 sm:-mt-7 sm:px-6 lg:px-8">
         <div className="w-full max-w-xl">
-          <StepIndicator current={3} />
+          <StepIndicator current={3} onStepClick={onStepClick} />
         </div>
       </div>
 

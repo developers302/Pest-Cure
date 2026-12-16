@@ -71,7 +71,7 @@ export default function ReviewsPage() {
             Find Us On Trusted Platforms
           </h2>
           <p className="mt-2 max-w-2xl text-pc-muted">
-            Visit Google My Business, Justdial and more before exploring on-site
+            Visit Google My Business, Justdial and BNI before exploring on-site
             reviews.
           </p>
         </ScrollReveal>

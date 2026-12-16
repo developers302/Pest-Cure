@@ -421,7 +421,7 @@ export default function Header() {
             </span>
 
             <span className="text-[10px] font-bold text-[#0B6B3A]">
-              DELHI NCR · PAN INDIA
+              PAN INDIA
             </span>
           </div>
 

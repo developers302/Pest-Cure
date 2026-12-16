@@ -96,7 +96,7 @@ export const officeLocations = [
 /** Google Play app listing — update when the live store URL is ready */
 export const playStoreUrl =
   'https://play.google.com/store/apps/details?id=com.pestcure.app'
-export const playStoreQr = '/googleplaystoreimage.png'
+export const playStoreQr = '/playstore.webp'
 
 export const reviewPlatforms = [
   {
@@ -108,14 +108,14 @@ export const reviewPlatforms = [
   {
     id: 'justdial',
     label: 'Justdial',
-    href: 'https://www.justdial.com',
+    href: 'https://www.justdial.com/Delhi/Pest-Cure-Incorporation-Near-Miraj-Cinema-Ajay-Enclave-Subhash-Nagar/011PJDYPDL44765_BZDET',
     desc: 'Find PestCure® ratings on Justdial',
   },
   {
-    id: 'facebook',
-    label: 'Facebook',
-    href: 'https://www.facebook.com/pestcureinc',
-    desc: 'Customer feedback on Facebook',
+    id: 'bni',
+    label: 'BNI',
+    href: 'https://bni-gurgaon.in/en-IN/memberdetails?encryptedMemberId=ch2%2FBA8r%2B5BReZdnps8W4g%3D%3D&name=Ranjan++Sapra',
+    desc: 'Connect with Ranjan Sapra on BNI Gurgaon',
   },
 ]
 
@@ -563,11 +563,11 @@ export const whyChoose = [
     logo: '/why-choose-logo/group-1000001772.jpeg',
     title: '26 Years Of Trusted Pest Care',
     intro:
-      'Since 2001, PestCure® has protected homes and businesses across Delhi NCR and Pan India — with care that puts people and spaces\u00A0first.',
+      'Since 2001, PestCure® has protected homes and businesses across Pan India — with care that puts people and spaces\u00A0first.',
     points: [
       'Two decades of hands-on field experience',
       'Solutions shaped by real customer needs',
-      'Delhi NCR roots with Pan India presence',
+      'Pan India presence',
       'A team trained for homes and commercial sites',
     ],
   },

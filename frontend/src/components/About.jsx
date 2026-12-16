@@ -26,7 +26,7 @@ export default function About() {
               <p>
                 Established in 2001, PestCure® is a trusted name in professional
                 pest management, delivering safe, eco-friendly, and effective
-                solutions across Delhi NCR, with a pan-India presence.
+                solutions with a pan-India presence.
               </p>
               <p>
                 We understand that every space has unique pest management
@@ -83,7 +83,7 @@ export default function About() {
                 <div>
                   <p className="font-bold text-pc-green">Trusted since 2001</p>
                   <p className="mt-0.5 text-sm text-pc-muted">
-                    Delhi NCR roots. PAN INDIA Care.
+                    PAN INDIA Care.
                   </p>
                 </div>
               </div>

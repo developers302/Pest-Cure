@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { X } from 'lucide-react'
 import StepIndicator from '../components/services/StepIndicator'
 import SpaceStep from '../components/services/SpaceStep'
 import TypeStep from '../components/services/TypeStep'
@@ -36,22 +37,89 @@ export default function ServicesPage() {
   const [step, setStep] = useState(1)
   const [space, setSpace] = useState(null)
   const [spaceType, setSpaceType] = useState(null)
+  const [spacePrompt, setSpacePrompt] = useState(null) // 'type' | 'services' | null
   const hydrated = useRef(false)
+
+  const goSpace = () => {
+    setStep(1)
+    setSpace(null)
+    setSpaceType(null)
+    setSpacePrompt(null)
+    sessionStorage.removeItem(WIZARD_KEY)
+  }
+
+  const goType = (spaceId = space) => {
+    if (!spaceId) {
+      setSpacePrompt('type')
+      return
+    }
+    setSpace(spaceId)
+    setSpaceType(null)
+    setStep(2)
+    setSpacePrompt(null)
+  }
+
+  const goServices = (spaceId = space) => {
+    if (!spaceId) {
+      setSpacePrompt('services')
+      return
+    }
+    if (!spaceType || space !== spaceId) {
+      // Need a type for this space first
+      setSpace(spaceId)
+      setSpaceType(null)
+      setStep(2)
+      setSpacePrompt(null)
+      return
+    }
+    setStep(3)
+    setSpacePrompt(null)
+  }
+
+  const onStepClick = (id) => {
+    if (id === 1) goSpace()
+    else if (id === 2) goType()
+    else if (id === 3) goServices()
+  }
+
+  const onPickSpaceFromPrompt = (id) => {
+    const intent = spacePrompt
+    setSpace(id)
+    setSpaceType(null)
+    setSpacePrompt(null)
+    if (intent === 'services') {
+      // Still need type before services list
+      setStep(2)
+    } else {
+      setStep(2)
+    }
+  }
 
   // Restore wizard after Back from service detail (or fresh visit → step 1)
   useEffect(() => {
     if (location.pathname !== '/services') return
 
     const fromState = location.state
-    if (fromState?.restore && fromState.space) {
-      setSpace(fromState.space)
-      setSpaceType(fromState.spaceType || null)
-      setStep(fromState.step || 3)
-      writeWizard({
-        step: fromState.step || 3,
-        space: fromState.space,
-        spaceType: fromState.spaceType || null,
-      })
+    if (fromState?.restore) {
+      // Detail → Type: keep the same space, show that space's types
+      if (fromState.step === 1 || !fromState.space) {
+        setStep(1)
+        setSpace(null)
+        setSpaceType(null)
+        sessionStorage.removeItem(WIZARD_KEY)
+      } else {
+        const nextStep = fromState.step || 3
+        const nextType =
+          nextStep === 2 ? null : fromState.spaceType || null
+        setSpace(fromState.space)
+        setSpaceType(nextType)
+        setStep(nextStep)
+        writeWizard({
+          step: nextStep,
+          space: fromState.space,
+          spaceType: nextType,
+        })
+      }
       hydrated.current = true
       return
     }
@@ -181,7 +249,7 @@ export default function ServicesPage() {
 
       <div className="relative z-30 -mt-6 flex justify-center px-4 sm:-mt-7 sm:px-6 lg:px-8">
         <div className="w-full max-w-xl">
-          <StepIndicator current={step} />
+          <StepIndicator current={step} onStepClick={onStepClick} />
         </div>
       </div>
 
@@ -199,12 +267,7 @@ export default function ServicesPage() {
           {step === 2 && space && (
             <TypeStep
               space={space}
-              onBack={() => {
-                setStep(1)
-                setSpace(null)
-                setSpaceType(null)
-                sessionStorage.removeItem(WIZARD_KEY)
-              }}
+              onBack={goSpace}
               onSelect={(type) => {
                 setSpaceType(type)
                 setStep(3)
@@ -215,14 +278,54 @@ export default function ServicesPage() {
             <ServicesStep
               space={space}
               spaceType={spaceType}
-              onBack={() => {
-                setSpaceType(null)
-                setStep(2)
-              }}
+              onBack={() => goType(space)}
             />
           )}
         </div>
       </section>
+
+      {spacePrompt ? (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/50 px-4">
+          <div className="relative w-full max-w-lg rounded-3xl bg-white p-6 shadow-xl sm:p-7">
+            <button
+              type="button"
+              onClick={() => setSpacePrompt(null)}
+              className="absolute right-4 top-4 rounded-full p-1.5 text-pc-muted hover:bg-pc-mint hover:text-pc-forest-text"
+              aria-label="Close"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-pc-green-mid">
+              Choose a space
+            </p>
+            <h2 className="mt-2 text-xl font-extrabold text-pc-forest-text sm:text-2xl">
+              {spacePrompt === 'services'
+                ? 'Which space services do you want to see?'
+                : 'Which space property types do you want to see?'}
+            </h2>
+            <p className="mt-2 text-sm text-pc-muted">
+              Pick a space first — we’ll open the matching type list.
+            </p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {spaceOptions.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onPickSpaceFromPrompt(opt.id)}
+                  className="rounded-2xl border border-pc-green-mid/25 bg-pc-mint/40 px-4 py-3.5 text-left transition hover:border-pc-green-mid hover:bg-pc-mint"
+                >
+                  <span className="block text-sm font-extrabold text-pc-forest-text">
+                    {opt.title}
+                  </span>
+                  <span className="mt-1 block text-xs text-pc-muted">
+                    {opt.desc}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : null}
     </>
   )
 }

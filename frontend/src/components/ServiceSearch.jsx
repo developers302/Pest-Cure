@@ -79,7 +79,7 @@ export default function ServiceSearch({
   return (
     <div ref={wrapRef} className={`relative ${className}`}>
       <div
-        className={`flex items-center gap-2 rounded-full border border-black/10 bg-[#F4F8F4] px-3 transition focus-within:border-pc-green focus-within:bg-white focus-within:ring-2 focus-within:ring-pc-green/20 ${
+        className={`pc-search-shell flex items-center gap-2 rounded-full border-[1.5px] border-pc-green-mid bg-[#F4F8F4] px-3 transition focus-within:border-pc-green focus-within:bg-white focus-within:shadow-[0_0_0_2px_rgba(201,168,75,0.28)] ${
           compact ? 'py-2' : 'py-2.5'
         }`}
       >
@@ -93,7 +93,7 @@ export default function ServiceSearch({
           }}
           onFocus={() => setOpen(true)}
           placeholder="Search services & products…"
-          className="min-w-0 flex-1 bg-transparent text-sm text-pc-forest-text outline-none placeholder:text-pc-muted"
+          className="min-w-0 flex-1 border-0 bg-transparent text-sm text-pc-forest-text outline-none shadow-none placeholder:text-pc-muted focus:border-0 focus:shadow-none"
           aria-label="Search services and products"
         />
         {query ? (

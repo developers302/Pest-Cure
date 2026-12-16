@@ -128,6 +128,7 @@ export default function SubServiceDetailPage() {
       backTo={backTo}
       backLabel={backLabel}
       breadcrumbs={breadcrumbs}
+      wizard={wizard}
       highlightTags={[
         service.badge,
         ...(service.sectors || []).slice(0, 2),

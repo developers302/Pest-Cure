@@ -46,7 +46,7 @@ function AnimatedGlobe() {
         {/* India map photo on globe — soft blink */}
         <div className="absolute inset-[12%] z-[2] flex items-center justify-center">
           <img
-            src="/greenindiamap.png"
+            src="/India-Trusted-Green-Service-Map.png"
             alt="India map — PestCure® pan India presence"
             className="h-full w-full object-contain drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] animate-[pc-map-blink_2.2s_ease-in-out_infinite]"
           />

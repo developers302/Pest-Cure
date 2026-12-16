@@ -196,8 +196,7 @@ export default function ContactPage() {
               Real People. Thoughtful Care.
             </p>
             <p className="mt-1 text-sm leading-relaxed text-pc-muted">
-              Protecting Homes &amp; Businesses Since 2001. Delhi NCR, With A Pan
-              India Presence.
+              Protecting Homes &amp; Businesses Since 2001. Pan India Presence.
             </p>
           </div>
           </ScrollReveal>

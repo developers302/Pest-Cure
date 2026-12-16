@@ -80,7 +80,9 @@ export default function Hero() {
           setName(e.target.value.replace(/[^A-Za-z\s.'-]/g, ''))
         }
         className={`w-full min-w-0 flex-1 rounded-full px-5 py-3 text-sm text-pc-forest-text outline-none placeholder:text-pc-muted ${
-          compact ? 'bg-transparent' : 'bg-[#F4F6F4]'
+          compact
+            ? 'border-0 bg-transparent'
+            : 'border-[1.5px] border-pc-green-mid/60 bg-[#F4F6F4]'
         }`}
       />
 
@@ -92,7 +94,9 @@ export default function Hero() {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         className={`w-full min-w-0 flex-1 rounded-full px-5 py-3 text-sm text-pc-forest-text outline-none placeholder:text-pc-muted ${
-          compact ? 'bg-transparent' : 'bg-[#F4F6F4]'
+          compact
+            ? 'border-0 bg-transparent'
+            : 'border-[1.5px] border-pc-green-mid/60 bg-[#F4F6F4]'
         }`}
       />
 
@@ -106,7 +110,9 @@ export default function Hero() {
         onChange={(e) => setContact(digitsOnly(e.target.value, 10))}
         placeholder="Contact Number"
         className={`w-full min-w-0 flex-1 rounded-full px-5 py-3 text-sm text-pc-forest-text outline-none placeholder:text-pc-muted ${
-          compact ? 'bg-transparent' : 'bg-[#F4F6F4]'
+          compact
+            ? 'border-0 bg-transparent'
+            : 'border-[1.5px] border-pc-green-mid/60 bg-[#F4F6F4]'
         }`}
       />
 
@@ -117,7 +123,9 @@ export default function Hero() {
           value={service}
           onChange={(e) => setService(e.target.value)}
           className={`w-full cursor-pointer appearance-none rounded-full px-5 py-3 pr-10 text-sm text-pc-forest-text outline-none ${
-            compact ? 'bg-transparent' : 'bg-[#F4F6F4]'
+            compact
+              ? 'border-0 bg-transparent'
+              : 'border-[1.5px] border-pc-green-mid/60 bg-[#F4F6F4]'
           }`}
         >
           <option value="" disabled>
@@ -326,9 +334,12 @@ export default function Hero() {
               flex-col
               gap-2
               rounded-2xl
+              border-[1.5px]
+              border-pc-green-mid
               bg-white
               p-3
               shadow-xl
+              focus-within:border-pc-green
             "
           >
             {formFields(false)}
@@ -384,15 +395,20 @@ export default function Hero() {
           <form
             onSubmit={onSubmit}
             className="
+              pc-search-shell
               flex
               w-full
               flex-row
               items-center
               gap-0
               rounded-full
+              border-[1.5px]
+              border-pc-green-mid
               bg-white
               p-1.5
               shadow-xl
+              focus-within:border-pc-green
+              focus-within:shadow-[0_0_0_2px_rgba(201,168,75,0.28)]
             "
           >
             {formFields(true)}
