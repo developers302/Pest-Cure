@@ -15,38 +15,38 @@ const cards = [
   {
     to: '/home',
     icon: Shield,
-    title: 'Discover The World of PestCure®',
-    desc: 'Our Vision, Values & Approach',
+    title: 'Discover Pest Cure®',
+    desc: 'The Purpose, People & Stories, that define Pest Cure',
     accent: 'from-[#0B6B3A] to-pc-green',
   },
   {
     to: '/services',
     icon: Search,
-    title: 'Service @ PestCure®',
-    desc: 'I am experiencing a pest infestation',
+    title: 'Services @ Pest Cure®',
+    desc: 'A closer look at Pest Cure services, crafted for safer spaces',
     accent: 'from-[#06361D] to-[#0B6B3A]',
   },
   {
     to: '/products',
     icon: LayoutGrid,
-    title: 'Products @ PestCure®',
-    desc: 'Explore Our Solutions Portfolio',
+    title: 'Products @ Pest Cure®',
+    desc: 'DIY Pest control products',
     accent: 'from-[#0B6B3A] to-[#2B8F43]',
   },
   {
     to: '/contact',
     icon: Phone,
-    title: 'Talk to Experts',
-    desc: 'Request an Expert Evaluation',
+    title: 'Talk to our Experts',
+    desc: 'Specific Problem - Smart Solutions',
     accent: 'from-pc-green to-[#0B6B3A]',
   },
 ]
 
 const trust = [
-  { label: 'Since 2001', icon: CheckCircle2 },
-  { label: 'ISO 9001 Certified', icon: Shield },
-  { label: 'Pan India Care', icon: Sparkles },
-  { label: 'Eco-Friendly Treatment', icon: Bug },
+  { label: '26 Years of Experience', icon: CheckCircle2 },
+  { label: 'Certified & Insured', icon: Shield },
+  { label: 'PAN India Presence', icon: Sparkles },
+  { label: 'Child & Pet Friendly Solutions', icon: Bug },
 ]
 
 export default function GatewayPage() {
@@ -118,7 +118,7 @@ export default function GatewayPage() {
         `}
       </style>
 
-      {/* Crisp background image with subtle dark scrim for contrast */}
+      {/* Background Image */}
       <div className="absolute inset-0">
         <img
           src="/gatewayimage2.jpg"
@@ -129,34 +129,30 @@ export default function GatewayPage() {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 flex w-full max-w-7xl flex-col items-center text-center text-white">
+      <div className="relative z-10 flex w-full max-w-7xl flex-col items-stretch text-white">
 
-        {/* Logo → gateway home */}
+        {/* Logo */}
         <div className="mb-5 flex w-full flex-col items-center sm:mb-6">
           <Link
             to="/"
             className="pestcure-logo-intro rounded-2xl bg-white/95 p-3 shadow-[0_14px_36px_rgba(0,0,0,0.28)] ring-1 ring-white/40 sm:p-4"
-            aria-label="PestCure® gateway"
+            aria-label="Pest Cure® gateway"
           >
             <img
               src="/home/pestcure-logo-new.png"
-              alt="PestCure®"
+              alt="Pest Cure®"
               className="h-20 w-auto object-contain sm:h-24 lg:h-28"
             />
           </Link>
         </div>
 
         {/* Main Heading */}
-        <h1 className="pestcure-reveal pestcure-reveal-2 w-full max-w-3xl text-xl font-extrabold capitalize leading-tight tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-3xl lg:text-4xl">
-          What Brings You Here Today?
-        </h1>
+        <h1 className="pestcure-reveal pestcure-reveal-2 w-full text-center text-xl font-extrabold capitalize leading-tight tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-[28px] lg:text-[34px] xl:text-[42px]">
+  What Brings You Here Today?
+</h1>
 
-        <p className="pestcure-reveal pestcure-reveal-3 mt-2 max-w-2xl px-2 text-xs font-medium leading-relaxed text-white/95 drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] sm:text-sm lg:text-base">
-          Choose a path — we&apos;ll take you exactly where you need to go.
-        </p>
-
-        {/* Navigation Cards — 3D flip on hover */}
-        <div className="mt-6 grid w-full grid-cols-1 gap-3 sm:mt-7 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+        {/* Cards */}
+        <div className="mt-6 grid w-full grid-cols-1 gap-3 sm:mt-7 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-4">
           {cards.map((card, index) => {
             const Icon = card.icon
 
@@ -167,52 +163,63 @@ export default function GatewayPage() {
                 style={{
                   animationDelay: `${2.45 + index * 0.16}s`,
                 }}
-                className="pestcure-reveal group block [perspective:1000px]"
+                className="pestcure-reveal group block min-w-0 [perspective:1000px]"
               >
-                <div className="relative h-[205px] w-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] sm:h-[215px]">
+                <div className="relative h-[205px] w-full min-w-0 transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] sm:h-[215px]">
+
                   {/* Front */}
                   <div className="absolute inset-0 flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-br from-[#FBF5DF]/95 via-[#E7F4EA]/95 to-[#CBE8D5]/95 p-4 text-left shadow-[0_14px_34px_rgba(0,0,0,0.22)] backdrop-blur-md [backface-visibility:hidden] sm:p-5">
+
                     <div
                       className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.accent} opacity-90`}
                     />
+
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F1EC] text-[#1A1A1A] ring-1 ring-black/10">
                       <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </div>
-                    <h2 className="mt-3 whitespace-nowrap text-[15px] font-extrabold leading-snug text-[#1A1A1A] lg:text-[14.5px] xl:text-[16px]">
+
+                    <h2 className="mt-3 break-words text-[15px] font-extrabold leading-snug text-[#1A1A1A] lg:text-[14.5px] xl:text-[16px]">
                       {card.title}
                     </h2>
+
                     <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#444444] sm:text-sm">
                       {card.desc}
                     </p>
+
                     <span className="mt-3 inline-flex w-fit rounded-full bg-[#1A1A1A] px-4 py-1.5 text-xs font-bold text-white">
                       Select
                     </span>
                   </div>
 
-                  {/* Back — flipped green face */}
+                  {/* Back */}
                   <div className="absolute inset-0 flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#0B6B3A] bg-gradient-to-br from-[#0B6B3A] via-[#08552E] to-[#06361D] p-4 text-left text-white shadow-[0_20px_42px_rgba(11,107,58,0.4)] [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-5">
+
                     <div>
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25">
                         <Icon className="h-5 w-5" strokeWidth={1.75} />
                       </div>
-                      <h2 className="mt-3 whitespace-nowrap text-[15px] font-extrabold leading-snug text-white lg:text-[14.5px] xl:text-[16px]">
+
+                      <h2 className="mt-3 break-words text-[15px] font-extrabold leading-snug text-white lg:text-[14.5px] xl:text-[16px]">
                         {card.title}
                       </h2>
+
                       <p className="mt-1.5 text-xs leading-relaxed text-white/90 sm:text-sm">
                         {card.desc}
                       </p>
                     </div>
+
                     <span className="mt-3 inline-flex w-fit rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#06361D]">
                       Select →
                     </span>
                   </div>
+
                 </div>
               </Link>
             )
           })}
         </div>
 
-        {/* Trust Badges - Below All Four Cards */}
+        {/* Trust Badges */}
         <div className="pestcure-reveal pestcure-reveal-5 mt-5 flex w-full flex-wrap items-center justify-center gap-2 sm:mt-7 sm:gap-3">
           {trust.map((item) => {
             const Icon = item.icon
@@ -234,15 +241,15 @@ export default function GatewayPage() {
 
         {/* Contact */}
         <p
-          className="pestcure-reveal mt-5 inline-flex items-center gap-1 rounded-full bg-white/85 px-4 py-1.5 text-center text-xs font-medium text-[#1A1A1A] shadow-sm backdrop-blur-sm sm:text-sm"
+          className="pestcure-reveal mt-5 inline-flex self-center items-center gap-1 rounded-full bg-white/85 px-4 py-1.5 text-center text-xs font-medium text-[#1A1A1A] shadow-sm backdrop-blur-sm sm:text-sm"
           style={{ animationDelay: '3.2s' }}
         >
-          Need help now?{' '}
+          Need Help?{' '}
           <a
             href={`tel:${phones[0].replace(/\s|-/g, '')}`}
-            className="inline-block font-semibold text-[#1A1A1A] underline decoration-[#1A1A1A] underline-offset-4 transition hover:text-black/70"
+            className="inline-block font-semibold text-[#1A1A1A]  underline-offset-4 transition hover:text-black/70"
           >
-            Call {phones[0]}
+            Call Now {phones[0]}
           </a>
         </p>
 

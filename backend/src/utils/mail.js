@@ -33,7 +33,7 @@ export async function sendNotification({
   cc,
   attachments,
 }) {
-  // Always fall back to info@ so forms/orders still target Pestcure mail
+  // Always fall back to info@ so forms/orders still target Pest Cure mail
   const adminTo =
     process.env.NOTIFY_EMAIL || process.env.SMTP_USER || 'info@pest-cure.com'
   const to = toOverride || adminTo

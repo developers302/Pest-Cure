@@ -15,9 +15,9 @@ export default function HomeTestimonials() {
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="pc-eyebrow">Client Testimonials</p>
-            <h2 className="pc-heading">Verified Appreciation Letters.</h2>
+            <h2 className="pc-heading">Verified appreciation Letters</h2>
             <p className="mt-2 max-w-2xl text-sm text-pc-muted sm:text-base">
-              Real feedback letters from schools, food brands, offices and homes we serve.
+              Real feedback letters from schools, food brands, offices and homes we serve
             </p>
           </div>
           <Link

@@ -10,12 +10,12 @@ import { blogPosts } from '../../src/data/blog.js'
 await connectDB(process.env.MONGO_URI)
 
 const email = process.env.ADMIN_EMAIL || 'info@pest-cure.com'
-const password = process.env.ADMIN_PASSWORD || 'pestcure@123'
+const password = process.env.ADMIN_PASSWORD || 'Pest Cure@123'
 
 let admin = await User.findOne({ email })
 if (!admin) {
   admin = await User.create({
-    name: 'PestCure® Admin',
+    name: 'Pest Cure® Admin',
     email,
     password,
     role: 'admin',
@@ -116,7 +116,7 @@ if ((await Review.countDocuments()) === 0) {
       rating: 5,
       location: 'Subhash Nagar, Delhi',
       comment:
-        'PestCure® handled our termite issue carefully and explained every step. The team was on time and professional.',
+        'Pest Cure® handled our termite issue carefully and explained every step. The team was on time and professional.',
       isPublished: true,
     },
     {

@@ -57,7 +57,7 @@ export default function ServicesStep({ space, spaceType, onBack }) {
       </h2>
       <p className="mt-2 text-sm text-pc-muted sm:text-base">
         Inspection first, then targeted treatment, aftercare guidance and
-        routine follow-up.
+        routine follow-up
       </p>
 
       <div className="pc-search-shell relative mt-4 flex items-center gap-2 rounded-full border-[1.5px] border-pc-green-mid bg-white px-4 py-3 transition focus-within:border-pc-green focus-within:shadow-[0_0_0_2px_rgba(201,168,75,0.28)] sm:mt-6">

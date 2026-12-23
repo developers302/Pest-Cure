@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
+import BannerHeading, { BannerSub } from '../components/BannerHeading'
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,7 +22,7 @@ export default function WhyChoosePage() {
   const { slug } = useParams()
   const item = getWhyChooseBySlug(slug)
 
-  if (!item) return <Navigate to="/home#services" replace />
+  if (!item) return <Navigate to="/home#why-choose" replace />
 
   const Icon = icons[item.icon] || Award
   const others = whyChoose.filter((w) => w.slug !== item.slug)
@@ -40,7 +41,7 @@ export default function WhyChoosePage() {
           </svg>
         </div>
         <div className="relative mx-auto max-w-4xl px-4 py-8 text-center sm:px-6 sm:py-9 lg:px-8">
-          <p className="pc-eyebrow">Why Choose PestCure®</p>
+          <p className="pc-eyebrow">Why Choose Pest Cure®</p>
           <div className="mx-auto mt-6 flex h-24 w-24 items-center justify-center rounded-2xl border border-white/20 bg-white p-3 shadow-lg sm:h-28 sm:w-28">
             {item.logo ? (
               <img
@@ -52,10 +53,8 @@ export default function WhyChoosePage() {
               <Icon className="h-8 w-8 text-pc-green" strokeWidth={1.75} />
             )}
           </div>
-          <h1 className="pc-heading-light mt-5">{item.title}</h1>
-          <p className="mx-auto mt-4 max-w-3xl text-pretty text-white/85">
-            {item.intro}
-          </p>
+          <BannerHeading text={item.title} align="center" className="mt-5" />
+          <BannerSub align="center">{item.intro}</BannerSub>
         </div>
       </section>
 
@@ -84,11 +83,11 @@ export default function WhyChoosePage() {
                 Talk to our team <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/home#services"
+                to="/home#why-choose"
                 className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-6 py-3 text-sm font-semibold text-pc-forest-text transition hover:border-pc-green/40"
               >
                 <ArrowLeft className="h-4 w-4" />
-                Back to services
+                Back to Why Choose
               </Link>
             </div>
           </div>

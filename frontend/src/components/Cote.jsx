@@ -9,7 +9,7 @@ export default function Cote() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
         <div className="text-center">
           <h2 className="pc-heading">
-            The Principles That Shape Every Service We Deliver.
+            The principles that shape every service we Deliver
           </h2>
           <div className="mx-auto mt-3 h-1 w-28 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-transparent" />
         </div>

@@ -26,20 +26,19 @@ export default function Certifications() {
           </div>
 
           <h2 className="pc-heading mt-4">
-            Accreditations That Reflect Our Professional Standards.
+            Accreditations that reflect our professional standards
           </h2>
           <p className="mx-auto mt-2.5 max-w-3xl text-sm text-pc-muted sm:text-base">
-            Professional Accreditations and Quality Certifications That Reflect
-            Our Commitment to Excellence.
+            Professional accreditations and quality certifications that reflect
+            our commitment to excellence
           </p>
         </div>
 
-        {/* Golden pill badges with dark-green checkmark circles */}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           {badges.map((badge) => (
             <span
               key={badge}
-              className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#F6D778] to-[#E7BE4C] px-5 py-2.5 text-sm font-extrabold text-[#1A1A1A] shadow-sm ring-1 ring-[#D4AF37]/40"
+              className="inline-flex items-center gap-2.5 rounded-full bg-pc-green px-5 py-2.5 text-sm font-extrabold text-white shadow-sm"
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#06361D] text-white">
                 <Check className="h-3.5 w-3.5" strokeWidth={3} />

@@ -102,7 +102,7 @@ app.use('/uploads', express.static(path.join(__dirname, '../uploads')))
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
-    message: 'Pestcure API is running',
+    message: 'Pest Cure API is running',
     basePoint: BASE_POINT,
   })
 })
@@ -139,11 +139,11 @@ const startServer = async () => {
     await connectDB(process.env.MONGO_URI)
 
     app.listen(PORT, () => {
-      console.log(`Pestcure API running on port ${PORT}`)
+      console.log(`Pest Cure API running on port ${PORT}`)
       console.log('Allowed frontend origins:', allowedOrigins)
     })
   } catch (error) {
-    console.error('Failed to start Pestcure API:', error)
+    console.error('Failed to start Pest Cure API:', error)
     process.exit(1)
   }
 }

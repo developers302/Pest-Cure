@@ -20,7 +20,7 @@ export default function MissionVision() {
         </p>
 
         <h2 className="mt-3 whitespace-normal text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:whitespace-nowrap lg:text-[34px]">
-          A shared purpose. A healthier future.
+          A shared purpose, A healthier future
         </h2>
 
         {/* Mission and Vision cards */}

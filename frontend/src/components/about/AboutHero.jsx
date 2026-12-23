@@ -85,9 +85,9 @@ export default function AboutHero() {
             </h1>
 
             <p className="mt-3 max-w-xl text-sm leading-6 text-white/90 sm:mt-5 sm:text-base sm:leading-8 lg:text-lg">
-              For over two decades, PestCure® has been delivering reliable,
+              For over two decades, Pest Cure® has been delivering reliable,
               professional, and eco-friendly pest management solutions, creating
-              healthier and safer spaces for homes and businesses.
+              healthier and safer spaces for homes and businesses
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">

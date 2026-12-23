@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import BannerHeading, { BannerSub } from '../components/BannerHeading'
 import {
   Briefcase,
   HeartHandshake,
@@ -102,11 +103,10 @@ export default function CareersPage() {
     e.preventDefault()
     const next = {}
     if (!isValidName(form.name)) next.name = 'Enter a valid name'
-    if (!isValidEmail(form.email)) next.email = 'Enter a valid email'
     if (!isValidPhone(form.phone)) next.phone = 'Enter a 10-digit phone number'
-    if (!form.role.trim()) next.role = 'Select a role'
-    if (!form.message.trim()) next.message = 'Share a short note about yourself'
-    if (!form.resumeData) next.resume = 'Please attach your resume'
+    if (form.email.trim() && !isValidEmail(form.email)) {
+      next.email = 'Enter a valid email'
+    }
     setErrors(next)
     if (Object.keys(next).length) return
 
@@ -143,27 +143,28 @@ export default function CareersPage() {
         <div className="relative mx-auto max-w-5xl px-4 py-14 text-center sm:px-6 sm:py-20 lg:px-8">
           <p className="pc-eyebrow-light inline-flex items-center gap-2">
             <Briefcase className="h-4 w-4" />
-            Careers at PestCure®
+            Careers at Pest Cure®
           </p>
-          <h1 className="pc-heading-light mt-4">
-            Build a Career That Protects What Matters.
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Join a team that has served homes, businesses and institutions across
-            India since 2001 — with care, skill and integrity.
-          </p>
+          <BannerHeading
+            text="Build a Career That Protects What Matters"
+            align="center"
+            className="mt-4"
+          />
+          <BannerSub align="center">
+            Join a team that has served homes, businesses and institutions across India since 2001 — with care, skill and integrity
+          </BannerSub>
         </div>
       </section>
 
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <ScrollReveal>
-            <p className="pc-eyebrow">Life at PestCure®</p>
+            <p className="pc-eyebrow">Life at Pest Cure®</p>
             <h2 className="pc-heading">
-              Awards, Achievements &amp; Celebrations.
+              Awards, Achievements &amp; Celebrations
             </h2>
             <p className="mt-3 max-w-2xl text-pc-muted">
-              Moments that show our culture — recognition, team spirit and shared wins.
+              Moments that show our culture — recognition, team spirit and shared wins
             </p>
           </ScrollReveal>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:gap-4">
@@ -198,9 +199,9 @@ export default function CareersPage() {
       <section className="bg-pc-mint">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <ScrollReveal>
-            <p className="pc-eyebrow">Why PestCure®</p>
+            <p className="pc-eyebrow">Why Pest Cure®</p>
             <h2 className="pc-heading">
-              More Than a Job. A Shared Standard of Care.
+              More Than a Job, A Shared Standard of Care
             </h2>
           </ScrollReveal>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -233,7 +234,7 @@ export default function CareersPage() {
             <div className="space-y-6 lg:col-span-5">
               <div>
                 <p className="pc-eyebrow">Apply Now</p>
-                <h2 className="pc-heading">Tell Us About Yourself.</h2>
+                <h2 className="pc-heading">Tell Us About Yourself</h2>
                 <p className="mt-3 text-sm leading-relaxed text-pc-muted sm:text-base">
                   Share your details and resume. Every application goes directly to{' '}
                   <span className="font-semibold text-pc-forest-text">
@@ -248,7 +249,7 @@ export default function CareersPage() {
                   Hiring Process
                 </p>
                 <h3 className="mt-2 text-xl font-extrabold">
-                  Simple, Fast &amp; Transparent.
+                  Simple, Fast &amp; Transparent
                 </h3>
                 <ol className="mt-5 space-y-4 text-sm text-white/85">
                   <li className="flex items-start gap-3">
@@ -298,7 +299,7 @@ export default function CareersPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-sm">
                 <span className="font-semibold text-pc-forest-text">
-                  Full Name <span className="text-red-500">*</span>
+                  Full Name <span className="text-red-500">*</span>{' '}
                 </span>
                 <input
                   value={form.name}
@@ -312,13 +313,14 @@ export default function CareersPage() {
                   placeholder="Your name"
                 />
                 {errors.name ? (
-                  <p className="mt-1 text-xs text-red-600">{errors.name}</p>
+                  <p className="mt-1 text-xs font-normal text-red-600">{errors.name}</p>
                 ) : null}
               </label>
 
               <label className="text-sm">
                 <span className="font-semibold text-pc-forest-text">
-                  Email <span className="text-red-500">*</span>
+                  Email{' '}
+                  <span className="font-normal text-pc-muted">(optional)</span>
                 </span>
                 <input
                   type="email"
@@ -328,7 +330,7 @@ export default function CareersPage() {
                   placeholder="you@email.com"
                 />
                 {errors.email ? (
-                  <p className="mt-1 text-xs text-red-600">{errors.email}</p>
+                  <p className="mt-1 text-xs font-normal text-red-600">{errors.email}</p>
                 ) : null}
               </label>
 
@@ -346,13 +348,14 @@ export default function CareersPage() {
                   placeholder="10-digit number"
                 />
                 {errors.phone ? (
-                  <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
+                  <p className="mt-1 text-xs font-normal text-red-600">{errors.phone}</p>
                 ) : null}
               </label>
 
               <label className="text-sm">
                 <span className="font-semibold text-pc-forest-text">
-                  Role / Position <span className="text-red-500">*</span>
+                  Role / Position{' '}
+                  <span className="font-normal text-pc-muted">(optional)</span>
                 </span>
                 <select
                   value={form.role}
@@ -367,7 +370,7 @@ export default function CareersPage() {
                   ))}
                 </select>
                 {errors.role ? (
-                  <p className="mt-1 text-xs text-red-600">{errors.role}</p>
+                  <p className="mt-1 text-xs font-normal text-red-600">{errors.role}</p>
                 ) : null}
               </label>
             </div>
@@ -386,23 +389,25 @@ export default function CareersPage() {
 
             <label className="block text-sm">
               <span className="font-semibold text-pc-forest-text">
-                About You <span className="text-red-500">*</span>
+                About You{' '}
+                <span className="font-normal text-pc-muted">(optional)</span>
               </span>
               <textarea
                 rows={4}
                 value={form.message}
                 onChange={(e) => setField('message', e.target.value)}
                 className={`${fieldClass} mt-1.5 resize-none`}
-                placeholder="Experience, strengths and why you want to join PestCure®"
+                placeholder="Experience, strengths and why you want to join Pest Cure®"
               />
               {errors.message ? (
-                <p className="mt-1 text-xs text-red-600">{errors.message}</p>
+                <p className="mt-1 text-xs font-normal text-red-600">{errors.message}</p>
               ) : null}
             </label>
 
             <div className="text-sm">
               <span className="font-semibold text-pc-forest-text">
-                Resume <span className="text-red-500">*</span>
+                Resume{' '}
+                <span className="font-normal text-pc-muted">(optional)</span>
               </span>
               <label className="mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-black/15 bg-pc-mint px-4 py-8 text-center transition hover:border-pc-green">
                 <Upload className="h-6 w-6 text-pc-green" />
@@ -417,12 +422,12 @@ export default function CareersPage() {
                 />
               </label>
               {errors.resume ? (
-                <p className="mt-1 text-xs text-red-600">{errors.resume}</p>
+                <p className="mt-1 text-xs font-normal text-red-600">{errors.resume}</p>
               ) : null}
             </div>
 
             {errors.form ? (
-              <p className="text-sm text-red-600">{errors.form}</p>
+              <p className="text-sm font-normal text-red-600">{errors.form}</p>
             ) : null}
             {success ? (
               <p className="rounded-xl bg-pc-mint px-3 py-2 text-sm font-semibold text-pc-forest-text">

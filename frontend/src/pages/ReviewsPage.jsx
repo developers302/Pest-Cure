@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, ExternalLink, Search, Star, X } from 'lucide-react'
+import BannerHeading, { BannerSub } from '../components/BannerHeading'
 import ScrollReveal from '../components/ScrollReveal'
 import { reviewPlatforms } from '../data/content'
 import { testimonialCategories, testimonialLetters } from '../data/testimonials'
@@ -55,11 +56,10 @@ export default function ReviewsPage() {
       <section className="bg-pc-forest-deep text-white">
         <div className="mx-auto max-w-7xl px-4 py-8 text-center sm:px-6 sm:py-10 lg:px-8">
           <p className="pc-eyebrow-light">Testimonials</p>
-          <h1 className="pc-heading-light mt-2">Customer Reviews</h1>
-          <p className="mx-auto mt-3 max-w-2xl text-white/85">
-            Explore verified client appreciation letters by category, visit our
-            public profiles, or read customer feedback.
-          </p>
+          <BannerHeading text="Customer Reviews" align="center" className="mt-2" />
+          <BannerSub align="center">
+            Explore verified client appreciation letters by category, visit our public profiles, or read customer feedback
+          </BannerSub>
         </div>
       </section>
 
@@ -72,7 +72,7 @@ export default function ReviewsPage() {
           </h2>
           <p className="mt-2 max-w-2xl text-pc-muted">
             Visit Google My Business, Justdial and BNI before exploring on-site
-            reviews.
+            reviews
           </p>
         </ScrollReveal>
 
@@ -110,7 +110,7 @@ export default function ReviewsPage() {
               Verified Testimonial Letters
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-pc-muted sm:text-base">
-              Filter by category and tap any letter to read it full screen.
+              Filter by category and tap any letter to read it full screen
             </p>
           </ScrollReveal>
 
@@ -243,7 +243,7 @@ export default function ReviewsPage() {
                   {r.rating <= 2 && r.reply ? (
                     <div className="mt-4 rounded-xl bg-[#F3F1EC] px-4 py-3">
                       <p className="text-xs font-bold uppercase tracking-wide text-pc-green">
-                        PestCure® Reply
+                        Pest Cure® Reply
                       </p>
                       <p className="mt-1 text-sm text-pc-body">{r.reply}</p>
                     </div>

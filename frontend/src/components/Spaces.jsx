@@ -6,13 +6,13 @@ export default function Spaces() {
   return (
     <section className="bg-pc-mint">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
-        <div className="max-w-5xl text-left">
-          <p className="pc-eyebrow">Made For Your Environment</p>
-          <h2 className="pc-heading">
-            Different Spaces. Different Pest Challenges. Tailored Solutions.
+        <div className="text-left">
+          <p className="pc-eyebrow">Your Space. Our Expertise.</p>
+          <h2 className="pc-heading whitespace-nowrap text-[clamp(0.82rem,2.45vw,2rem)]">
+            Different Spaces,Different Pest Challenges 
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-pc-muted sm:mt-5 sm:text-lg">
-            Solutions for every space — Tailored to the way you live and work.
+            Solutions for every space — Tailored to the way you Live and Work
           </p>
         </div>
 

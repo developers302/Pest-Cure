@@ -34,13 +34,13 @@ function makeDetail(title, opts = {}) {
   return {
     intro:
       opts.intro ||
-      `${title} — planned carefully for your space, with clear next steps and lasting care.`,
+      `${title} — planned carefully for your space, with clear next steps and lasting care`,
     highlightTitle:
-      opts.highlightTitle || 'Look Beyond Visible Pests. Target the Source.',
+      opts.highlightTitle || 'Look Beyond Visible Pests, Target the Source',
     highlightText:
       opts.highlightText ||
       `We inspect how ${short.toLowerCase()} shows up in your property, then build a site-led plan that fits residential, commercial or industrial use.`,
-    infoTitle: opts.infoTitle || 'Quiet activity. Visible impact.',
+    infoTitle: opts.infoTitle || 'Quiet activity, Visible impact',
     infoBullets: opts.infoBullets || [
       'Early signs are easy to miss without a trained eye',
       'Activity often spreads from hidden harbourage',
@@ -48,25 +48,25 @@ function makeDetail(title, opts = {}) {
       'A clear plan protects people, stock and structures',
     ],
     strategyTitle:
-      opts.strategyTitle || 'Treat the affected areas with a site-led plan.',
+      opts.strategyTitle || 'Treat the affected areas with a site-led plan',
     strategyText:
       opts.strategyText ||
       'Inspection first, then targeted treatment, aftercare guidance and routine follow-up.',
-    visitTitle: opts.visitTitle || 'What happens during a visit.',
+    visitTitle: opts.visitTitle || 'What happens during a visit',
     visitSteps: opts.visitSteps || [
       'Inspect the visible evidence',
       'Explain the proposed work',
       'Treat the agreed locations',
       'Review and prevent recurrence',
     ],
-    prepTitle: opts.prepTitle || 'A little preparation helps.',
+    prepTitle: opts.prepTitle || 'A little preparation helps',
     prepTips: opts.prepTips || [
       'Keep affected areas accessible',
       'Note where you have seen activity',
       'Clear clutter around treatment zones if you can',
       'Share photos ahead of the visit when possible',
     ],
-    formTitle: opts.formTitle || `Let's discuss ${short.toLowerCase()}.`,
+    formTitle: opts.formTitle || `Let's discuss ${short.toLowerCase()}`,
     formMessageLabel:
       opts.formMessageLabel ||
       'What Signs of Pest Infestation Have You Observed?',
@@ -102,21 +102,21 @@ export const serviceCategories = [
     image: img.termite,
     detail: makeDetail('Termite Control', {
       intro:
-        'Protect timber and structures with a clear, site-led termite plan — from inspection to lasting prevention.',
-      highlightTitle: 'Look beneath the surface. Plan for the source.',
+        'Protect timber and structures with a clear, site-led termite plan — from inspection to lasting prevention',
+      highlightTitle: 'Look beneath the surface, Plan for the source',
       highlightText:
         'Termites work quietly. We check risk points, explain findings and treat the areas that matter for your property type.',
-      infoTitle: 'Quiet activity. Visible damage.',
+      infoTitle: 'Quiet activity, Visible damage',
       infoBullets: [
         'Mud tubes along walls and foundations',
         'Hollow-sounding or damaged wood',
         'Discarded wings near windows and doors',
         'Risk during construction, renovation and post-build stages',
       ],
-      strategyTitle: 'Treat the affected areas with a site-led plan.',
+      strategyTitle: 'Treat the affected areas with a site-led plan',
       strategyText:
         'Whether pre-construction, post-construction, renovation or reticulation — we match the method to the stage of your building.',
-      formTitle: "Let's discuss termite signs.",
+      formTitle: "Let's discuss termite signs",
     }),
     subServices: [
       sub(
@@ -159,18 +159,18 @@ export const serviceCategories = [
     image: img.cockroach,
     detail: makeDetail('Cockroach Gel Treatment', {
       intro:
-        'Precise gel baiting for kitchens and wet areas — small placements that target where cockroaches hide.',
-      highlightTitle: 'Look Beyond Visible Pests. Target the Source.',
+        'Precise gel baiting for kitchens and wet areas — small placements that target where cockroaches hide',
+      highlightTitle: 'Look Beyond Visible Pests, Target the Source',
       highlightText:
         'Gel is applied in cracks, corners and harbourage points — so treatment reaches the colony, not only the cockroaches you see.',
-      infoTitle: 'Hidden pests. Familiar places.',
+      infoTitle: 'Hidden pests, Familiar places',
       infoBullets: [
         'Kitchens, under sinks and behind appliances',
         'Warm, moist corners and cabinet voids',
         'Night-time activity you may only glimpse',
         'Trails that return if the colony is left untreated',
       ],
-      strategyTitle: 'Treat the hiding places, not just the sightings.',
+      strategyTitle: 'Treat the hiding places, not just the sightings',
       strategyText:
         'Inspection first, then targeted treatment, aftercare guidance and routine follow-up.',
       visitTitle: 'What happens during a visit',
@@ -180,7 +180,7 @@ export const serviceCategories = [
         'Guide you on cleaning and follow-up timing',
         'Review results and plan next steps if needed',
       ],
-      formTitle: "Let's discuss cockroach signs.",
+      formTitle: "Let's discuss cockroach signs",
       formMessageLabel:
         'What Signs of Pest Infestation Have You Observed?',
       formMessagePlaceholder:
@@ -196,8 +196,8 @@ export const serviceCategories = [
         img.cockroach,
         {
           intro:
-            'A specialised cockroach control solution that targets hiding and breeding areas, helping reduce pest activity and maintain cleaner, more hygienic indoor environments.',
-          highlightTitle: 'Look Beyond Visible Pests. Target the Source.',
+            'A specialised cockroach control solution that targets hiding and breeding areas, helping reduce pest activity and maintain cleaner, more hygienic indoor environments',
+          highlightTitle: 'Look Beyond Visible Pests, Target the Source',
           highlightText:
             'When gel alone is not enough, EPC uses a stronger residual plan suited to kitchens, shared spaces and persistent colonies.',
           infoTitle: 'The problem',
@@ -223,7 +223,7 @@ export const serviceCategories = [
             'Flushing agent',
             'Monitoring stations',
           ],
-          formTitle: "Let's discuss EPC cockroach care.",
+          formTitle: "Let's discuss EPC cockroach care",
           formButton: 'Send EPC enquiry',
         },
       ),
@@ -235,8 +235,8 @@ export const serviceCategories = [
         img.cockroach,
         {
           intro:
-            'A targeted cockroach management treatment designed to address infestation in residential and commercial spaces through strategic application and effective pest control measures.',
-          highlightTitle: 'Look Beyond Visible Pests. Target the Source.',
+            'A targeted cockroach management treatment designed to address infestation in residential and commercial spaces through strategic application and effective pest control measures',
+          highlightTitle: 'Look Beyond Visible Pests, Target the Source',
           highlightText:
             'GPC suits regular maintenance and moderate activity — clear treatment, sensible products and simple aftercare.',
           infoTitle: 'The problem',
@@ -263,7 +263,7 @@ export const serviceCategories = [
             'Bait stations',
             'Sanitation advisory kit',
           ],
-          formTitle: "Let's discuss GPC cockroach care.",
+          formTitle: "Let's discuss GPC cockroach care",
           formButton: 'Send GPC enquiry',
         },
       ),
@@ -279,8 +279,8 @@ export const serviceCategories = [
     image: img.combined,
     detail: makeDetail('Combined Pest Control', {
       intro:
-        'One plan covering multiple pests — useful when several issues show up in the same space.',
-      formTitle: "Let's plan a combined treatment.",
+        'One plan covering multiple pests — useful when several issues show up in the same space',
+      formTitle: "Let's plan a combined treatment",
     }),
     subServices: [
       sub(
@@ -330,8 +330,8 @@ export const serviceCategories = [
     image: img.ant,
     detail: makeDetail('Single-Pest Control', {
       intro:
-        'Choose a focused treatment when you know the pest — precise care without unnecessary extras.',
-      formTitle: "Let's discuss your pest issue.",
+        'Choose a focused treatment when you know the pest — precise care without unnecessary extras',
+      formTitle: "Let's discuss your pest issue",
     }),
     subServices: [
       sub('efpc-red-ant', 'EFPC Red Ant Control', ['Residential', 'Commercial', 'Industrial'], undefined, img.ant),
@@ -356,8 +356,8 @@ export const serviceCategories = [
     image: img.steam,
     detail: makeDetail('Specialist Treatment', {
       intro:
-        'Specialist methods for bed bugs, fungus and sewer flies — chosen when standard treatment is not enough.',
-      formTitle: "Let's discuss a specialist visit.",
+        'Specialist methods for bed bugs, fungus and sewer flies — chosen when standard treatment is not enough',
+      formTitle: "Let's discuss a specialist visit",
     }),
     subServices: [
       sub('steam-bed-bugs', 'Steam Treatment for Bed Bugs', ['Commercial', 'Residential'], 'Useful for mattresses, seams and sensitive spaces.', img.steam),
@@ -374,8 +374,8 @@ export const serviceCategories = [
     sectors: ['Residential'],
     image: img.weed,
     detail: makeDetail('Outdoor / Vegetation Control', {
-      intro: 'Outdoor weed management for residential plots, edges and open areas.',
-      formTitle: "Let's discuss outdoor weed care.",
+      intro: 'Outdoor weed management for residential plots, edges and open areas',
+      formTitle: "Let's discuss outdoor weed care",
     }),
     subServices: [
       sub('gpc-weed', 'GPC Weed Control', ['Residential'], 'Residential gardens, edges and open plots.', img.weed),
@@ -391,8 +391,8 @@ export const serviceCategories = [
     image: img.rat,
     detail: makeDetail('Rodent Control', {
       intro:
-        'Rodent control with bait stations and entry-point awareness for lasting protection.',
-      formTitle: "Let's discuss rodent signs.",
+        'Rodent control with bait stations and entry-point awareness for lasting protection',
+      formTitle: "Let's discuss rodent signs",
     }),
     subServices: [
       sub(
@@ -413,8 +413,8 @@ export const serviceCategories = [
     sectors: ['Residential'],
     image: img.wasp,
     detail: makeDetail('Stinging-Insect Control', {
-      intro: 'Careful wasp nest treatment for residential outdoor and wall areas.',
-      formTitle: "Let's discuss wasp activity.",
+      intro: 'Careful wasp nest treatment for residential outdoor and wall areas',
+      formTitle: "Let's discuss wasp activity",
     }),
     subServices: [
       sub('gpc-wasp', 'GPC Wasp Treatment', ['Residential'], 'Residential eaves, walls and garden structures.', img.wasp),
@@ -430,8 +430,8 @@ export const serviceCategories = [
     image: img.bird,
     detail: makeDetail('Bird Deterrent', {
       intro:
-        'Humane bird deterrents for ledges, roofs and outdoor structures — install or repair.',
-      formTitle: "Let's discuss bird issues.",
+        'Humane bird deterrents for ledges, roofs and outdoor structures — install or repair',
+      formTitle: "Let's discuss bird issues",
     }),
     subServices: [
       sub('bird-spikes-repair', 'Bird-Away Spikes — Repair', ['Residential', 'Commercial', 'Industrial'], undefined, img.bird),
@@ -460,8 +460,8 @@ export const serviceCategories = [
     sectors: ['Residential', 'Commercial', 'Industrial'],
     image: img.sanitization,
     detail: makeDetail('Hygiene / Sanitization', {
-      intro: 'Surface sanitization for cleaner, healthier residential and commercial spaces.',
-      formTitle: "Let's plan sanitization.",
+      intro: 'Surface sanitization for cleaner, healthier residential and commercial spaces',
+      formTitle: "Let's plan sanitization",
     }),
     subServices: [
       sub(
@@ -483,8 +483,8 @@ export const serviceCategories = [
     image: img.grill,
     detail: makeDetail('Invisible Grills', {
       intro:
-        'Invisible grills for residential balconies and openings — protection without blocking the view.',
-      formTitle: "Let's discuss invisible grills.",
+        'Invisible grills for residential balconies and openings — protection without blocking the view',
+      formTitle: "Let's discuss invisible grills",
     }),
     subServices: [
       sub(

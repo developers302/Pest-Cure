@@ -8,6 +8,7 @@ import {
   Rat,
   ShieldCheck,
 } from 'lucide-react'
+import BannerHeading from '../components/BannerHeading'
 import ScrollReveal from '../components/ScrollReveal'
 import { blogCategories, blogPosts } from '../data/blog'
 import { api } from '../lib/api'
@@ -54,13 +55,13 @@ export default function BlogPage() {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 py-12 text-center sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-          <h1 className="text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] text-white sm:text-[40px] lg:text-[52px]">
-            What&apos;s Really Living{' '}
-            <span className="text-pc-green">Behind</span> Your Walls.
-          </h1>
+          <BannerHeading
+            text="What's Really Living Behind Your Walls"
+            align="center"
+          />
 
           <p className="mx-auto mt-4 max-w-none whitespace-normal text-[15px] leading-relaxed text-white/85 lg:whitespace-nowrap">
-            Field Notes, Prevention Tips And Honest Answers From The PestCure® Team — So You Know What&apos;s Going On Before It Grows.
+            Field Notes, Prevention Tips And Honest Answers From The Pest Cure® Team — So You Know What&apos;s Going On Before It Grows
           </p>
         </div>
       </section>

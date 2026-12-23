@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { X } from 'lucide-react'
+import BannerHeading, { BannerSub } from '../components/BannerHeading'
 import StepIndicator from '../components/services/StepIndicator'
 import SpaceStep from '../components/services/SpaceStep'
 import TypeStep from '../components/services/TypeStep'
@@ -188,10 +189,10 @@ export default function ServicesPage() {
         : getSpaceLabel(space)
   const bannerSub =
     step === 1
-      ? 'Three quick steps to the service that fits your space.'
+      ? 'Three quick steps to the service that fits your space'
       : spaceType
-        ? `Services suited to ${spaceType.title} in ${getSpaceLabel(space)}.`
-        : `Choose your property type for ${getSpaceLabel(space)}.`
+        ? `Services suited to ${spaceType.title} in ${getSpaceLabel(space)}`
+        : `Choose your property type for ${getSpaceLabel(space)}`
 
   const bannerShell =
     step === 1
@@ -238,12 +239,8 @@ export default function ServicesPage() {
               {getSpaceLabel(space)}
             </p>
           ) : null}
-          <h1 className="text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[40px] lg:text-[48px]">
-            {bannerTitle}
-          </h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/90 sm:mt-3 sm:text-base">
-            {bannerSub}
-          </p>
+          <BannerHeading text={bannerTitle} align="center" className="mt-1" />
+          <BannerSub align="center">{bannerSub}</BannerSub>
         </div>
       </section>
 
@@ -304,7 +301,7 @@ export default function ServicesPage() {
                 : 'Which space property types do you want to see?'}
             </h2>
             <p className="mt-2 text-sm text-pc-muted">
-              Pick a space first — we’ll open the matching type list.
+              Pick a space first — we’ll open the matching type list
             </p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {spaceOptions.map((opt) => (

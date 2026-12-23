@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { X } from 'lucide-react'
+import BannerHeading, { BannerSub } from '../components/BannerHeading'
 import ScrollReveal from '../components/ScrollReveal'
 import { certificates } from '../data/certificates'
 
@@ -33,14 +34,14 @@ export default function CertificatesPage() {
             Certifications
           </p>
 
-          <h1 className="mt-3 whitespace-nowrap text-[22px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[34px] lg:text-[44px]">
-            Accreditations That Reflect Our Professional Standards.
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-3xl text-base text-white/85 sm:text-lg">
-            Professional Accreditations and Quality Certifications That Reflect
-            Our Commitment to Excellence.
-          </p>
+          <BannerHeading
+            text="Accreditations That Reflect Our Professional Standards"
+            align="center"
+            className="mt-3"
+          />
+          <BannerSub align="center">
+            Professional Accreditations and Quality Certifications That Reflect Our Commitment to Excellence
+          </BannerSub>
         </div>
       </section>
 

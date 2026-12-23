@@ -25,7 +25,7 @@ const empty = {
   category: 'general',
   date: '',
   readTime: '5 min read',
-  author: 'PestCure® Technical Team',
+  author: 'Pest Cure® Technical Team',
   image: '',
   heroImage: '',
   featured: false,

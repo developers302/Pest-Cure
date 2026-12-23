@@ -169,7 +169,7 @@ router.post('/', optionalAuth, async (req, res) => {
     })
 
     sendNotification({
-      subject: `New PestCure® order ₹${total}`,
+      subject: `New Pest Cure® order ₹${total}`,
       text: [
         `Order ${order._id}`,
         `Customer: ${user.name} · ${user.email} · ${user.phone || ''}`,
@@ -181,7 +181,7 @@ router.post('/', optionalAuth, async (req, res) => {
     if (user.email) {
       sendNotification({
         to: user.email,
-        subject: `Order placed — PestCure® #${String(order._id).slice(-8)}`,
+        subject: `Order placed — Pest Cure® #${String(order._id).slice(-8)}`,
         text: [
           `Hi ${user.name || 'Customer'},`,
           '',
@@ -190,7 +190,7 @@ router.post('/', optionalAuth, async (req, res) => {
           `Total: ₹${total}`,
           `Items: ${orderItems.map((i) => `${i.name} x ${i.quantity}`).join(', ')}`,
           '',
-          '— PestCure®',
+          '— Pest Cure®',
         ].join('\n'),
       })
     }
@@ -316,7 +316,7 @@ router.post('/:id/verify-payment', protect, async (req, res) => {
 
     const paidUser = order.user
     sendNotification({
-      subject: `PestCure® payment received ₹${order.total}`,
+      subject: `Pest Cure® payment received ₹${order.total}`,
       text: [
         `Order ${order._id} paid via Razorpay`,
         `Payment ID: ${razorpay_payment_id}`,
@@ -327,7 +327,7 @@ router.post('/:id/verify-payment', protect, async (req, res) => {
     if (paidUser?.email) {
       sendNotification({
         to: paidUser.email,
-        subject: `Payment received — PestCure® order ${String(order._id).slice(-8)}`,
+        subject: `Payment received — Pest Cure® order ${String(order._id).slice(-8)}`,
         text: [
           `Hi ${paidUser.name || 'Customer'},`,
           '',
@@ -335,7 +335,7 @@ router.post('/:id/verify-payment', protect, async (req, res) => {
           `Order ID: ${order._id}`,
           `Payment ID: ${razorpay_payment_id}`,
           '',
-          'Thank you for shopping with PestCure®.',
+          'Thank you for shopping with Pest Cure®.',
         ].join('\n'),
       })
     }
@@ -422,7 +422,7 @@ router.patch('/:id/status', protect, adminOnly, async (req, res) => {
 
   if (notifyAdmin) {
     sendNotification({
-      subject: `PestCure® order ${status}: ${order._id}`,
+      subject: `Pest Cure® order ${status}: ${order._id}`,
       text: [
         `Order ${order._id} is now "${status}".`,
         `Customer: ${customerName} · ${customerEmail || ''} · ${order.user?.phone || ''}`,
@@ -435,14 +435,14 @@ router.patch('/:id/status', protect, adminOnly, async (req, res) => {
   // Customer mail on reject/cancel or confirmation
   if (customerEmail && ['cancelled', 'rejected', 'confirmed', 'delivered'].includes(status)) {
     const subjectMap = {
-      cancelled: 'Your PestCure® order was cancelled',
-      rejected: 'Your PestCure® order was rejected',
-      confirmed: 'Your PestCure® order is confirmed',
-      delivered: 'Your PestCure® order was delivered',
+      cancelled: 'Your Pest Cure® order was cancelled',
+      rejected: 'Your Pest Cure® order was rejected',
+      confirmed: 'Your Pest Cure® order is confirmed',
+      delivered: 'Your Pest Cure® order was delivered',
     }
     sendNotification({
       to: customerEmail,
-      subject: subjectMap[status] || `PestCure® order update: ${status}`,
+      subject: subjectMap[status] || `Pest Cure® order update: ${status}`,
       text: [
         `Hi ${customerName},`,
         '',
@@ -452,7 +452,7 @@ router.patch('/:id/status', protect, adminOnly, async (req, res) => {
         '',
         'If you have questions, reply to this email or call +91 85100-95200.',
         '',
-        '— PestCure®',
+        '— Pest Cure®',
       ].join('\n'),
     })
   }

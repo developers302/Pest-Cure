@@ -54,7 +54,7 @@ export const officeLocations = [
   {
     title: 'Noida (Uttar Pradesh)',
     address:
-      'PestCure® Incorporation Shop #1, Atta, Sunheri Market, Sec 27, Noida, Uttar Pradesh',
+      'Pest Cure® Incorporation Shop #1, Atta, Sunheri Market, Sec 27, Noida, Uttar Pradesh',
     contact: 'Akshay Grover',
     phone: formatPhone('9212588589'),
     email: 'noida@pest-cure.com',
@@ -62,7 +62,7 @@ export const officeLocations = [
   {
     title: 'Faridabad (Haryana)',
     address:
-      'PestCure® Incorporation 1B/216, N.I.T., Faridabad, Near Fortis Hospital, Faridabad, Haryana',
+      'Pest Cure® Incorporation 1B/216, N.I.T., Faridabad, Near Fortis Hospital, Faridabad, Haryana',
     contact: 'Sheenu Gupta',
     phone: formatPhone('9311011194'),
     email: 'info@pest-cure.com',
@@ -70,7 +70,7 @@ export const officeLocations = [
   {
     title: 'Ludhiana (Punjab)',
     address:
-      'PestCure® Incorporation, Indra Market, Gill Road, Ludhiana, Punjab - 141003',
+      'Pest Cure® Incorporation, Indra Market, Gill Road, Ludhiana, Punjab - 141003',
     contact: 'Kajal Gaur',
     phone: formatPhone('8860660698'),
     email: 'info@pest-cure.com',
@@ -78,7 +78,7 @@ export const officeLocations = [
   {
     title: 'Jaipur (Rajasthan)',
     address:
-      'PestCure® Incorporation, Royal Plaza, Vidhyadhar Nagar, Jaipur, Rajasthan - 302023',
+      'Pest Cure® Incorporation, Royal Plaza, Vidhyadhar Nagar, Jaipur, Rajasthan - 302023',
     contact: 'Payal Parvanda',
     phone: formatPhone('9717188802'),
     email: 'info@pest-cure.com',
@@ -86,7 +86,7 @@ export const officeLocations = [
   {
     title: 'Mumbai (Maharashtra)',
     address:
-      'PestCure® Incorporation, Uthalsar Naka, Thane West, Mumbai, Maharashtra - 400601',
+      'Pest Cure® Incorporation, Uthalsar Naka, Thane West, Mumbai, Maharashtra - 400601',
     contact: 'Alka Ghai',
     phone: formatPhone('9910075305'),
     email: 'crt@pest-cure.com',
@@ -109,7 +109,7 @@ export const reviewPlatforms = [
     id: 'justdial',
     label: 'Justdial',
     href: 'https://www.justdial.com/Delhi/Pest-Cure-Incorporation-Near-Miraj-Cinema-Ajay-Enclave-Subhash-Nagar/011PJDYPDL44765_BZDET',
-    desc: 'Find PestCure® ratings on Justdial',
+    desc: 'Find Pest Cure® ratings on Justdial',
   },
   {
     id: 'bni',
@@ -175,7 +175,7 @@ export const socialLinks = [
   },
   {
     label: 'Google',
-    href: 'https://www.google.com/search?q=pestcure',
+    href: 'https://www.google.com/search?q=Pest Cure',
   },
 ]
 
@@ -218,8 +218,8 @@ export const aboutStats = [
 ]
 
 export const historyMilestones = [
-  { year: '2001', text: 'PestCure® founded in Delhi NCR', filled: true },
-  { year: '2010', text: "Years that built PestCure®'s foundation", filled: true },
+  { year: '2001', text: 'Pest Cure® founded in Delhi NCR', filled: true },
+  { year: '2010', text: "Years that built Pest Cure®'s foundation", filled: true },
   { year: '2026', text: '26 years, Pan India', filled: true },
   { year: 'Add year', text: 'Milestone placeholder', filled: false },
 ]
@@ -334,12 +334,12 @@ export const features = [
     icon: 'shield',
   },
   {
-    title: 'A Team Defined by Integrity.',
+    title: ' Team Defined by Integrity',
     desc: 'Trained specialists and a customer-first approach.',
     icon: 'users',
   },
   {
-    title: 'A Commitment that Transcends Treatment',
+    title: 'Commitment that Transcends Treatment',
     desc: 'Regular check-ups and ongoing service support.',
     icon: 'clipboard',
   },
@@ -357,13 +357,24 @@ export const industries = [
     clientCategory: 'food-processing',
     clientLabel: 'Food Processing & Food Manufacturing',
     problem:
-      'Crawling insects, stored-product pests, rodents, flies and pest activity around raw materials, packaging and waste areas.',
+      'Crawling insects in work and storage areas. Stored-product pests affecting raw materials and finished goods. Rodent activity in storage and production spaces. Fly problems around waste collection and disposal areas. Pest activity near packaging and raw material handling zones.',
+    problems: [
+      'Crawling insects in work and storage areas.',
+      
+      'Rodent activity in storage and production spaces.',
+      'Fly problems around waste collection and disposal areas.',
+      'Pest activity near packaging and raw material handling zones.',
+      'Stored-product pests affecting raw materials and finished goods.',
+    ],
     solutions: [
+      
+      'Flying insect management',
+      
+      'Stored-product pest monitoring',
+      'Cockroach and crawling insect control',
       'Integrated pest management programs',
       'Rodent control and monitoring systems',
-      'Flying insect management',
-      'Cockroach and crawling insect control',
-      'Stored-product pest monitoring',
+     
       'Structural pest-proofing and preventive recommendations',
     ],
   },
@@ -375,6 +386,13 @@ export const industries = [
     clientCategory: 'corporate',
     problem:
       'Cockroaches in pantries and washrooms, rodents in false ceilings and server areas, ants, flies and occasional mosquito nuisance.',
+    problems: [
+      'Cockroaches in pantries and washrooms',
+      'Rodents in false ceilings and server areas',
+      'Ants',
+      'Flies',
+      'Occasional mosquito nuisance',
+    ],
     solutions: [
       'Scheduled general pest management',
       'Rodent baiting and monitoring stations',
@@ -391,6 +409,14 @@ export const industries = [
     clientCategory: 'hotels-and-hospitality',
     problem:
       'Bed bugs, cockroaches, flies, rodents, mosquitoes and pests in guest rooms, kitchens, laundry and waste-handling areas.',
+    problems: [
+      'Bed bugs',
+      'Cockroaches',
+      'Flies',
+      'Rodents',
+      'Mosquitoes',
+      'Pests in guest rooms, kitchens, laundry and waste-handling areas',
+    ],
     solutions: [
       'Bed bug inspection and targeted treatment',
       'Kitchen and food-service pest management',
@@ -407,6 +433,13 @@ export const industries = [
     clientCategory: 'healthcare',
     problem:
       'Cockroaches, ants, flies, rodents and mosquitoes in utility areas, kitchens, waste zones and building perimeters.',
+    problems: [
+      'Cockroaches',
+      'Ants',
+      'Flies',
+      'Rodents',
+      'Mosquitoes in utility areas, kitchens, waste zones and building perimeters',
+    ],
     solutions: [
       'Site-specific integrated pest management',
       'Targeted treatment with appropriate precautions',
@@ -424,6 +457,12 @@ export const industries = [
     subtitle: 'Storage facilities | Distribution centres | Godowns',
     problem:
       'Rodents, flying insects, stored-product pests and crawling insects around storage, loading bays and waste areas.',
+    problems: [
+      'Rodents',
+      'Flying insects',
+      'Stored-product pests',
+      'Crawling insects around storage, loading bays and waste areas',
+    ],
     solutions: [
       'Rodent control and perimeter monitoring',
       'Flying insect management',
@@ -442,6 +481,13 @@ export const industries = [
     subtitle: 'Educational institutions | Hostels | Campus facilities',
     problem:
       'Pests in classrooms, hostels, stores, utility areas, rooftops and outdoor campus spaces.',
+    problems: [
+      'Pests in classrooms',
+      'Pests in hostels',
+      'Pests in stores',
+      'Pests in utility areas',
+      'Pests on rooftops and outdoor campus spaces',
+    ],
     solutions: [
       'General pest control in classrooms and administrative blocks',
       'Termite inspection and treatment',
@@ -460,6 +506,13 @@ export const industries = [
     subtitle: 'Shopping centres | Showrooms | Food courts',
     problem:
       'Cockroaches, rodents, flies, mosquitoes and birds across stores, food courts, service corridors and outdoor areas.',
+    problems: [
+      'Cockroaches',
+      'Rodents',
+      'Flies',
+      'Mosquitoes',
+      'Birds across stores, food courts, service corridors and outdoor areas',
+    ],
     solutions: [
       'Cockroach and crawling insect control',
       'Rodent monitoring in stores and service corridors',
@@ -478,6 +531,12 @@ export const industries = [
     subtitle: 'Government offices | Public buildings | Archives',
     problem:
       'Pests in offices, common areas, record rooms, rooftops and wooden structures that need discreet, documented care.',
+    problems: [
+      'Pests in offices and common areas',
+      'Pests in record rooms',
+      'Pests on rooftops',
+      'Pests in wooden structures that need discreet, documented care',
+    ],
     solutions: [
       'General pest management for offices and common areas',
       'Termite control for buildings and wooden structures',
@@ -496,6 +555,11 @@ export const industries = [
     subtitle: 'Builders | Developers | New construction projects',
     problem:
       'Termite risk during and after construction, plus bird nesting and pest pressure before property handover.',
+    problems: [
+      'Termite risk during and after construction',
+      'Bird nesting',
+      'Pest pressure before property handover',
+    ],
     solutions: [
       'Pre-construction anti-termite treatment',
       'Post-construction termite control',
@@ -530,16 +594,16 @@ export function getIndustry(slug) {
 
 export const serviceCards = [
   {
+    title: 'Eco-Friendly Pest Control',
+    desc: 'Safe pest control service that combines effective treatment with responsible methods for cleaner, healthier living spaces.',
+    image: '/home/eco-friendly-pest-control.png',
+    href: '/services/detail/efpc-crawling-rat-lizard-mosquito',
+  },
+  {
     title: 'Invisible Grills',
     desc: 'Experience safety that blends seamlessly with your space. Our invisible grills offer dependable protection, a modern finish, and clear, uninterrupted outdoor views.',
     image: '/home/invisible-grill.png',
     href: '/services/detail/invisible-grill',
-  },
-  {
-    title: 'Eco-Friendly PestCure®',
-    desc: 'Eco-friendly pest control that combines effective treatment with responsible methods for cleaner, healthier living spaces.',
-    image: '/home/eco-friendly-pest-control.png',
-    href: '/services/detail/efpc-crawling-rat-lizard-mosquito',
   },
   {
     title: 'Anti-Termite Treatment',
@@ -563,7 +627,7 @@ export const whyChoose = [
     logo: '/why-choose-logo/group-1000001772.jpeg',
     title: '26 Years Of Trusted Pest Care',
     intro:
-      'Since 2001, PestCure® has protected homes and businesses across Pan India — with care that puts people and spaces\u00A0first.',
+      'Since 2001, Pest Cure® has protected homes and businesses across Pan India — with care that puts people and spaces\u00A0first',
     points: [
       'Two decades of hands-on field experience',
       'Solutions shaped by real customer needs',
@@ -578,7 +642,7 @@ export const whyChoose = [
     logo: '/why-choose-logo/image-5.png',
     title: 'ISO 9001 Certified Quality',
     intro:
-      'Our processes follow international quality standards so every visit is consistent, documented and\u00A0reliable.',
+      'Our processes follow international quality standards so every visit is consistent, documented and\u00A0reliable',
     points: [
       'Standardised service workflows',
       'Clear documentation and accountability',
@@ -593,7 +657,7 @@ export const whyChoose = [
     logo: '/why-choose-logo/group-1000001752.png',
     title: 'Instant Response When You Need Us',
     intro:
-      'Quick, clear replies so you are never left waiting — from first enquiry to follow-up\u00A0support.',
+      'Quick, clear replies so you are never left waiting — from first enquiry to follow-up\u00A0support',
     points: [
       'Fast acknowledgement of your enquiry',
       'Clear next steps shared early',
@@ -608,7 +672,7 @@ export const whyChoose = [
     logo: '/why-choose-logo/image-6.png',
     title: '24 Friendly Support',
     intro:
-      'Pest problems don’t wait for office hours. Reach our team for guidance, follow-ups and urgent help around the\u00A0clock.',
+      'Pest problems don’t wait for office hours, reach our team for guidance, follow-ups and urgent help around the\u00A0clock',
     points: [
       'Friendly guidance before and after treatment',
       'Help with scheduling and follow-ups',
@@ -632,16 +696,16 @@ export const processSteps = [
     desc: 'Our team assesses your space in person or through a video call.',
   },
   {
-    title: 'A Solution Tailored to Your Requirement.',
-    desc: 'We determine the right approach for your location and needs.',
+    title: 'A Solution Tailored to Your Requirement',
+    desc: 'We identify the right solution to suit your requirement.',
   },
   {
     title: 'A Detailed Proposal',
     desc: 'Review the treatment plan, pricing and applicable service terms.',
   },
   {
-    title: 'Treatment Or Installation',
-    desc: 'After approval, our team visits at the time agreed with you.',
+    title: 'Treatment / Installation',
+    desc: 'Once approved, we plan an effective treatment / product installation.',
   },
   {
     title: 'Regular Follow-ups',

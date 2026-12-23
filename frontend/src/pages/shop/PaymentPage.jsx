@@ -72,7 +72,7 @@ export default function PaymentPage() {
           key,
           amount: session.amount,
           currency: session.currency || 'INR',
-          name: 'PestCure®',
+          name: 'Pest Cure®',
           description: `Order ${String(orderId).slice(-8)}`,
           order_id: session.razorpayOrderId,
           prefill: {

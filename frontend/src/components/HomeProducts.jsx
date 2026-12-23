@@ -21,11 +21,11 @@ export default function HomeProducts() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="pc-eyebrow">Our Products</p>
-            <h2 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] text-pc-forest-text sm:text-[48px]">
-              Products For Your Space.
+            <h2 className="pc-heading-dark">
+              Products For Your Space
             </h2>
             <p className="mt-3 max-w-xl text-pc-muted">
-              Professional supplies you can order and get delivered across Delhi NCR.
+              Professional supplies you can order and get delivered across Delhi NCR
             </p>
           </div>
           <Link

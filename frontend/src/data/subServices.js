@@ -13,9 +13,9 @@ function detail(title, extra) {
   return {
     intro:
       extra.intro ||
-      `${title} — planned carefully for your space, with clear next steps and lasting\u00A0care.`,
+      `${title} — planned carefully for your space, with clear next steps and lasting\u00A0care`,
     highlightTitle:
-      extra.highlightTitle || 'Look Beyond Visible Pests. Target the Source.',
+      extra.highlightTitle || 'Look Beyond Visible Pests, Target the Source',
     highlightText:
       extra.highlightText ||
       'We inspect the property, explain findings, and treat the areas that matter for lasting\u00A0results.',
@@ -44,7 +44,7 @@ function detail(title, extra) {
       'Clear clutter around treatment zones if you can',
       'Share photos ahead of the visit when possible',
     ],
-    formTitle: extra.formTitle || `Let's Discuss This Service.`,
+    formTitle: extra.formTitle || `Let's Discuss This Service`,
     formMessageLabel:
       extra.formMessageLabel ||
       'What Signs of Pest Infestation Have You Observed?',
@@ -128,7 +128,7 @@ export const serviceGroups = [
         'A targeted cockroach management treatment designed to address infestation in residential and commercial spaces through strategic application and effective pest control measures.',
         ['Residential', 'Commercial', 'Industrial', 'Offices'],
         {
-          highlightTitle: 'Look Beyond Visible Pests. Target the Source.',
+          highlightTitle: 'Look Beyond Visible Pests, Target the Source',
           products: [
             'General residual spray',
             'Cockroach gel bait',
@@ -146,7 +146,7 @@ export const serviceGroups = [
         'A specialised cockroach control solution that targets hiding and breeding areas, helping reduce pest activity and maintain cleaner, more hygienic indoor environments.',
         ['Residential', 'Commercial', 'Industrial', 'Offices'],
         {
-          highlightTitle: 'Look Beyond Visible Pests. Target the Source.',
+          highlightTitle: 'Look Beyond Visible Pests, Target the Source',
           products: [
             'Residual spray concentrate',
             'Crack & crevice gel',

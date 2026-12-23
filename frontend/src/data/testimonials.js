@@ -54,7 +54,7 @@ export const testimonialLetters = [
     id: 'disciplined-team',
     title: 'Disciplined & Efficient Team',
     category: 'excellence',
-    src: img('Disciplined & Efficient Team_page-0001.jpg'),
+    src: img('Disciplined and Efficient Team_page-0001.jpg'),
   },
   {
     id: 'timely-delivery',
@@ -66,7 +66,7 @@ export const testimonialLetters = [
     id: 'kundan-lal',
     title: 'Kundan Lal & Sons',
     category: 'letters',
-    src: img('Kundan lal & sons - Testimonial_page-0001.jpg'),
+    src: img('Kundan lal and sons - Testimonial_page-0001.jpg'),
   },
   {
     id: 'tanvi-sangal',

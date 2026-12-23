@@ -1,6 +1,7 @@
 
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Check } from 'lucide-react'
+import BannerHeading, { BannerSub } from '../BannerHeading'
 import StepIndicator from './StepIndicator'
 import ServiceEnquiryForm from './ServiceEnquiryForm'
 
@@ -73,13 +74,15 @@ export default function ServiceDetailLayout({
                 .join(' · ')}
             </p>
           ) : null}
-          <h1 className="text-[28px] font-extrabold leading-[120%] tracking-[-0.03em] capitalize sm:text-[40px] lg:text-[48px]">
-            {title || 'Find The Right Pest Solution'}
-          </h1>
+          <BannerHeading
+            text={title || 'Find The Right Pest Solution'}
+            align="center"
+            className="mt-1"
+          />
 
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85 sm:mt-3 sm:text-base">
-            From your home or business, find the right solution for your space.
-          </p>
+          <BannerSub align="center">
+            From your home or business, find the right solution for your space
+          </BannerSub>
         </div>
       </section>
 

@@ -26,7 +26,7 @@ export default function PlayStoreBadge({
           ? `flex-col gap-2 ${centered ? 'items-center' : 'items-start'}`
           : 'items-center gap-3'
       } ${className}`}
-      aria-label="Download PestCure® app on Google Play"
+      aria-label="Download Pest Cure® app on Google Play"
     >
       {showCopy ? (
         <div className={`min-w-0 ${centered || !stacked ? 'text-center' : 'text-left'}`}>

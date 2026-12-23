@@ -1,5 +1,6 @@
 import About from '../components/About'
 import Spaces from '../components/Spaces'
+import WhyChoose from '../components/WhyChoose'
 import Services from '../components/Services'
 import HomeProducts from '../components/HomeProducts'
 import Process from '../components/Process'
@@ -20,6 +21,9 @@ export default function HomePage() {
       </ScrollReveal>
       <ScrollReveal delay={40}>
         <Spaces />
+      </ScrollReveal>
+      <ScrollReveal delay={40}>
+        <WhyChoose />
       </ScrollReveal>
       <ScrollReveal delay={40}>
         <Services />

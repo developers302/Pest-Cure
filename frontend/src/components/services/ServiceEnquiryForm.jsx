@@ -20,9 +20,10 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
     e.preventDefault()
     const next = {}
     if (!isValidName(form.name)) next.name = 'Enter a valid name'
-    if (!isValidEmail(form.email)) next.email = 'Enter a valid email'
     if (!isValidPhone(form.phone)) next.phone = 'Enter 10-digit phone'
-    if (!form.message.trim()) next.message = 'Message is required'
+    if (form.email.trim() && !isValidEmail(form.email)) {
+      next.email = 'Enter a valid email'
+    }
     setErrors(next)
     if (Object.keys(next).length) return
 
@@ -35,7 +36,7 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
         name: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone,
-        message: form.message.trim(),
+        message: form.message.trim() || `Enquiry about ${serviceTitle}`,
         meta: { service: serviceTitle },
       })
       setForm({ name: '', email: '', phone: '', message: '' })
@@ -54,6 +55,9 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
       </h3>
       <p className="mt-1 text-sm text-pc-muted">
         Enquire about <span className="font-semibold">{serviceTitle}</span>
+      </p>
+      <p className="mt-2 text-xs text-pc-muted">
+        <span className="text-red-500">*</span> Name and phone are required
       </p>
 
       <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
@@ -74,12 +78,12 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
             className={fieldClass}
           />
           {errors.name ? (
-            <p className="mt-1 text-xs text-red-600">{errors.name}</p>
+            <p className="mt-1 text-xs font-normal text-red-600">{errors.name}</p>
           ) : null}
         </div>
         <div>
           <label className="mb-1.5 block text-sm font-semibold text-pc-forest-text">
-            Email <span className="text-red-500">*</span>
+            Email <span className="text-pc-muted font-normal">(optional)</span>
           </label>
           <input
             type="email"
@@ -89,7 +93,7 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
             className={fieldClass}
           />
           {errors.email ? (
-            <p className="mt-1 text-xs text-red-600">{errors.email}</p>
+            <p className="mt-1 text-xs font-normal text-red-600">{errors.email}</p>
           ) : null}
         </div>
         <div>
@@ -108,12 +112,13 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
             className={fieldClass}
           />
           {errors.phone ? (
-            <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
+            <p className="mt-1 text-xs font-normal text-red-600">{errors.phone}</p>
           ) : null}
         </div>
         <div>
           <label className="mb-1.5 block text-sm font-semibold text-pc-forest-text">
-            {detail.formMessageLabel} <span className="text-red-500">*</span>
+            {detail.formMessageLabel}{' '}
+            <span className="text-pc-muted font-normal">(optional)</span>
           </label>
           <textarea
             rows={4}
@@ -122,12 +127,9 @@ export default function ServiceEnquiryForm({ detail, serviceTitle }) {
             placeholder={detail.formMessagePlaceholder}
             className={`${fieldClass} resize-none`}
           />
-          {errors.message ? (
-            <p className="mt-1 text-xs text-red-600">{errors.message}</p>
-          ) : null}
         </div>
         {errors.form ? (
-          <p className="text-sm text-red-600">{errors.form}</p>
+          <p className="text-sm font-normal text-red-600">{errors.form}</p>
         ) : null}
         {success ? (
           <p className="rounded-xl bg-pc-mint px-3 py-2 text-sm font-semibold text-pc-forest-text">

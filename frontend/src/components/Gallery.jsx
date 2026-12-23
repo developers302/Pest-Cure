@@ -10,10 +10,10 @@ export default function Gallery() {
         <div className="mb-8">
           <p className="pc-eyebrow">Our Gallery</p>
           <h2 className="pc-heading">
-            A Closer Look at Our Commitment in Action.
+            A closer look at our commitment in action
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-pc-muted sm:text-base">
-            A look at the work that goes into cleaner, healthier spaces.
+            A look at the work that goes into cleaner, healthier spaces
           </p>
         </div>
 
@@ -23,7 +23,7 @@ export default function Gallery() {
               <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-pc-forest/10 bg-pc-mint shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                 <img
                   src={src}
-                  alt={`PestCure® field work ${index + 1}`}
+                  alt={`Pest Cure® field work ${index + 1}`}
                   className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
                   loading="lazy"
                 />

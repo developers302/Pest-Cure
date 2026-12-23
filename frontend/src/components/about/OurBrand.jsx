@@ -10,11 +10,11 @@ export default function OurBrand() {
           <div>
             {/* <p className="pc-eyebrow">Our Brand</p> */}
 
-            <h2 className="pc-heading">Safe. Eco-friendly. Effective.</h2>
+            <h2 className="pc-heading">Safe, Eco-friendly, Effective</h2>
 
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-pc-body">
               <p>
-                At PestCure®, we see protection as a responsibility that goes
+                At Pest Cure®, we see protection as a responsibility that goes
                 beyond pest management. Every home and workplace deserves
                 thoughtful care, dependable solutions, and an environment where
                 people feel secure.
@@ -31,14 +31,14 @@ export default function OurBrand() {
 
             <div className="mt-8 flex items-center gap-2 text-pc-green">
               <ShieldCheck className="h-5 w-5" strokeWidth={2} />
-              <p className="font-bold">Healthier spaces. Thoughtful care.</p>
+              <p className="font-bold">Healthier spaces, Thoughtful care</p>
             </div>
           </div>
 
           <div className="overflow-hidden rounded-3xl">
             <img
               src={dummy.aboutTeam}
-              alt="PestCure® team"
+              alt="Pest Cure® team"
               className="aspect-[4/3] w-full object-cover"
             />
           </div>

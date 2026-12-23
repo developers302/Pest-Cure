@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import BannerHeading, { BannerSub } from '../components/BannerHeading'
 import ClientLogo from '../components/ClientLogo'
 import ScrollReveal from '../components/ScrollReveal'
 import { clientCategories } from '../data/clients'
@@ -31,13 +32,14 @@ export default function ClientsPage() {
           <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-pc-green">
             Our Clients
           </p>
-          <h1 className="mt-3 text-[36px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
-            We Safeguard the Spaces Our Partners Count On.
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-white/85 sm:text-lg">
-            Trusted across industries — from banking and healthcare to hospitality
-            and government.
-          </p>
+          <BannerHeading
+            text="We Safeguard the Spaces Our Partners Count On"
+            align="center"
+            className="mt-3"
+          />
+          <BannerSub align="center">
+            Trusted across industries — from banking and healthcare to hospitality and government
+          </BannerSub>
         </div>
       </section>
 
@@ -70,8 +72,8 @@ export default function ClientsPage() {
               </h2>
               <p className="mt-2 text-pc-muted">
                 {active === ALL_ID
-                  ? 'Trusted partners across every sector we serve.'
-                  : 'Trusted partners across this sector.'}
+                  ? 'Trusted partners across every sector we serve'
+                  : 'Trusted partners across this sector'}
               </p>
             </div>
           </div>

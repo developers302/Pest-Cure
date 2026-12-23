@@ -5,7 +5,7 @@ export default function FutureGoals() {
     <section className="bg-white">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <p className="pc-eyebrow">Future Goals</p>
-        <h2 className="pc-heading">Looking ahead. Growing with care.</h2>
+        <h2 className="pc-heading">Looking ahead, Growing with care</h2>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {futureGoals.map((goal) => (

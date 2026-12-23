@@ -1,7 +1,7 @@
 import { api } from './api'
 
 /**
- * Saves enquiry in admin. Backend SMTP emails PestCure®
+ * Saves enquiry in admin. Backend SMTP emails Pest Cure®
  * (career → hrhead@ + CC info@, others → info@).
  */
 export async function saveEnquiry(payload) {

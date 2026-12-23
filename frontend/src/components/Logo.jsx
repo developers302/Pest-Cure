@@ -5,7 +5,7 @@ export default function Logo({ className = '' }) {
     <div className={`flex items-center ${className}`}>
       <img
         src={LOGO_SRC}
-        alt="PestCure® — Rest Assured"
+        alt="Pest Cure® — Rest Assured"
         className="h-16 w-auto object-contain sm:h-[4.25rem] lg:h-[4.75rem]"
       />
     </div>

@@ -57,7 +57,7 @@ export default function ShopProductsPage() {
           <p className="pc-eyebrow-light">Shop</p>
           <h1 className="pc-heading-light mt-2">Our Products</h1>
           <p className="mx-auto mt-3 max-w-2xl text-white/85">
-            Professional pest-care products for homes and businesses.
+            Professional pest-care products for homes and businesses
           </p>
         </div>
       </section>

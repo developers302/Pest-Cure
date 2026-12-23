@@ -13,12 +13,12 @@ export default function Clients() {
           <p className="pc-eyebrow">Our Clients</p>
 
           <h2 className="pc-heading">
-            We Safeguard the Spaces Our Partners Count On.
+            We safeguard the spaces our partners count on
           </h2>
 
           <p className="mt-3 max-w-2xl text-pc-muted">
             Serving organisations across industries, with solutions shaped
-            around their needs.
+            around their needs
           </p>
         </div>
 

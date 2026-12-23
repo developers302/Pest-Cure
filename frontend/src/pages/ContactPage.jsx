@@ -24,21 +24,21 @@ const enquiryTypes = [
     id: 'service',
     label: 'Service Enquiry',
     icon: Home,
-    title: 'Tell Us What You Need.',
+    title: 'Tell Us What You Need',
     button: 'Send Service Enquiry',
   },
   {
     id: 'job',
     label: 'Job Application',
     icon: Briefcase,
-    title: 'Tell Us About Yourself.',
+    title: 'Tell Us About Yourself',
     button: 'Send Job Application',
   },
   {
     id: 'business',
     label: 'Business Enquiry',
     icon: Handshake,
-    title: 'Tell Us About Your Idea.',
+    title: 'Tell Us About Your Idea',
     button: 'Send Business Enquiry',
   },
 ]
@@ -84,20 +84,10 @@ export default function ContactPage() {
     e.preventDefault()
     const nextErrors = {}
     if (!isValidName(form.name)) nextErrors.name = 'Enter a valid name'
-    if (!isValidEmail(form.email)) nextErrors.email = 'Enter a valid email'
     if (!isValidPhone(form.phone)) nextErrors.phone = 'Enter 10-digit phone'
-    if (!form.message.trim()) nextErrors.message = 'Message is required'
-    if (!form.agree) nextErrors.agree = 'Please agree to continue'
-    if (type === 'service' && !form.service) nextErrors.service = 'Select a service'
-    if (type === 'service' && !form.location.trim())
-      nextErrors.location = 'Location is required'
-    if (type === 'job' && !form.role.trim()) nextErrors.role = 'Role is required'
-    if (type === 'job' && !form.location.trim())
-      nextErrors.location = 'Location is required'
-    if (type === 'business' && !form.company.trim())
-      nextErrors.company = 'Company is required'
-    if (type === 'business' && !form.location.trim())
-      nextErrors.location = 'Location is required'
+    if (form.email.trim() && !isValidEmail(form.email)) {
+      nextErrors.email = 'Enter a valid email'
+    }
 
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) return
@@ -187,16 +177,16 @@ export default function ContactPage() {
             <div className="mt-8 overflow-hidden rounded-2xl">
               <img
                 src={dummy.aboutTeam}
-                alt="PestCure® Team"
+                alt="Pest Cure® Team"
                 className="aspect-[16/10] w-full object-cover"
               />
             </div>
 
             <p className="mt-5 text-base font-bold text-pc-green">
-              Real People. Thoughtful Care.
+              Real People, Thoughtful Care
             </p>
             <p className="mt-1 text-sm leading-relaxed text-pc-muted">
-              Protecting Homes &amp; Businesses Since 2001. Pan India Presence.
+              Protecting Homes &amp; Businesses Since 2001, Pan India Presence
             </p>
           </div>
           </ScrollReveal>
@@ -234,7 +224,7 @@ export default function ContactPage() {
                 {active.title}
               </h3>
               <p className="text-xs text-pc-muted">
-                <span className="text-red-500">*</span> Required Fields
+                <span className="text-red-500">*</span> Name and phone required
               </p>
             </div>
 
@@ -251,13 +241,13 @@ export default function ContactPage() {
                   className={fieldClass}
                 />
                 {errors.name ? (
-                  <p className="mt-1 text-xs text-red-600">{errors.name}</p>
+                  <p className="mt-1 text-xs font-normal text-red-600">{errors.name}</p>
                 ) : null}
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <Label required>Email Address</Label>
+                  <Label>Email Address (optional)</Label>
                   <input
                     type="email"
                     placeholder="you@email.com"
@@ -266,7 +256,7 @@ export default function ContactPage() {
                     className={fieldClass}
                   />
                   {errors.email ? (
-                    <p className="mt-1 text-xs text-red-600">{errors.email}</p>
+                    <p className="mt-1 text-xs font-normal text-red-600">{errors.email}</p>
                   ) : null}
                 </div>
                 <div>
@@ -281,7 +271,7 @@ export default function ContactPage() {
                     className={fieldClass}
                   />
                   {errors.phone ? (
-                    <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
+                    <p className="mt-1 text-xs font-normal text-red-600">{errors.phone}</p>
                   ) : null}
                 </div>
               </div>
@@ -289,7 +279,7 @@ export default function ContactPage() {
               {type === 'service' ? (
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <Label required>Service Needed</Label>
+                    <Label>Service Needed (optional)</Label>
                     <select
                       value={form.service}
                       onChange={(e) => setField('service', e.target.value)}
@@ -309,7 +299,7 @@ export default function ContactPage() {
                     ) : null}
                   </div>
                   <div>
-                    <Label required>Location</Label>
+                    <Label>Location (optional)</Label>
                     <input
                       type="text"
                       placeholder="City / Area"
@@ -318,7 +308,7 @@ export default function ContactPage() {
                       className={fieldClass}
                     />
                     {errors.location ? (
-                      <p className="mt-1 text-xs text-red-600">{errors.location}</p>
+                      <p className="mt-1 text-xs font-normal text-red-600">{errors.location}</p>
                     ) : null}
                   </div>
                 </div>
@@ -327,7 +317,7 @@ export default function ContactPage() {
               {type === 'job' ? (
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <Label required>Role Interested In</Label>
+                    <Label>Role Interested In (optional)</Label>
                     <input
                       type="text"
                       placeholder="E.g. Field Technician"
@@ -340,7 +330,7 @@ export default function ContactPage() {
                     ) : null}
                   </div>
                   <div>
-                    <Label required>Location</Label>
+                    <Label>Location (optional)</Label>
                     <input
                       type="text"
                       placeholder="Preferred City"
@@ -349,7 +339,7 @@ export default function ContactPage() {
                       className={fieldClass}
                     />
                     {errors.location ? (
-                      <p className="mt-1 text-xs text-red-600">{errors.location}</p>
+                      <p className="mt-1 text-xs font-normal text-red-600">{errors.location}</p>
                     ) : null}
                   </div>
                 </div>
@@ -358,7 +348,7 @@ export default function ContactPage() {
               {type === 'business' ? (
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <Label required>Company Name</Label>
+                    <Label>Company Name (optional)</Label>
                     <input
                       type="text"
                       placeholder="Your Company"
@@ -367,11 +357,11 @@ export default function ContactPage() {
                       className={fieldClass}
                     />
                     {errors.company ? (
-                      <p className="mt-1 text-xs text-red-600">{errors.company}</p>
+                      <p className="mt-1 text-xs font-normal text-red-600">{errors.company}</p>
                     ) : null}
                   </div>
                   <div>
-                    <Label required>Location</Label>
+                    <Label>Location (optional)</Label>
                     <input
                       type="text"
                       placeholder="City / Region"
@@ -380,14 +370,14 @@ export default function ContactPage() {
                       className={fieldClass}
                     />
                     {errors.location ? (
-                      <p className="mt-1 text-xs text-red-600">{errors.location}</p>
+                      <p className="mt-1 text-xs font-normal text-red-600">{errors.location}</p>
                     ) : null}
                   </div>
                 </div>
               ) : null}
 
               <div>
-                <Label required>Message</Label>
+                <Label>Message (optional)</Label>
                 <textarea
                   rows={5}
                   value={form.message}
@@ -414,15 +404,15 @@ export default function ContactPage() {
                   className="mt-1 h-4 w-4 shrink-0 rounded border-black/20 text-pc-green accent-pc-green"
                 />
                 <span>
-                  I Agree To PestCure® Using My Details To Contact Me About This
+                  I Agree To Pest Cure® Using My Details To Contact Me About This
                   Enquiry. Please Do Not Include Sensitive Personal Information.
                 </span>
               </label>
               {errors.agree ? (
-                <p className="text-xs text-red-600">{errors.agree}</p>
+                <p className="text-xs font-normal text-red-600">{errors.agree}</p>
               ) : null}
               {errors.form ? (
-                <p className="text-sm text-red-600">{errors.form}</p>
+                <p className="text-sm font-normal text-red-600">{errors.form}</p>
               ) : null}
               {success ? (
                 <p className="rounded-xl bg-pc-mint px-3 py-2 text-sm font-semibold text-pc-forest-text">

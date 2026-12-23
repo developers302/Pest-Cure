@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ChevronDown, Search } from 'lucide-react'
+import BannerHeading, { BannerSub } from '../components/BannerHeading'
 import ScrollReveal from '../components/ScrollReveal'
 import { api } from '../lib/api'
 
@@ -44,10 +45,10 @@ export default function FaqsPage() {
       <section className="bg-pc-forest-deep text-white">
         <div className="mx-auto max-w-7xl px-4 py-8 text-center sm:px-6 sm:py-10 lg:px-8">
           <p className="pc-eyebrow-light">Help</p>
-          <h1 className="pc-heading-light mt-2">FAQs</h1>
-          <p className="mx-auto mt-3 max-w-2xl text-white/85">
-            Answers about products, services and how PestCure® works.
-          </p>
+          <BannerHeading text="FAQs" align="center" className="mt-2" />
+          <BannerSub align="center">
+            Answers about products, services and how Pest Cure® works
+          </BannerSub>
         </div>
       </section>
 

@@ -119,11 +119,27 @@ img {
 /* Shared section typography — match home page */
 @layer components {
   .pc-eyebrow {
-    @apply text-sm font-extrabold uppercase tracking-[0.18em] sm:text-base;
+    @apply inline-block text-base font-extrabold uppercase tracking-[0.18em] sm:text-lg;
     background-image: var(--pc-gold-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  .pc-eyebrow::after {
+    content: '';
+    display: block;
+    margin-top: 0.25rem;
+    height: 2px;
+    width: 100%;
+    background-image: var(--pc-gold-gradient);
+    border-radius: 1px;
+  }
+
+  .pc-eyebrow.text-center {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
   }
 
   .pc-eyebrow-light {
@@ -131,7 +147,7 @@ img {
   }
 
   .pc-heading {
-    @apply mt-2 text-[22px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] sm:mt-3 sm:text-[32px] lg:whitespace-nowrap lg:text-[42px];
+    @apply mt-2 text-[20px] font-extrabold leading-[125%] tracking-[-0.03em] sm:mt-3 sm:text-[26px] lg:text-[30px];
     background-image: var(--pc-gold-gradient);
     -webkit-background-clip: text;
     background-clip: text;
@@ -139,11 +155,11 @@ img {
   }
 
   .pc-heading-dark {
-    @apply mt-2 text-[22px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-pc-forest-text sm:mt-3 sm:text-[32px] lg:whitespace-nowrap lg:text-[42px];
+    @apply mt-2 text-[20px] font-extrabold leading-[125%] tracking-[-0.03em] text-pc-forest-text sm:mt-3 sm:text-[26px] lg:text-[30px];
   }
 
   .pc-heading-light {
-    @apply mt-2 text-[22px] font-extrabold capitalize leading-[120%] tracking-[-0.03em] text-white sm:mt-3 sm:text-[32px] lg:whitespace-nowrap lg:text-[42px];
+    @apply mt-2 text-[20px] font-extrabold leading-[125%] tracking-[-0.03em] text-white sm:mt-3 sm:text-[26px] lg:text-[30px];
   }
 
   .pc-sub {

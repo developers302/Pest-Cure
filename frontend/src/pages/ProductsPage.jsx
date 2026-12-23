@@ -37,7 +37,7 @@ export default function ProductsPage() {
         <h1 className="pc-heading">Something useful is on the way</h1>
         <p className="pc-sub max-w-xl">
           We&apos;re preparing our products catalogue — clear options for homes
-          and businesses, with the same care you trust from Pestcure.
+          and businesses, with the same care you trust from Pest Cure
         </p>
 
         <div className="mt-10 w-full max-w-md">

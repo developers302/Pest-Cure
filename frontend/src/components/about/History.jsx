@@ -20,7 +20,7 @@ const milestones = [
   },
   {
     year: '2014',
-    title: 'What Challenged Us, Ultimately Shaped Us.',
+    title: 'What Challenged Us, Ultimately Shaped Us',
     text: 'A journey that tested our strength, shaped our perspective and strengthened our resolve.',
   },
   {
@@ -31,11 +31,11 @@ const milestones = [
   {
     year: '2016',
     title: 'North India Expansion',
-    text: 'From Delhi NCR, PestCure® is now available in 5 more states in North India.',
+    text: 'From Delhi NCR, Pest Cure® is now available in 5 more states in North India.',
   },
   {
     year: '2019–21',
-    title: 'Contribution to National Resilience.',
+    title: 'Contribution to National Resilience',
     text: 'Supported COVID-19 patients and extended essential services to government departments during the pandemic.',
   },
   {
@@ -274,7 +274,7 @@ export default function History() {
               </h2>
 
               <p className="mt-2 text-base text-white/65">
-                Every milestone has shaped the PestCure® we are today.
+                Every milestone has shaped the Pest Cure® we are today
               </p>
             </div>
 
@@ -323,7 +323,7 @@ export default function History() {
                 </span>
               </div>
 
-              {/* Animated Pestcure logo on road */}
+              {/* Animated Pest Cure logo on road */}
               <div
                 className="pointer-events-none absolute z-40 flex h-[36px] items-center justify-center"
                 style={{
@@ -334,8 +334,8 @@ export default function History() {
                 }}
               >
                 <img
-  src="/home/Pestcure-white-logo.png"
-  alt="PestCure®"
+  src="/home/pestcure-white-logo.png"
+  alt="Pest Cure®"
   className="h-[54px] w-full object-contain drop-shadow-[0_0_16px_rgba(0,173,58,0.85)]"
 />
               </div>
@@ -510,7 +510,7 @@ export default function History() {
             </h2>
 
             <p className="mt-3 text-base leading-relaxed text-white/75">
-              Every milestone has shaped the PestCure® we are today.
+              Every milestone has shaped the Pest Cure® we are today
             </p>
           </div>
 

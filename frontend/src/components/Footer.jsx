@@ -153,7 +153,7 @@ export default function Footer() {
 
         <div className="mt-8 border-t border-white/25 pt-6">
           <p className="text-sm text-white/80 sm:text-[15px]">
-            © Pestcure. All rights reserved.{' '}
+            © Pest Cure. All rights reserved.{' '}
             <span className="text-white/50">·</span> Design and developed by{' '}
             <a
               href="https://theinsynccircle.com"

@@ -10,7 +10,7 @@ export default function SpaceStep({ onSelect }) {
           Where Do You Need Pest Control?
         </h2>
         <p className="mt-2 text-sm text-pc-muted sm:text-base">
-          Choose the kind of space to get started.
+          Choose the kind of space to get started
         </p>
       </div>
 

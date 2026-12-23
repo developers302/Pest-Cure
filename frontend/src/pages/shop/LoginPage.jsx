@@ -76,22 +76,22 @@ export default function LoginPage() {
               <h2 className="max-w-sm text-4xl font-extrabold leading-tight">
                 Welcome back to
                 <span className="block text-[#b9edc7]">
-                  PestCure® Shop
+                  Pest Cure® Shop
                 </span>
               </h2>
 
               <p className="mt-5 max-w-sm text-sm leading-6 text-white/75">
                 Login to manage your cart, check your orders and continue
-                shopping with Pestcure.
+                shopping with Pest Cure
               </p>
             </div>
 
             <div className="relative z-10 rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
               <p className="text-sm font-medium">
-                Safe. Simple. Reliable.
+                Safe, Simple, Reliable
               </p>
               <p className="mt-1 text-xs text-white/65">
-                Your account and shopping experience in one place.
+                Your account and shopping experience in one place
               </p>
             </div>
           </div>
@@ -109,7 +109,7 @@ export default function LoginPage() {
               </h1>
 
               <p className="mt-2 text-sm text-gray-500">
-                Sign in to continue to your account.
+                Sign in to continue to your account
               </p>
             </div>
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Link2, Share2 } from 'lucide-react'
+import BannerHeading from '../components/BannerHeading'
 import { getPostBySlug } from '../data/blog'
 import { phones } from '../data/content'
 import { api } from '../lib/api'
@@ -39,7 +40,7 @@ export default function BlogDetailPage() {
   useEffect(() => {
     if (!post) return
     const previous = document.title
-    document.title = post.metaTitle || `${post.title} | PestCure®`
+    document.title = post.metaTitle || `${post.title} | Pest Cure®`
     let tag = document.querySelector('meta[name="description"]')
     if (!tag) {
       tag = document.createElement('meta')
@@ -77,9 +78,7 @@ export default function BlogDetailPage() {
             {post.categoryLabel}
           </span>
 
-          <h1 className="pc-heading-light mx-auto mt-5 max-w-none text-3xl sm:text-4xl lg:whitespace-nowrap lg:text-5xl">
-            {post.title}
-          </h1>
+          <BannerHeading text={post.title} align="center" className="mt-5" />
         </div>
       </section>
 
@@ -154,7 +153,7 @@ export default function BlogDetailPage() {
               </h3>
               <p className="mt-2 text-sm text-white/80">
                 Book a Free Inspection — Our Team Will Assess Your Space And
-                Recommend The Right Next Step.
+                Recommend The Right Next Step
               </p>
               <Link
                 to="/contact"
@@ -178,7 +177,7 @@ export default function BlogDetailPage() {
                   Get One Field Note A Month
                 </h3>
                 <p className="mt-2 text-sm text-white/80">
-                  Practical Pest Tips From Our Technicians — No Spam.
+                  Practical Pest Tips From Our Technicians — No Spam
                 </p>
 
                 <form

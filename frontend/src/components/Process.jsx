@@ -7,16 +7,16 @@ export default function Process() {
     <section id="process" className="bg-pc-sage">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <div>
-          <p className="pc-eyebrow text-base sm:text-lg">
-            Our Process
+          <p className="pc-eyebrow">
+            Our process
           </p>
 
           <h2 className="pc-heading">
-            A Structured Process From First Contact to Final Follow-Up
+          Structured Process - First Call To Solution 
           </h2>
 
           <p className="mt-3 max-w-2xl text-pc-muted">
-            Seven thoughtful steps to a healthier, pest-free environment.
+          Discover how Team PestCure handles every inquiry, with a structured & step-by-step approach
           </p>
         </div>
 
@@ -36,11 +36,11 @@ export default function Process() {
               </div>
 
               <p className="font-bold">
-              Personal Care + Personal Attention = Happy You
+              Personal Attention + Personal Care = Happy YOU
               </p>
 
               <p className="mt-1 text-sm text-white/75">
-                The right solution starts with understanding your space.
+                The right solution starts with understanding your space
               </p>
             </div>
           </div>

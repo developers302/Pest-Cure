@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import BannerHeading, { BannerSub } from '../components/BannerHeading'
 import { galleryImages } from '../data/content'
 import ScrollReveal from '../components/ScrollReveal'
 
@@ -8,10 +9,10 @@ export default function GalleryPage() {
       <section className="bg-pc-forest-deep text-white">
         <div className="mx-auto max-w-7xl px-4 py-8 text-center sm:px-6 sm:py-10 lg:px-8">
           <p className="pc-eyebrow-light">Our Gallery</p>
-          <h1 className="pc-heading-light mt-2">All Images</h1>
-          <p className="mx-auto mt-3 max-w-2xl text-white/85">
-            A closer look at PestCure® in action — field work, team moments and shared wins.
-          </p>
+          <BannerHeading text="All Images" align="center" className="mt-2" />
+          <BannerSub align="center">
+            A closer look at Pest Cure® in action — field work, team moments and shared wins
+          </BannerSub>
         </div>
       </section>
 
@@ -22,7 +23,7 @@ export default function GalleryPage() {
               Full gallery
             </h2>
             <p className="mt-2 text-sm text-pc-muted sm:text-base">
-              Browse every image from our home and careers galleries.
+              Browse every image from our home and careers galleries
             </p>
           </div>
           <Link
@@ -39,7 +40,7 @@ export default function GalleryPage() {
               <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-pc-forest/10 bg-pc-mint shadow-sm">
                 <img
                   src={src}
-                  alt={`PestCure® gallery ${index + 1}`}
+                  alt={`Pest Cure® gallery ${index + 1}`}
                   className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                   loading="lazy"
                 />

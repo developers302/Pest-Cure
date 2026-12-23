@@ -111,7 +111,7 @@ export default function AccountPage() {
                 My Account
               </h1>
               <p className="mt-2 text-sm text-[#6B7D70] sm:text-base">
-                Manage your profile and keep track of your orders.
+                Manage your profile and keep track of your orders
               </p>
             </div>
 

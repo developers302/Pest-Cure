@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
+import BannerHeading, { BannerSub } from '../components/BannerHeading'
 import ScrollReveal from '../components/ScrollReveal'
 import ServiceIcon from '../components/services/ServiceIcons'
 import { serviceGroups } from '../data/subServices'
@@ -19,13 +20,14 @@ export default function AllServicesPage() {
           <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-pc-green">
             All Services
           </p>
-          <h1 className="mt-3 text-[32px] font-extrabold leading-[120%] tracking-[-0.03em] sm:text-[44px] lg:text-[52px]">
-            Every PestCure® Service In One Place
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-white/85">
-            Choose a main service, open the list of options, then tap any
-            sub-service for full details.
-          </p>
+          <BannerHeading
+            text="Every Pest Cure® Service In One Place"
+            align="center"
+            className="mt-3"
+          />
+          <BannerSub align="center">
+            Choose a main service, open the list of options, then tap any sub-service for full details
+          </BannerSub>
         </div>
       </section>
 

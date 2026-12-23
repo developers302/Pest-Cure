@@ -108,33 +108,34 @@ export default function Header() {
       >
         <div className="border-b border-[#E7EEE8] bg-white shadow-[0_4px_20px_rgba(0,40,20,0.05)]">
 
-          <div className="mx-auto flex h-[76px] max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+          {/* HEADER CONTAINER */}
+          <div className="mx-auto flex h-[84px] w-full max-w-[1600px] items-center gap-5 px-5 sm:px-7 lg:gap-7 lg:px-10 xl:px-12">
 
-            {/* LOGO → gateway */}
+            {/* LOGO - LEFT */}
             <Link
               to="/"
               onClick={closeSidebar}
               className="flex shrink-0 items-center"
-              aria-label="PestCure® gateway"
+              aria-label="Pest Cure® gateway"
             >
               <Logo />
             </Link>
 
-            {/* CENTER SEARCH BAR */}
-            <div className="hidden min-w-0 flex-1 justify-center px-5 md:flex">
-              <ServiceSearch
-                className="w-full max-w-[460px]"
-                compact
-              />
-            </div>
+            {/* WIDER SEARCH BAR - ORIGINAL HEIGHT */}
+            <div className="hidden min-w-0 flex-1 justify-center px-3 lg:flex lg:px-5">
+  <ServiceSearch
+    className="w-full max-w-[680px] [&_input]:!h-[25px]"
+    compact
+  />
+</div>
 
             {/* RIGHT ACTIONS */}
-            <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 lg:gap-5">
+            <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 lg:gap-4 xl:gap-5">
 
               {/* PHONE */}
               <a
                 href={`tel:${phones[0].replace(/\s|-/g, '')}`}
-                className="hidden items-center gap-2 whitespace-nowrap text-sm font-bold text-[#164C2D] transition hover:text-[#0B9B4A] lg:flex"
+                className="hidden items-center gap-2 whitespace-nowrap text-sm font-bold text-[#164C2D] transition hover:text-[#0B9B4A] xl:flex"
               >
                 <PhoneCall size={19} strokeWidth={2} />
                 {phones[0]}
@@ -156,6 +157,7 @@ export default function Header() {
                 )}
               </Link>
 
+              {/* LOGIN / ACCOUNT */}
               {user ? (
                 <Link
                   to="/account"
@@ -176,7 +178,7 @@ export default function Header() {
                 </Link>
               )}
 
-              {/* HAMBURGER MENU */}
+              {/* MENU - RIGHT */}
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
@@ -217,7 +219,7 @@ export default function Header() {
         {/* SIDEBAR HEADER */}
         <div className="flex items-center justify-between border-b border-[#E9F0EA] px-5 py-5 sm:px-7">
 
-          <Link to="/" onClick={closeSidebar} aria-label="PestCure® gateway">
+          <Link to="/" onClick={closeSidebar} aria-label="Pest Cure® gateway">
             <Logo />
           </Link>
 
@@ -238,21 +240,21 @@ export default function Header() {
           {/* INTRO */}
           <div className="mb-6">
             <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0B9B4A]">
-              Explore PestCure®
+              Explore Pest Cure®
             </span>
 
             <h2 className="mt-2 text-3xl font-black tracking-tight text-[#123B25]">
               Discover
-              <span className="text-[#0B9B4A]"> More.</span>
+              <span className="text-[#0B9B4A]"> More</span>
             </h2>
 
             <p className="mt-2 text-sm leading-relaxed text-gray-500">
-              Professional pest control solutions for healthier and safer spaces.
+              Professional pest control solutions for healthier and safer spaces
             </p>
           </div>
 
           {/* MOBILE SEARCH */}
-          <div className="mb-6 md:hidden">
+          <div className="mb-6 lg:hidden">
             <ServiceSearch
               className="w-full"
               onNavigate={closeSidebar}
@@ -360,6 +362,7 @@ export default function Header() {
                   <UserRound size={19} />
                   Login
                 </Link>
+
                 <Link
                   to="/signup"
                   onClick={closeSidebar}
@@ -384,11 +387,11 @@ export default function Header() {
             </span>
 
             <h3 className="mt-2 text-xl font-extrabold">
-              Let's protect your space.
+              Let's protect your space
             </h3>
 
             <p className="mt-1 text-xs leading-relaxed text-white/75">
-              Talk to our experts for professional pest control assistance.
+              Talk to our experts for professional pest control assistance
             </p>
 
             <a
@@ -417,7 +420,7 @@ export default function Header() {
 
           <div className="mt-2 flex items-center justify-between">
             <span className="text-[10px] font-semibold tracking-wide text-gray-400">
-              PestCure® · SINCE 2001
+              Pest Cure® · SINCE 2001
             </span>
 
             <span className="text-[10px] font-bold text-[#0B6B3A]">
