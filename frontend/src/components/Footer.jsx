@@ -48,8 +48,7 @@ export default function Footer() {
             </Link>
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/85">
-              Professional, Eco-Friendly Pest Control. PAN INDIA Presence —
-              Since 2001
+            26 years of protecting spaces and building trust across India.
             </p>
 
             <div className="mt-6 flex flex-nowrap items-center gap-2 sm:gap-2.5">
