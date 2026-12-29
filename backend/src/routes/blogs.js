@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { Blog } from '../models/Blog.js'
 import { protect, adminOnly } from '../middleware/auth.js'
+import { plainText, sanitizeHtml } from '../utils/richText.js'
 
 const router = Router()
 
@@ -13,6 +14,13 @@ const CATEGORIES = {
   general: 'Prevention',
 }
 
+export const DUMMY_BLOG_SLUGS = [
+  'why-the-roaches-you-see-are-never-the-real-problem',
+  'termite-signs-homeowners-miss',
+  'rat-proofing-your-kitchen',
+  'bed-bugs-travel-myths',
+]
+
 function slugify(text) {
   return String(text || '')
     .toLowerCase()
@@ -21,21 +29,94 @@ function slugify(text) {
     .replace(/(^-|-$)/g, '')
 }
 
+function cleanImage(value) {
+  const src = String(value || '').trim()
+  if (!src) return ''
+  if (src.startsWith('/uploads/') || src.startsWith('/home/') || /^https?:\/\//i.test(src)) {
+    return src
+  }
+  return ''
+}
+
+function blocksFromLegacy(section) {
+  const blocks = []
+  for (const paragraph of section.paragraphs || []) {
+    const html = sanitizeHtml(paragraph)
+    if (plainText(html)) blocks.push({ type: 'paragraph', html, image: '', caption: '', items: [] })
+  }
+  const items = (section.bullets || []).map((item) => String(item).trim()).filter(Boolean)
+  if (items.length) {
+    blocks.push({ type: 'bullets', html: '', image: '', caption: '', items })
+  }
+  if (section.pullQuote) {
+    blocks.push({
+      type: 'quote',
+      html: sanitizeHtml(section.pullQuote),
+      image: '',
+      caption: '',
+      items: [],
+    })
+  }
+  return blocks
+}
+
+function cleanBlocks(section) {
+  const source = Array.isArray(section.blocks) && section.blocks.length
+    ? section.blocks
+    : blocksFromLegacy(section)
+
+  return source
+    .map((block) => {
+      const type = ['paragraph', 'image', 'bullets', 'quote'].includes(block.type)
+        ? block.type
+        : 'paragraph'
+      if (type === 'image') {
+        const image = cleanImage(block.image)
+        if (!image) return null
+        return {
+          type,
+          html: '',
+          image,
+          caption: String(block.caption || '').trim(),
+          items: [],
+        }
+      }
+      if (type === 'bullets') {
+        const items = (block.items || [])
+          .map((item) => sanitizeHtml(item))
+          .filter((item) => plainText(item))
+        if (!items.length) return null
+        return { type, html: '', image: '', caption: '', items }
+      }
+      const html = sanitizeHtml(block.html || block.text || '')
+      if (!plainText(html)) return null
+      return { type, html, image: '', caption: '', items: [] }
+    })
+    .filter(Boolean)
+}
+
 function cleanSections(sections) {
   if (!Array.isArray(sections)) return []
   return sections
-    .map((s, i) => ({
-      id: s.id || slugify(s.heading) || `section-${i + 1}`,
-      heading: String(s.heading || '').trim(),
-      paragraphs: (s.paragraphs || []).map((p) => String(p).trim()).filter(Boolean),
-      bullets: (s.bullets || []).map((p) => String(p).trim()).filter(Boolean),
-      pullQuote: String(s.pullQuote || '').trim(),
-    }))
-    .filter((s) => s.heading || s.paragraphs.length)
+    .map((s, i) => {
+      const blocks = cleanBlocks(s)
+      return {
+        id: s.id || slugify(s.heading) || `section-${i + 1}`,
+        heading: String(s.heading || '').trim(),
+        paragraphs: blocks
+          .filter((b) => b.type === 'paragraph' || b.type === 'quote')
+          .map((b) => plainText(b.html)),
+        bullets: blocks.filter((b) => b.type === 'bullets').flatMap((b) => b.items.map(plainText)),
+        pullQuote: plainText(blocks.find((b) => b.type === 'quote')?.html || ''),
+        blocks,
+      }
+    })
+    .filter((s) => s.heading || s.blocks.length)
 }
 
 function normalize(body) {
   const category = CATEGORIES[body.category] ? body.category : 'general'
+  const image = cleanImage(body.image)
   return {
     title: String(body.title || '').trim(),
     slug: slugify(body.slug || body.title),
@@ -51,14 +132,18 @@ function normalize(body) {
       }),
     readTime: String(body.readTime || '5 min read').trim(),
     author: String(body.author || 'Pest Cure Technical Team').trim(),
-    image: String(body.image || '').trim(),
-    heroImage: String(body.heroImage || body.image || '').trim(),
+    image,
+    heroImage: cleanImage(body.heroImage) || image,
     featured: Boolean(body.featured),
     isPublished: body.isPublished !== false,
     metaTitle: String(body.metaTitle || body.title || '').trim(),
     metaDescription: String(body.metaDescription || body.excerpt || '').trim(),
     sections: cleanSections(body.sections),
   }
+}
+
+export async function removeDummyBlogs() {
+  await Blog.deleteMany({ slug: { $in: DUMMY_BLOG_SLUGS } })
 }
 
 router.get('/', async (req, res) => {

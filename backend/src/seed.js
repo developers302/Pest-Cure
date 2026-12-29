@@ -5,7 +5,6 @@ import { Product } from './models/Product.js'
 import { Review } from './models/Review.js'
 import { Faq } from './models/Faq.js'
 import { Blog } from './models/Blog.js'
-import { blogPosts } from '../../src/data/blog.js'
 
 await connectDB(process.env.MONGO_URI)
 
@@ -183,17 +182,17 @@ if ((await Faq.countDocuments()) === 0) {
   console.log('Sample FAQs seeded')
 }
 
-if ((await Blog.countDocuments()) === 0) {
-  await Blog.insertMany(
-    blogPosts.map((post) => ({
-      ...post,
-      isPublished: true,
-      metaTitle: post.title,
-      metaDescription: post.excerpt,
-    })),
-  )
-  console.log('Sample blogs seeded')
-}
+await Blog.deleteMany({
+  slug: {
+    $in: [
+      'why-the-roaches-you-see-are-never-the-real-problem',
+      'termite-signs-homeowners-miss',
+      'rat-proofing-your-kitchen',
+      'bed-bugs-travel-myths',
+    ],
+  },
+})
+console.log('Dummy blogs removed')
 
 console.log('Seed complete')
 process.exit(0)

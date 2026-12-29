@@ -77,9 +77,11 @@ export default function AboutHero() {
               </span>
             </div>
 
-            <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Protecting Your Spaces
-              <span className="mt-1 block text-[#36D66C] sm:mt-2">
+            <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
+              <span className="bg-[image:var(--pc-gold-gradient)] bg-clip-text text-transparent">
+                Protecting Your Spaces
+              </span>
+              <span className="mt-1 block text-white sm:mt-2">
                 Preserving Your Peace
               </span>
             </h1>
@@ -93,7 +95,7 @@ export default function AboutHero() {
             <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-pc-green px-5 py-3 text-sm font-bold text-white shadow-lg shadow-green-950/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#008F30] sm:gap-3 sm:px-7 sm:py-3.5 sm:text-base"
+                className="group inline-flex items-center gap-2 rounded-full bg-pc-green px-5 py-3 text-sm font-bold text-white shadow-lg shadow-green-950/20 transition-all duration-300 hover:-translate-y-1 hover:brightness-105 sm:gap-3 sm:px-7 sm:py-3.5 sm:text-base"
               >
                 Get In Touch
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

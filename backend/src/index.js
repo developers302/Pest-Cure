@@ -12,7 +12,8 @@ import reviewRoutes from './routes/reviews.js'
 import faqRoutes from './routes/faqs.js'
 import orderRoutes from './routes/orders.js'
 import submissionRoutes from './routes/submissions.js'
-import blogRoutes from './routes/blogs.js'
+import blogRoutes, { removeDummyBlogs } from './routes/blogs.js'
+import uploadRoutes from './routes/uploads.js'
 import { BASE_POINT } from './utils/delivery.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -120,6 +121,7 @@ app.use('/api/faqs', faqRoutes)
 app.use('/api/orders', orderRoutes)
 app.use('/api/submissions', submissionRoutes)
 app.use('/api/blogs', blogRoutes)
+app.use('/api/uploads', uploadRoutes)
 
 // 404 handler
 app.use((req, res) => {
@@ -142,6 +144,7 @@ app.use((err, _req, res, _next) => {
 const startServer = async () => {
   try {
     await connectDB(process.env.MONGO_URI)
+    await removeDummyBlogs()
 
     app.listen(PORT, () => {
       console.log(`Pest Cure API running on port ${PORT}`)

@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import ImageUploadField from '../../components/admin/ImageUploadField'
+import RichTextEditor from '../../components/admin/RichTextEditor'
 import { api } from '../../lib/api'
+import { plainText } from '../../lib/richText'
 
 const categories = [
   { id: 'cockroach', label: 'Cockroaches' },
@@ -11,11 +14,17 @@ const categories = [
   { id: 'general', label: 'Prevention' },
 ]
 
+const emptyBlock = (type = 'paragraph') => ({
+  type,
+  html: '',
+  image: '',
+  caption: '',
+  itemsText: '',
+})
+
 const emptySection = () => ({
   heading: '',
-  paragraphs: '',
-  bullets: '',
-  pullQuote: '',
+  blocks: [emptyBlock('paragraph')],
 })
 
 const empty = {
@@ -37,6 +46,29 @@ const empty = {
 
 const field =
   'mt-1 w-full rounded-xl border border-black/10 px-3 py-2 text-sm outline-none focus:border-pc-green'
+
+function blocksFromSection(section) {
+  if (section.blocks?.length) {
+    return section.blocks.map((block) => ({
+      type: block.type || 'paragraph',
+      html: block.html || '',
+      image: block.image || '',
+      caption: block.caption || '',
+      itemsText: (block.items || []).map(plainText).join('\n'),
+    }))
+  }
+  const blocks = []
+  for (const paragraph of section.paragraphs || []) {
+    blocks.push({ ...emptyBlock('paragraph'), html: paragraph })
+  }
+  if (section.bullets?.length) {
+    blocks.push({ ...emptyBlock('bullets'), itemsText: section.bullets.join('\n') })
+  }
+  if (section.pullQuote) {
+    blocks.push({ ...emptyBlock('quote'), html: section.pullQuote })
+  }
+  return blocks.length ? blocks : [emptyBlock('paragraph')]
+}
 
 export default function AdminBlogForm() {
   const { id } = useParams()
@@ -67,9 +99,7 @@ export default function AdminBlogForm() {
           sections: (b.sections || []).length
             ? b.sections.map((s) => ({
                 heading: s.heading || '',
-                paragraphs: (s.paragraphs || []).join('\n\n'),
-                bullets: (s.bullets || []).join('\n'),
-                pullQuote: s.pullQuote || '',
+                blocks: blocksFromSection(s),
               }))
             : [emptySection()],
         })
@@ -80,12 +110,36 @@ export default function AdminBlogForm() {
   const set = (key, value) => setForm((f) => ({ ...f, [key]: value }))
 
   const setSection = (index, key, value) => {
-    setForm((f) => {
-      const sections = f.sections.map((s, i) =>
-        i === index ? { ...s, [key]: value } : s,
-      )
-      return { ...f, sections }
-    })
+    setForm((f) => ({
+      ...f,
+      sections: f.sections.map((s, i) => (i === index ? { ...s, [key]: value } : s)),
+    }))
+  }
+
+  const setBlock = (sectionIndex, blockIndex, key, value) => {
+    setForm((f) => ({
+      ...f,
+      sections: f.sections.map((section, i) => {
+        if (i !== sectionIndex) return section
+        return {
+          ...section,
+          blocks: section.blocks.map((block, j) =>
+            j === blockIndex ? { ...block, [key]: value } : block,
+          ),
+        }
+      }),
+    }))
+  }
+
+  const addBlock = (sectionIndex, type) => {
+    setForm((f) => ({
+      ...f,
+      sections: f.sections.map((section, i) =>
+        i === sectionIndex
+          ? { ...section, blocks: [...section.blocks, emptyBlock(type)] }
+          : section,
+      ),
+    }))
   }
 
   const save = async (e) => {
@@ -95,11 +149,19 @@ export default function AdminBlogForm() {
     try {
       const payload = {
         ...form,
-        sections: form.sections.map((s) => ({
-          heading: s.heading,
-          paragraphs: s.paragraphs.split(/\n\s*\n/).map((p) => p.trim()),
-          bullets: s.bullets.split('\n').map((p) => p.trim()),
-          pullQuote: s.pullQuote,
+        heroImage: form.heroImage || form.image,
+        sections: form.sections.map((section) => ({
+          heading: section.heading,
+          blocks: section.blocks.map((block) => ({
+            type: block.type,
+            html: block.html,
+            image: block.image,
+            caption: block.caption,
+            items: String(block.itemsText || '')
+              .split('\n')
+              .map((item) => item.trim())
+              .filter(Boolean),
+          })),
         })),
       }
       if (id) {
@@ -118,9 +180,14 @@ export default function AdminBlogForm() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-extrabold text-pc-forest-text">
-          {id ? 'Edit Blog' : 'Add Blog'}
-        </h1>
+        <div>
+          <h1 className="text-2xl font-extrabold text-pc-forest-text">
+            {id ? 'Edit Blog' : 'Add Blog'}
+          </h1>
+          <p className="mt-1 text-sm text-pc-muted">
+            Upload a main image, then add paragraphs, images and links in each section.
+          </p>
+        </div>
         <Link
           to="/admin/blogs"
           className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold"
@@ -172,6 +239,26 @@ export default function AdminBlogForm() {
               className={field}
             />
           </label>
+          <div className="sm:col-span-2 grid gap-4 md:grid-cols-2">
+            <ImageUploadField
+              label="Main image"
+              value={form.image}
+              onChange={(url) => {
+                setForm((f) => ({
+                  ...f,
+                  image: url,
+                  heroImage: f.heroImage && f.heroImage !== f.image ? f.heroImage : url,
+                }))
+              }}
+              hint="Shown on the blog listing and used as the banner if no separate banner is uploaded"
+            />
+            <ImageUploadField
+              label="Banner image (optional)"
+              value={form.heroImage}
+              onChange={(url) => set('heroImage', url)}
+              hint="Shown at the top of the article"
+            />
+          </div>
           <label className="text-sm">
             <span className="font-semibold">Meta title</span>
             <input
@@ -187,22 +274,6 @@ export default function AdminBlogForm() {
               value={form.metaDescription}
               onChange={(e) => set('metaDescription', e.target.value)}
               placeholder="SEO description (defaults to excerpt)"
-              className={field}
-            />
-          </label>
-          <label className="text-sm">
-            <span className="font-semibold">Card image URL</span>
-            <input
-              value={form.image}
-              onChange={(e) => set('image', e.target.value)}
-              className={field}
-            />
-          </label>
-          <label className="text-sm">
-            <span className="font-semibold">Hero image URL</span>
-            <input
-              value={form.heroImage}
-              onChange={(e) => set('heroImage', e.target.value)}
               className={field}
             />
           </label>
@@ -253,7 +324,7 @@ export default function AdminBlogForm() {
 
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-extrabold text-pc-forest-text">Sections</h2>
+            <h2 className="text-lg font-extrabold text-pc-forest-text">Article sections</h2>
             <button
               type="button"
               onClick={() =>
@@ -267,7 +338,7 @@ export default function AdminBlogForm() {
           {form.sections.map((section, index) => (
             <div
               key={index}
-              className="grid gap-3 rounded-2xl border border-black/5 bg-white p-5"
+              className="space-y-4 rounded-2xl border border-black/5 bg-white p-5"
             >
               <div className="flex items-center justify-between">
                 <p className="text-sm font-bold text-pc-forest-text">
@@ -296,32 +367,109 @@ export default function AdminBlogForm() {
                   className={field}
                 />
               </label>
-              <label className="text-sm">
-                <span className="font-semibold">Paragraphs (blank line between)</span>
-                <textarea
-                  rows={4}
-                  value={section.paragraphs}
-                  onChange={(e) => setSection(index, 'paragraphs', e.target.value)}
-                  className={field}
-                />
-              </label>
-              <label className="text-sm">
-                <span className="font-semibold">Bullets (one per line)</span>
-                <textarea
-                  rows={3}
-                  value={section.bullets}
-                  onChange={(e) => setSection(index, 'bullets', e.target.value)}
-                  className={field}
-                />
-              </label>
-              <label className="text-sm">
-                <span className="font-semibold">Pull quote (optional)</span>
-                <input
-                  value={section.pullQuote}
-                  onChange={(e) => setSection(index, 'pullQuote', e.target.value)}
-                  className={field}
-                />
-              </label>
+
+              {section.blocks.map((block, blockIndex) => (
+                <div
+                  key={blockIndex}
+                  className="space-y-3 rounded-2xl border border-black/5 bg-[#F7F9F7] p-4"
+                >
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-bold uppercase tracking-wide text-pc-muted">
+                      {block.type === 'image'
+                        ? 'Image'
+                        : block.type === 'bullets'
+                          ? 'Bullet list'
+                          : block.type === 'quote'
+                            ? 'Quote'
+                            : `Paragraph ${blockIndex + 1}`}
+                    </p>
+                    {section.blocks.length > 1 ? (
+                      <button
+                        type="button"
+                        className="text-xs font-semibold text-red-600"
+                        onClick={() =>
+                          setSection(
+                            index,
+                            'blocks',
+                            section.blocks.filter((_, i) => i !== blockIndex),
+                          )
+                        }
+                      >
+                        Remove
+                      </button>
+                    ) : null}
+                  </div>
+
+                  {block.type === 'paragraph' || block.type === 'quote' ? (
+                    <RichTextEditor
+                      value={block.html}
+                      onChange={(html) => setBlock(index, blockIndex, 'html', html)}
+                      placeholder={
+                        block.type === 'quote'
+                          ? 'Write a quote'
+                          : 'Write this paragraph. Select text and add a link if needed.'
+                      }
+                    />
+                  ) : null}
+
+                  {block.type === 'image' ? (
+                    <>
+                      <ImageUploadField
+                        label="Section image"
+                        value={block.image}
+                        onChange={(url) => setBlock(index, blockIndex, 'image', url)}
+                      />
+                      <input
+                        value={block.caption}
+                        onChange={(e) => setBlock(index, blockIndex, 'caption', e.target.value)}
+                        placeholder="Image caption (optional)"
+                        className={field}
+                      />
+                    </>
+                  ) : null}
+
+                  {block.type === 'bullets' ? (
+                    <textarea
+                      rows={4}
+                      value={block.itemsText}
+                      onChange={(e) => setBlock(index, blockIndex, 'itemsText', e.target.value)}
+                      placeholder="One point per line"
+                      className={field}
+                    />
+                  ) : null}
+                </div>
+              ))}
+
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => addBlock(index, 'paragraph')}
+                  className="rounded-full border border-black/10 px-3 py-1.5 text-xs font-semibold"
+                >
+                  Add paragraph
+                </button>
+                <button
+                  type="button"
+                  onClick={() => addBlock(index, 'image')}
+                  className="rounded-full border border-black/10 px-3 py-1.5 text-xs font-semibold"
+                >
+                  Add image
+                </button>
+                <button
+                  type="button"
+                  onClick={() => addBlock(index, 'bullets')}
+                  className="rounded-full border border-black/10 px-3 py-1.5 text-xs font-semibold"
+                >
+                  Add bullets
+                </button>
+                <button
+                  type="button"
+                  onClick={() => addBlock(index, 'quote')}
+                  className="rounded-full border border-black/10 px-3 py-1.5 text-xs font-semibold"
+                >
+                  Add quote
+                </button>
+              </div>
             </div>
           ))}
         </div>

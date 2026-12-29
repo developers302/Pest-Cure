@@ -1,5 +1,20 @@
 import mongoose from 'mongoose'
 
+const blockSchema = new mongoose.Schema(
+  {
+    type: {
+      type: String,
+      enum: ['paragraph', 'image', 'bullets', 'quote'],
+      default: 'paragraph',
+    },
+    html: { type: String, default: '' },
+    image: { type: String, default: '' },
+    caption: { type: String, default: '' },
+    items: [{ type: String }],
+  },
+  { _id: false },
+)
+
 const sectionSchema = new mongoose.Schema(
   {
     id: { type: String, default: '' },
@@ -7,6 +22,7 @@ const sectionSchema = new mongoose.Schema(
     paragraphs: [{ type: String }],
     bullets: [{ type: String }],
     pullQuote: { type: String, default: '' },
+    blocks: { type: [blockSchema], default: [] },
   },
   { _id: false },
 )

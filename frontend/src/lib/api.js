@@ -27,4 +27,24 @@ export async function api(path, options = {}) {
   return data
 }
 
+export async function uploadFile(file) {
+  const headers = {}
+  const token = getToken()
+  if (token) headers.Authorization = `Bearer ${token}`
+
+  const body = new FormData()
+  body.append('file', file)
+
+  const res = await fetch(`${API_BASE}/uploads`, {
+    method: 'POST',
+    headers,
+    body,
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    throw new Error(data.message || `Upload failed (${res.status})`)
+  }
+  return data.url
+}
+
 export { API_BASE }

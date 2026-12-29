@@ -10,8 +10,9 @@ import {
 } from 'lucide-react'
 import BannerHeading from '../components/BannerHeading'
 import ScrollReveal from '../components/ScrollReveal'
-import { blogCategories, blogPosts } from '../data/blog'
+import { blogCategories } from '../data/blog'
 import { api } from '../lib/api'
+import { mediaUrl } from '../lib/media'
 
 const iconMap = {
   grid: LayoutGrid,
@@ -23,14 +24,14 @@ const iconMap = {
 
 export default function BlogPage() {
   const [active, setActive] = useState('all')
-  const [source, setSource] = useState(blogPosts)
+  const [source, setSource] = useState([])
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     api('/blogs')
-      .then((d) => {
-        if (d.blogs?.length) setSource(d.blogs)
-      })
-      .catch(() => {})
+      .then((d) => setSource(d.blogs || []))
+      .catch(() => setSource([]))
+      .finally(() => setLoaded(true))
   }, [])
 
   const posts = useMemo(() => {
@@ -99,13 +100,17 @@ export default function BlogPage() {
       {/* Posts */}
       <section className="bg-pc-mint-alt pb-6 sm:pb-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {featured ? (
+          {!loaded ? (
+            <p className="rounded-2xl bg-white p-8 text-center text-pc-muted">
+              Loading articles…
+            </p>
+          ) : featured ? (
             <ScrollReveal>
               <article className="overflow-hidden rounded-3xl border-2 border-pc-green bg-white shadow-sm">
                 <div className="grid lg:grid-cols-2">
                   <div className="min-h-[260px] overflow-hidden lg:min-h-[360px]">
                     <img
-                      src={featured.image}
+                      src={mediaUrl(featured.image)}
                       alt={featured.title}
                       className="h-full w-full object-cover"
                     />
@@ -151,7 +156,7 @@ export default function BlogPage() {
                   <article className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:border-pc-green/40 hover:shadow-md">
                     <div className="aspect-[16/10] overflow-hidden">
                       <img
-                        src={post.image}
+                        src={mediaUrl(post.image)}
                         alt={post.title}
                         className="h-full w-full object-cover transition duration-500 hover:scale-105"
                       />

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { api } from '../../lib/api'
+import { mediaUrl } from '../../lib/media'
 
 export default function AdminBlogs() {
   const [blogs, setBlogs] = useState([])
@@ -45,7 +46,7 @@ export default function AdminBlogs() {
           >
             <div className="aspect-[16/10] bg-pc-mint">
               {post.image ? (
-                <img src={post.image} alt="" className="h-full w-full object-cover" />
+                <img src={mediaUrl(post.image)} alt="" className="h-full w-full object-cover" />
               ) : null}
             </div>
             <div className="p-4">

@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Link2, Share2 } from 'lucide-react'
 import BannerHeading from '../components/BannerHeading'
-import { getPostBySlug } from '../data/blog'
+import RichHtml from '../components/RichHtml'
 import { phones } from '../data/content'
 import { api } from '../lib/api'
+import { mediaUrl } from '../lib/media'
 import { saveEnquiry } from '../lib/enquiry'
 import { isValidEmail } from '../lib/validation'
 
@@ -14,7 +15,7 @@ function toTitleCase(text = '') {
 
 export default function BlogDetailPage() {
   const { slug } = useParams()
-  const [post, setPost] = useState(() => getPostBySlug(slug) || null)
+  const [post, setPost] = useState(null)
   const [missing, setMissing] = useState(false)
   const [newsletterEmail, setNewsletterEmail] = useState('')
   const [newsletterBusy, setNewsletterBusy] = useState(false)
@@ -27,10 +28,7 @@ export default function BlogDetailPage() {
         if (alive && d.blog) setPost(d.blog)
       })
       .catch(() => {
-        if (!alive) return
-        const local = getPostBySlug(slug)
-        if (local) setPost(local)
-        else setMissing(true)
+        if (alive) setMissing(true)
       })
     return () => {
       alive = false
@@ -66,7 +64,7 @@ export default function BlogDetailPage() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src={post.heroImage || post.image}
+            src={mediaUrl(post.heroImage || post.image)}
             alt=""
             className="h-full w-full object-cover"
           />
@@ -115,34 +113,67 @@ export default function BlogDetailPage() {
                   {toTitleCase(section.heading)}
                 </h2>
 
-                {section.paragraphs?.map((p) => (
-                  <p
-                    key={p.slice(0, 24)}
-                    className="mt-4 text-[15px] leading-relaxed text-pc-body"
-                  >
-                    {p}
-                  </p>
-                ))}
-
-                {section.bullets ? (
-                  <ul className="mt-4 space-y-2">
-                    {section.bullets.map((item) => (
-                      <li
-                        key={item}
-                        className="flex gap-3 text-[15px] text-pc-body"
+                {(section.blocks?.length
+                  ? section.blocks
+                  : [
+                      ...(section.paragraphs || []).map((html) => ({
+                        type: 'paragraph',
+                        html,
+                      })),
+                      ...(section.bullets?.length
+                        ? [{ type: 'bullets', items: section.bullets }]
+                        : []),
+                      ...(section.pullQuote
+                        ? [{ type: 'quote', html: section.pullQuote }]
+                        : []),
+                    ]
+                ).map((block, blockIndex) => {
+                  if (block.type === 'image' && block.image) {
+                    return (
+                      <figure key={`${section.id}-image-${blockIndex}`} className="mt-5">
+                        <img
+                          src={mediaUrl(block.image)}
+                          alt={block.caption || ''}
+                          className="w-full rounded-2xl object-cover"
+                        />
+                        {block.caption ? (
+                          <figcaption className="mt-2 text-center text-xs text-pc-muted">
+                            {block.caption}
+                          </figcaption>
+                        ) : null}
+                      </figure>
+                    )
+                  }
+                  if (block.type === 'bullets') {
+                    return (
+                      <ul key={`${section.id}-bullets-${blockIndex}`} className="mt-4 space-y-2">
+                        {(block.items || []).map((item) => (
+                          <li key={item} className="flex gap-3 text-[15px] text-pc-body">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pc-green" />
+                            <RichHtml html={item} />
+                          </li>
+                        ))}
+                      </ul>
+                    )
+                  }
+                  if (block.type === 'quote') {
+                    return (
+                      <blockquote
+                        key={`${section.id}-quote-${blockIndex}`}
+                        className="mt-6 rounded-2xl bg-pc-forest-deep px-6 py-5 text-base italic leading-relaxed text-white sm:px-8 sm:py-6 sm:text-lg"
                       >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pc-green" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-
-                {section.pullQuote ? (
-                  <blockquote className="mt-6 rounded-2xl bg-pc-forest-deep px-6 py-5 text-base italic leading-relaxed text-white sm:px-8 sm:py-6 sm:text-lg">
-                    “{section.pullQuote}”
-                  </blockquote>
-                ) : null}
+                        <RichHtml html={block.html} className="[&_a]:text-white" />
+                      </blockquote>
+                    )
+                  }
+                  return (
+                    <RichHtml
+                      key={`${section.id}-p-${blockIndex}`}
+                      html={block.html}
+                      className="mt-4 text-[15px] leading-relaxed text-pc-body"
+                    />
+                  )
+                })}
               </div>
             ))}
 

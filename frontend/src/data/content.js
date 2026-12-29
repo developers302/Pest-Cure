@@ -255,7 +255,7 @@ const teamPhoto = (file) => {
 
 /** Full team — ordered by designation (highest first); photos from /public/p team */
 export const teamRoles = [
-  { name: 'Anu Awasthi', role: '', photo: teamPhoto('Anu.jpeg') },
+  { name: 'Anu Awasthy', role: '', photo: teamPhoto('Anu.jpeg') },
   { name: 'Sheenu Gupta', role: 'Project Head', photo: teamPhoto('Sheenu.png') },
   { name: 'Alka Ghai', role: 'Business Development Manager', photo: null },
   { name: 'Praveen Kumar', role: 'Sales Manager', photo: teamPhoto('Praveen.png') },

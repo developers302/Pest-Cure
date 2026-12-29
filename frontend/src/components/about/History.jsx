@@ -264,12 +264,9 @@ export default function History() {
 
             {/* Heading */}
             <div className="mb-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">
-                <Sparkles className="h-3.5 w-3.5" />
-                Our Journey
-              </div>
+              <p className="pc-eyebrow">Our Journey</p>
 
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-pc-green sm:text-4xl lg:text-5xl">
+              <h2 className="pc-heading">
                 26 Years Of Growth
               </h2>
 
@@ -285,7 +282,7 @@ export default function History() {
             >
 
               {/* Road glow */}
-              <div className="pointer-events-none absolute inset-x-0 top-[190px] z-0 h-20 bg-emerald-500/[0.07] blur-2xl" />
+              <div className="pointer-events-none absolute inset-x-0 top-[190px] z-0 h-20 bg-[#C9A84B]/10 blur-2xl" />
 
               {/* Road */}
               <div className="pointer-events-none absolute inset-x-0 top-[210px] z-10 h-[36px] border-y border-white/20 bg-gradient-to-b from-[#383838] via-[#292929] to-[#343434] shadow-[0_0_24px_rgba(0,173,58,0.12)]">
@@ -307,37 +304,41 @@ export default function History() {
 
               {/* Start marker */}
               <div className="pointer-events-none absolute left-2 top-[184px] z-30 flex flex-col items-center gap-1">
-                <MapPin className="h-5 w-5 text-emerald-300 drop-shadow-[0_0_8px_rgba(0,173,58,0.8)]" />
+                <MapPin className="h-5 w-5 text-[#E8D8A0] drop-shadow-[0_0_8px_rgba(201,168,75,0.8)]" />
 
-                <span className="rounded-full border border-emerald-300/20 bg-[#153D2A] px-2 py-1 text-[10px] font-extrabold tracking-wide text-emerald-200">
+                <span className="rounded-full border border-[#C9A84B]/30 bg-[#2A2416] px-2 py-1 text-[10px] font-extrabold tracking-wide text-[#E8D8A0]">
                   START
                 </span>
               </div>
 
               {/* Finish marker */}
               <div className="pointer-events-none absolute right-2 top-[184px] z-30 flex flex-col items-center gap-1">
-                <MapPin className="h-5 w-5 text-emerald-300 drop-shadow-[0_0_8px_rgba(0,173,58,0.8)]" />
+                <MapPin className="h-5 w-5 text-[#E8D8A0] drop-shadow-[0_0_8px_rgba(201,168,75,0.8)]" />
 
-                <span className="rounded-full border border-emerald-300/20 bg-[#153D2A] px-2 py-1 text-[10px] font-extrabold tracking-wide text-emerald-200">
+                <span className="rounded-full border border-[#C9A84B]/30 bg-[#2A2416] px-2 py-1 text-[10px] font-extrabold tracking-wide text-[#E8D8A0]">
                   2030
                 </span>
               </div>
 
               {/* Animated Pest Cure logo on road */}
               <div
-                className="pointer-events-none absolute z-40 flex h-[36px] items-center justify-center"
+                className="pointer-events-none absolute z-40 flex items-center justify-center"
                 style={{
                   left: `${logoLeft}px`,
-                  top: '210px',
+                  top: '192px',
                   width: `${LOGO_WIDTH}px`,
+                  height: '72px',
                   transition: 'left 0.08s linear',
                 }}
               >
                 <img
-  src="/home/pestcure-white-logo.png"
-  alt="Pest Cure®"
-  className="h-[54px] w-full object-contain drop-shadow-[0_0_16px_rgba(0,173,58,0.85)]"
-/>
+                  src="/home/Pestcure-white-logo.png"
+                  alt="Pest Cure®"
+                  className="h-[64px] w-full object-contain drop-shadow-[0_0_16px_rgba(201,168,75,0.85)]"
+                  onError={(e) => {
+                    e.currentTarget.src = '/home/logo.png'
+                  }}
+                />
               </div>
 
               {/* Moving milestone cards */}
@@ -374,11 +375,11 @@ export default function History() {
                           above ? 'top-0' : 'top-[250px]'
                         } ${
                           isCompleted
-                            ? 'border-emerald-300 bg-gradient-to-br from-pc-green via-[#078C42] to-[#075A32] shadow-[0_0_28px_rgba(0,173,58,0.32)]'
-                            : 'border-emerald-300/20 bg-gradient-to-br from-[#17633F] via-[#104A32] to-[#102B23] shadow-[0_12px_30px_rgba(0,0,0,0.28)]'
+                            ? 'border-[#C9A84B] bg-gradient-to-br from-[#C9A84B] via-[#A8903E] to-[#6F5A24] shadow-[0_0_28px_rgba(201,168,75,0.32)]'
+                            : 'border-[#C9A84B]/25 bg-gradient-to-br from-[#3A3424] via-[#2A261C] to-[#1C1A16] shadow-[0_12px_30px_rgba(0,0,0,0.28)]'
                         } ${
                           isCurrent && isCompleted
-                            ? 'ring-2 ring-emerald-200/50'
+                            ? 'ring-2 ring-[#E8D8A0]/50'
                             : ''
                         } ${
                           active
@@ -394,14 +395,14 @@ export default function History() {
 
                           <span className={`inline-flex rounded-full border px-3 py-1 text-sm font-bold tracking-wide text-white shadow-sm ${
                             isCompleted
-                              ? 'border-white/30 bg-[#075A32]'
-                              : 'border-emerald-200/30 bg-pc-green'
+                              ? 'border-white/30 bg-[#6F5A24]'
+                              : 'border-[#E8D8A0]/30 bg-pc-green'
                           }`}>
                             {item.year}
                           </span>
 
                           {isCompleted ? (
-                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#008D3B]">
+                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#A8903E]">
                               <svg
                                 viewBox="0 0 24 24"
                                 fill="none"
@@ -417,7 +418,7 @@ export default function History() {
                               </svg>
                             </span>
                           ) : (
-                            <Sparkles className="h-4 w-4 shrink-0 text-emerald-200" />
+                            <Sparkles className="h-4 w-4 shrink-0 text-[#E8D8A0]" />
                           )}
                         </div>
 
@@ -438,8 +439,8 @@ export default function History() {
                             : 'top-[244px] h-[6px]'
                         } ${
                           isCompleted
-                            ? 'bg-[#35F58B] shadow-[0_0_8px_rgba(0,255,100,0.8)]'
-                            : 'bg-emerald-200/50'
+                            ? 'bg-[#E8D8A0] shadow-[0_0_8px_rgba(201,168,75,0.8)]'
+                            : 'bg-[#C9A84B]/50'
                         }`}
                       />
 
@@ -447,8 +448,8 @@ export default function History() {
                       <div
                         className={`absolute left-1/2 top-[229px] z-30 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white transition-all duration-500 ${
                           isCompleted
-                            ? 'scale-125 bg-pc-green shadow-[0_0_0_5px_rgba(0,173,58,0.22),0_0_18px_rgba(0,255,100,0.85)]'
-                            : 'bg-[#167D43] shadow-[0_0_0_3px_rgba(0,173,58,0.12)]'
+                            ? 'scale-125 bg-pc-green shadow-[0_0_0_5px_rgba(201,168,75,0.22),0_0_18px_rgba(232,216,160,0.85)]'
+                            : 'bg-[#8A7432] shadow-[0_0_0_3px_rgba(201,168,75,0.12)]'
                         }`}
                       >
                         <span className="h-1.5 w-1.5 rounded-full bg-white" />
@@ -468,15 +469,15 @@ export default function History() {
 
               <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-white/10">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-pc-green via-[#35E879] to-[#A1FFC1] transition-[width] duration-100"
+                  className="h-full rounded-full bg-[image:var(--pc-gold-gradient)] transition-[width] duration-100"
                   style={{
                     width: `${progress * 100}%`,
-                    boxShadow: '0 0 12px rgba(0,173,58,0.45)',
+                    boxShadow: '0 0 12px rgba(201,168,75,0.45)',
                   }}
                 />
               </div>
 
-              <span className="shrink-0 text-xs font-extrabold tabular-nums text-emerald-300">
+              <span className="shrink-0 text-xs font-extrabold tabular-nums text-[#E8D8A0]">
                 {Math.round(progress * 100)}%
               </span>
             </div>
@@ -485,7 +486,7 @@ export default function History() {
             <div className="mt-3 flex items-center justify-between gap-3 text-xs text-white/50">
               <span>{milestones[activeMilestone].year}</span>
 
-              <span className="text-right font-semibold text-emerald-200/80">
+              <span className="text-right font-semibold text-[#E8D8A0]/80">
                 {milestones[activeMilestone].title}
               </span>
             </div>
@@ -500,12 +501,9 @@ export default function History() {
           {/* Mobile heading */}
           <div className="mb-8">
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              Our Journey
-            </div>
+            <p className="pc-eyebrow">Our Journey</p>
 
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-pc-green sm:text-4xl">
+            <h2 className="pc-heading">
               26 Years Of Growth
             </h2>
 
@@ -520,7 +518,7 @@ export default function History() {
             {/* Timeline line */}
             <div className="absolute bottom-5 left-[13px] top-3 w-[3px] rounded-full bg-white/15">
               <div
-                className="h-full origin-top rounded-full bg-gradient-to-b from-pc-green via-emerald-300 to-pc-green"
+                className="h-full origin-top rounded-full bg-gradient-to-b from-[#C9A84B] via-[#E8D8A0] to-[#C9A84B]"
                 style={{
                   transform: `scaleY(${active ? 1 : 0})`,
                   transition: 'transform 1.5s ease-out',
@@ -550,8 +548,8 @@ export default function History() {
                     <div
                       className={`relative z-10 mt-5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-white transition-all duration-500 ${
                         isCompleted
-                          ? 'scale-110 bg-pc-green shadow-[0_0_0_5px_rgba(0,173,58,0.2),0_0_14px_rgba(0,255,100,0.6)]'
-                          : 'bg-[#17633F] shadow-[0_0_0_4px_rgba(0,173,58,0.15)]'
+                          ? 'scale-110 bg-pc-green shadow-[0_0_0_5px_rgba(201,168,75,0.2),0_0_14px_rgba(232,216,160,0.6)]'
+                          : 'bg-[#8A7432] shadow-[0_0_0_4px_rgba(201,168,75,0.15)]'
                       }`}
                     >
                       {isCompleted ? (
@@ -581,8 +579,8 @@ export default function History() {
                       data-index={index}
                       className={`min-w-0 flex-1 rounded-2xl border p-5 text-white shadow-[0_8px_24px_rgba(0,0,0,0.2)] transition-all duration-700 sm:p-6 ${
                         isCompleted
-                          ? 'border-emerald-300 bg-gradient-to-br from-pc-green via-[#078C42] to-[#075A32] shadow-[0_0_22px_rgba(0,173,58,0.22)]'
-                          : 'border-emerald-300/25 bg-gradient-to-br from-[#17633F] via-[#104A32] to-[#102B23]'
+                          ? 'border-[#C9A84B] bg-gradient-to-br from-[#C9A84B] via-[#A8903E] to-[#6F5A24] shadow-[0_0_22px_rgba(201,168,75,0.22)]'
+                          : 'border-[#C9A84B]/25 bg-gradient-to-br from-[#3A3424] via-[#2A261C] to-[#1C1A16]'
                       }`}
                     >
 
@@ -590,14 +588,14 @@ export default function History() {
 
                         <span className={`inline-flex rounded-full border px-3 py-1 text-sm font-bold text-white ${
                           isCompleted
-                            ? 'border-white/30 bg-[#075A32]'
-                            : 'border-emerald-200/30 bg-pc-green'
+                            ? 'border-white/30 bg-[#6F5A24]'
+                            : 'border-[#E8D8A0]/30 bg-pc-green'
                         }`}>
                           {item.year}
                         </span>
 
                         {isCompleted && (
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#008D3B]">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#A8903E]">
                             <svg
                               viewBox="0 0 24 24"
                               fill="none"
